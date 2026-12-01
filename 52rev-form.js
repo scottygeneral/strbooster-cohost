@@ -1,5 +1,5 @@
 const form=document.querySelector('#rev-waitlist'),status=document.querySelector('#rev-status'),submit=form.querySelector('[type=submit]');
-let sending=false,started=false;
+let sending=false,started=false;const loadedAt=Date.now();
 const measure=(name)=>window.strBoosterTrack?.(name,{form_id:'52rev-beta-waitlist',lead_type:'52rev_beta'});
 form.addEventListener('input',()=>{if(!started){started=true;measure('form_start');}});
 async function send(data){
@@ -11,4 +11,4 @@ async function send(data){
  }catch(e){measure('lead_submission_error');status.textContent='Submission could not be confirmed. Please retry or contact info@strbooster.com. Your details have been kept.';}
  finally{sending=false;submit.disabled=false;status.focus();}
 }
-form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);send({name:d.get('name'),email:d.get('email'),property_count:Number(d.get('property_count')),consent:d.get('consent')==='on',attribution:window.strBoosterAttribution?.()||{}})});
+form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);send({name:d.get('name'),email:d.get('email'),property_count:Number(d.get('property_count')),consent:d.get('consent')==='on',website:d.get('website')||'',elapsed_ms:Date.now()-loadedAt,attribution:window.strBoosterAttribution?.()||{}})});

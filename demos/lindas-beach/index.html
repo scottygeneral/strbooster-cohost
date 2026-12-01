@@ -163,13 +163,75 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   .inquire{padding:32px 22px;border-radius:22px}
   form.iq{grid-template-columns:1fr}
 }
+
+/* v2: cinematic hero */
+.concept{position:absolute;z-index:40;top:88px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(31,45,53,.88);color:#e6eef2;font-size:.75rem;padding:8px 14px;border-radius:999px;text-decoration:none;backdrop-filter:blur(8px)}
+header.top{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:1px solid transparent;backdrop-filter:none;transition:background .35s,border-color .35s,color .35s;color:#fff}
+header.top .logo span{color:#bfe0ee}
+header.top nav.links a{color:rgba(255,255,255,.85)}
+header.top .call small{color:rgba(255,255,255,.7)}
+header.top.solid{background:rgba(251,249,244,.94);backdrop-filter:blur(12px);border-color:var(--line);color:var(--ink)}
+header.top.solid .logo span{color:var(--sea)}
+header.top.solid nav.links a{color:var(--muted)}
+header.top.solid .call small{color:var(--muted)}
+.top .wrap{height:76px}
+.top-cta{display:flex;align-items:center;gap:18px}
+.btn-book{background:#fff;color:var(--ink);padding:12px 20px}
+header.top.solid .btn-book{background:var(--sea-deep);color:#fff}
+.btn-book:hover{transform:translateY(-1px)}
+.vhero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;padding:0}
+.vbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#7fa6b8 linear-gradient(160deg,#9cc0cf,#d9cdb5)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,38,.45) 0%,rgba(12,28,38,.05) 30%,rgba(12,28,38,.15) 55%,rgba(12,28,38,.72) 100%)}
+.vh-inner{position:relative;z-index:2;padding-bottom:150px}
+.eyebrow.light{color:rgba(255,255,255,.85)}
+.vhero h1{font-size:clamp(3rem,8.4vw,7.4rem);font-weight:400;line-height:.98;letter-spacing:-.025em;margin:16px 0 22px;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.vhero h1 em{font-style:italic;color:#e9f4f8}
+.vh-lead{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:44ch;color:rgba(255,255,255,.9)}
+.vsearch{position:absolute;z-index:3;left:50%;bottom:36px;transform:translateX(-50%);width:min(1180px,100% - 32px);display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr auto;gap:4px;padding:8px;border-radius:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.vsearch label{display:flex;flex-direction:column;padding:8px 16px;border-radius:14px;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.vsearch label:hover{background:rgba(255,255,255,.12)}
+.vsearch input,.vsearch select{border:0;background:transparent;color:#fff;font:500 1rem "DM Sans",sans-serif;padding-top:3px;outline:none;width:100%;letter-spacing:0;text-transform:none;color-scheme:dark}
+.vsearch select option{color:var(--ink)}
+.vsearch .btn{border-radius:14px;padding:0 28px}
+.cue{position:absolute;z-index:3;right:28px;bottom:130px;width:26px;height:42px;border:1.5px solid rgba(255,255,255,.7);border-radius:14px}
+.cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+.trust{background:var(--ink);color:#fff}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:34px 0}
+.trust div{display:flex;align-items:baseline;gap:12px}
+.trust strong{font-family:"Fraunces",serif;font-weight:400;font-size:2.4rem;line-height:1}
+.trust strong small{font-size:1rem;opacity:.7}
+.trust span{color:#b9cad2;font-size:.92rem}
+.band{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;padding:0}
+.band-img{position:absolute;inset:0;background:linear-gradient(135deg,#9cc0cf,#e3d7c2)}
+.band-img img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,38,0) 35%,rgba(12,28,38,.7))}
+.band-copy{position:relative;z-index:2;padding:0 0 72px}
+.band-copy h2{font-size:clamp(2.4rem,5.4vw,4.6rem);font-weight:400;margin:12px 0 14px}
+.band-copy p{max-width:44ch;color:rgba(255,255,255,.88);font-size:1.1rem}
+.card .ph{aspect-ratio:4/5}
+.card h3{font-size:1.5rem}
+@media (max-width:960px){
+  .vsearch{grid-template-columns:1fr 1fr;bottom:20px}
+  .vsearch .btn{grid-column:1/-1;padding:14px}
+  .vh-inner{padding-bottom:250px}
+  .cue{display:none}
+  .trust .wrap{grid-template-columns:1fr 1fr}
+  .top-cta .call{display:none}
+}
+@media (max-width:620px){
+  .vh-inner{padding-bottom:270px}
+  .vsearch label{padding:6px 10px}
+  .trust strong{font-size:1.9rem}
+  .concept{top:80px;font-size:.68rem;padding:6px 12px}
+}
 </style>
 </head>
 <body>
 
-<div class="ribbon"><b>Concept redesign</b> of lindasbeach.com, prepared by STR Booster. Not the official site, and bookings here are not live.</div>
+<a class="concept" href="#book">Concept redesign by STR Booster · not the official site</a>
 
-<header class="top">
+<header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="#">Lindas<span>Beach</span></a>
     <nav class="links">
@@ -178,35 +240,46 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <a href="#reviews">Reviews</a>
       <a href="#local">The area</a>
     </nav>
-    <a class="call" href="tel:+19044653852">📞 <span>904-465-3852<small>I always answer my phone</small></span></a>
+    <div class="top-cta">
+      <a class="call" href="tel:+19044653852"><span>904-465-3852<small>I always answer my phone</small></span></a>
+      <a class="btn btn-book" href="#book">Book direct</a>
+    </div>
   </div>
 </header>
 
 <main>
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="rv">
-      <p class="eyebrow">St. Augustine, Florida</p>
-      <h1>Your second home in <em>St. Augustine.</em></h1>
-      <p class="lead">Five cottages right on the sand and eight historic homes downtown. Soft beach colors, crisp white linens, and you can walk to everything.</p>
-      <form class="search" onsubmit="event.preventDefault();document.getElementById('book').scrollIntoView();">
-        <label>Where<select id="where"><option>Oceanfront cottages</option><option>Historic downtown</option><option>Anywhere</option></select></label>
-        <label>Check in<input type="date"></label>
-        <label>Check out<input type="date"></label>
-        <label>Guests<select><option>2 guests</option><option>4 guests</option><option>6 guests</option><option>8+ guests</option><option>12+ guests</option></select></label>
-        <button class="btn btn-sea" type="submit">Check dates</button>
-      </form>
-      <div class="direct-note"><span>No Airbnb or Vrbo fees</span><span>Book with Linda directly</span><span>Best rate here</span></div>
-    </div>
-    <div class="hero-photos rv">
-      <div class="ph a"><img src="https://www.visitstaugustine.com/sites/default/files/styles/node_gallery_xxl/public/lindasbeachcover.jpg?itok=dESxBxYG" alt="LindasBeach oceanfront cottages" onerror="this.remove()"></div>
-      <div class="ph b"><img src="https://www.visitstaugustine.com/sites/default/files/2024-03/linda-beach-cotages-sign-25x15-WEB.jpg" alt="LindasBeach cottages sign" onerror="this.remove()"></div>
-      <div class="stamp"><strong>9.8<span style="font-size:1rem">/10</span></strong><span class="stars">★★★★★</span><br>147 guest reviews, Seaside Cottage 4</div>
-    </div>
+<section class="vhero">
+  <video class="vbg" autoplay muted loop playsinline preload="auto" poster="https://www.visitstaugustine.com/sites/default/files/styles/node_gallery_xxl/public/lindasbeachcover.jpg?itok=dESxBxYG">
+    <source src="https://assets.mixkit.co/videos/5016/5016-1080.mp4" type="video/mp4">
+    <source src="https://assets.mixkit.co/videos/5016/5016-720.mp4" type="video/mp4">
+    <source src="https://assets.mixkit.co/videos/5016/5016-360.mp4" type="video/mp4">
+  </video>
+  <div class="shade"></div>
+  <div class="wrap vh-inner">
+    <p class="eyebrow light">St. Augustine Beach &amp; Historic Downtown</p>
+    <h1>Your second home<br>in <em>St. Augustine.</em></h1>
+    <p class="vh-lead">Five cottages right on the sand. Eight historic homes downtown. Soft beach colors, crisp white linens, and you can walk to everything.</p>
   </div>
+  <form class="vsearch" onsubmit="event.preventDefault();document.getElementById('book').scrollIntoView();">
+    <label>Where<select id="where"><option>Oceanfront cottages</option><option>Historic downtown</option><option>Anywhere</option></select></label>
+    <label>Check in<input type="date"></label>
+    <label>Check out<input type="date"></label>
+    <label>Guests<select><option>2 guests</option><option>4 guests</option><option>6 guests</option><option>8+ guests</option><option>12+ guests</option></select></label>
+    <button class="btn btn-book" type="submit">Check availability</button>
+  </form>
+  <a class="cue" href="#trust" aria-label="Scroll down"><span></span></a>
 </section>
 
-<section id="stays" style="padding-top:40px">
+<div class="trust" id="trust">
+  <div class="wrap">
+    <div><strong>9.8<small>/10</small></strong><span>147 guest reviews</span></div>
+    <div><strong>13</strong><span>homes, beach &amp; downtown</span></div>
+    <div><strong>$0</strong><span>booking fees when you book here</span></div>
+    <div><strong>1</strong><span>host who answers her phone</span></div>
+  </div>
+</div>
+
+<section id="stays">
   <div class="wrap">
     <div class="head rv">
       <h2>Pick your St. Augustine.</h2>
@@ -265,6 +338,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <p class="quote-linda">"Linda was very efficient answering and getting things done."<br><span style="font-family:'DM Sans';font-style:normal;font-size:.85rem;color:var(--muted)">Frances V., via Expedia</span></p>
     </div>
   </div>
+</section>
+
+<section class="band" aria-label="Soft beach colors">
+  <div class="band-img"><img src="https://www.visitstaugustine.com/sites/default/files/2024-03/linda-beach-cottage-2-great-room-25x15-WEB.jpg" alt="Seaside Cottage 2 great room" loading="lazy" onerror="this.remove()"></div>
+  <div class="band-copy wrap rv"><p class="eyebrow light">Inside every home</p><h2>Soft beach colors.<br>Crisp white linens.</h2><p>White beadboard, soft blues and the sound of the ocean. Guests say it's like walking into Pottery Barn.</p></div>
 </section>
 
 <section id="reviews">
@@ -336,6 +414,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 <script>
 (function(){
+  var hdr=document.getElementById('top');
+  var bandImg=document.querySelector('.band-img img');
+  function onScroll(){
+    hdr.classList.toggle('solid',window.scrollY>window.innerHeight*0.6);
+    if(bandImg&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var r=bandImg.parentNode.getBoundingClientRect();bandImg.style.transform='translateY('+(r.top*-0.12)+'px)';}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   var tabs=document.querySelectorAll('.tabs button');
   function show(id){
     tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.panel===id?'true':'false');});

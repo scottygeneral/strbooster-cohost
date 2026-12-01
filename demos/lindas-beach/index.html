@@ -4,402 +4,311 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>LindasBeach · Oceanfront Cottages &amp; Historic Homes in St. Augustine (concept)</title>
+<title>LindasBeach · St. Augustine (concept)</title>
 <meta name="description" content="Concept redesign of the LindasBeach direct booking site, prepared by STR Booster.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --linen:#fbf9f4; --sand:#efe7d8; --sand-2:#e4d8c3; --sea:#5f8fa8; --sea-deep:#2f5568;
-  --ink:#1f2d35; --muted:#5d6b72; --white:#fff; --line:rgba(31,45,53,.12);
-  --radius:18px; --shadow:0 18px 40px -22px rgba(31,45,53,.35);
+  --paper:#f6f3ee; --paper-2:#ece6dc; --ink:#1d1f1e; --soft:#6b6a65; --sea:#23404b;
+  --line:rgba(29,31,30,.14);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--linen);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
-a{color:inherit}
-h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.01em}
-.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
-.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sea-deep);font-weight:600}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1320px,100% - 48px);margin-inline:auto}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;font-weight:400}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;letter-spacing:-.005em}
+.more{display:inline-flex;align-items:center;gap:14px;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:400}
+.more::after{content:"";width:42px;height:1px;background:currentColor;transition:width .4s}
+.more:hover::after{width:70px}
+.m{position:relative;overflow:hidden;background:linear-gradient(150deg,#b9cdd4,#e7dccb)}
+.m img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+a:hover .m img{transform:scale(1.04)}
 
-/* concept ribbon */
-.ribbon{background:var(--ink);color:#dfe8ec;font-size:.8rem;text-align:center;padding:8px 16px}
-.ribbon b{color:#fff;font-weight:600}
+header{position:fixed;inset:0 0 auto 0;z-index:40;color:#fff;transition:background .4s,color .4s,border-color .4s;border-bottom:1px solid transparent}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:92px}
+header.solid{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.menu-btn{justify-self:start;background:none;border:0;color:inherit;font:400 .72rem var(--sans);letter-spacing:.32em;text-transform:uppercase;display:flex;align-items:center;gap:14px;cursor:pointer}
+.menu-btn i{display:block;width:26px;height:1px;background:currentColor;position:relative}
+.menu-btn i::after{content:"";position:absolute;left:0;top:7px;width:18px;height:1px;background:currentColor}
+.logo{text-align:center;line-height:1;display:block}
+.logo b{display:block;font-family:var(--serif);font-weight:400;font-size:1.9rem;letter-spacing:.18em;text-transform:uppercase}
+.logo small{display:block;font-size:.6rem;letter-spacing:.42em;text-transform:uppercase;margin-top:6px;opacity:.85}
+.hdr-right{justify-self:end;display:flex;align-items:center;gap:26px}
+.hdr-right .tel{font-size:.78rem;letter-spacing:.12em}
+.book-btn{border:1px solid currentColor;padding:12px 26px;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;font-weight:400;transition:background .3s,color .3s}
+header:not(.solid) .book-btn:hover{background:#fff;color:var(--ink)}
+header.solid .book-btn{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-/* header */
-header.top{position:sticky;top:0;z-index:30;background:rgba(251,249,244,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-.logo{font-family:"Fraunces",serif;font-size:1.5rem;text-decoration:none;letter-spacing:-.01em}
-.logo span{color:var(--sea)}
-nav.links{display:flex;gap:28px;font-size:.95rem}
-nav.links a{text-decoration:none;color:var(--muted)}
-nav.links a:hover{color:var(--ink)}
-.call{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:.95rem}
-.call small{display:block;font-weight:400;color:var(--muted);font-size:.72rem;line-height:1.1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:600 .95rem "DM Sans",sans-serif;padding:14px 22px;border-radius:999px;text-decoration:none;transition:transform .2s,background .2s}
-.btn-sea{background:var(--sea-deep);color:#fff}
-.btn-sea:hover{background:var(--ink);transform:translateY(-1px)}
-.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.overlay{position:fixed;inset:0;z-index:60;background:var(--sea);color:#fff;display:grid;grid-template-columns:1fr 1fr;opacity:0;pointer-events:none;transition:opacity .5s}
+.overlay.open{opacity:1;pointer-events:auto}
+.overlay nav{padding:140px 8vw;display:flex;flex-direction:column;gap:10px}
+.overlay nav a{font-family:var(--serif);font-size:clamp(2rem,4vw,3.4rem);font-weight:300;opacity:.9}
+.overlay nav a:hover{opacity:1;font-style:italic}
+.overlay .m{height:100%}
+.overlay .close{position:absolute;top:34px;left:24px;background:none;border:0;color:#fff;font:400 .72rem var(--sans);letter-spacing:.32em;text-transform:uppercase;cursor:pointer}
+.overlay .info{position:absolute;left:8vw;bottom:48px;font-size:.85rem;opacity:.8}
 
-/* photo frames with graceful fallback */
-.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#cfe0e8,#efe7d8 60%,#f7f2e8)}
-.ph::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0 22px,rgba(255,255,255,.35) 22px 24px);opacity:.5;pointer-events:none}
-.ph img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
-.ph .tag{position:absolute;z-index:2;left:14px;bottom:14px;background:rgba(255,255,255,.92);border-radius:999px;font-size:.75rem;font-weight:600;padding:6px 12px}
+.hero{position:relative;height:100svh;min-height:620px;color:#fff;overflow:hidden;padding:0}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:linear-gradient(160deg,#8fb2bf,#d8ccb8)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,24,.38),rgba(10,20,24,.08) 35%,rgba(10,20,24,.12) 60%,rgba(10,20,24,.55))}
+.hero-copy{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px 80px}
+.hero h1{font-size:clamp(3.2rem,8vw,7.6rem);font-weight:300;margin-top:22px}
+.hero h1 em{font-style:italic}
+.concept{position:absolute;z-index:3;top:104px;left:50%;transform:translateX(-50%);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;background:rgba(0,0,0,.35);padding:7px 14px;white-space:nowrap}
 
-/* hero */
-.hero{position:relative;padding:56px 0 40px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem)}
-.hero h1 em{font-style:italic;color:var(--sea-deep)}
-.hero p.lead{font-size:1.15rem;color:var(--muted);margin:22px 0 30px;max-width:34ch}
-.hero-photos{position:relative;height:560px}
-.hero-photos .a{position:absolute;inset:0 18% 14% 0;border-radius:var(--radius);box-shadow:var(--shadow)}
-.hero-photos .b{position:absolute;right:0;bottom:0;width:46%;height:46%;border-radius:var(--radius);border:8px solid var(--linen);box-shadow:var(--shadow)}
-.hero-photos .stamp{position:absolute;z-index:3;left:-22px;bottom:34px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);font-size:.85rem}
-.stamp strong{font-family:"Fraunces",serif;font-size:1.6rem;font-weight:500;display:block;line-height:1}
-.stars{color:#d9a441;letter-spacing:2px}
+.bbar{position:absolute;z-index:3;left:50%;bottom:0;transform:translateX(-50%);width:min(1100px,100% - 48px);display:grid;grid-template-columns:1.5fr 1fr 1.2fr auto;background:var(--paper);color:var(--ink)}
+.bbar label{display:flex;flex-direction:column;justify-content:center;padding:20px 28px;border-right:1px solid var(--line);font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);font-weight:400}
+.bbar .dates{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.bbar input,.bbar select{border:0;background:transparent;font:400 1rem var(--sans);color:var(--ink);padding-top:6px;outline:none;letter-spacing:.02em;text-transform:none;width:100%}
+.bbar .dates input{width:auto;max-width:150px}
+.bbar button{background:var(--ink);color:#fff;border:0;padding:0 46px;font:400 .74rem var(--sans);letter-spacing:.34em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.bbar button:hover{background:var(--sea)}
 
-/* search */
-.search{margin-top:8px;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:10px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:6px;max-width:640px}
-.search .btn{grid-column:1/-1;padding:14px}
-.search label{display:flex;flex-direction:column;padding:8px 14px;border-radius:14px;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.search label:hover{background:var(--linen)}
-.search input,.search select{border:0;background:transparent;font:500 .95rem "DM Sans",sans-serif;color:var(--ink);padding-top:2px;outline:none;width:100%;text-transform:none;letter-spacing:0}
-.search .btn{border-radius:16px}
-.direct-note{margin-top:14px;font-size:.88rem;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
-.direct-note span::before{content:"✓ ";color:var(--sea-deep);font-weight:700}
+section{padding:150px 0}
+.intro{text-align:center;max-width:760px;margin:0 auto}
+.intro h2{font-size:clamp(2.4rem,4.6vw,4rem);margin:26px 0}
+.intro p{font-size:1.08rem;color:var(--soft)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+.split>*{min-width:0}
+form.iq label,form.iq input,form.iq select{min-width:0;width:100%}
+.split h2{font-size:clamp(2.2rem,3.8vw,3.4rem);margin:22px 0}
 
-/* sections */
-section{padding:88px 0}
-.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
-.head h2{font-size:clamp(2rem,3.6vw,3rem);max-width:18ch}
-.head p{color:var(--muted);max-width:42ch}
+.homes-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:70px;gap:30px}
+.homes-head h2{font-size:clamp(2.4rem,4.6vw,4rem);margin-top:18px}
+.homes{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;row-gap:90px}
+.home:nth-child(1){grid-column:1 / span 7}
+.home:nth-child(2){grid-column:9 / span 4;margin-top:140px}
+.home:nth-child(3){grid-column:1 / span 4}
+.home:nth-child(4){grid-column:6 / span 3;margin-top:120px}
+.home:nth-child(5){grid-column:10 / span 3}
+.home .m{aspect-ratio:3/4}
+.home:nth-child(1) .m{aspect-ratio:4/3}
+.num{font-family:var(--serif);font-size:1rem;font-style:italic;color:var(--soft);margin-top:22px}
+.home h3{font-size:2rem;margin:4px 0 6px}
+.meta{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
 
-/* collections tabs */
-.tabs{display:inline-flex;background:var(--sand);border-radius:999px;padding:5px;margin-bottom:30px}
-.tabs button{border:0;background:transparent;font:600 .92rem "DM Sans";padding:10px 20px;border-radius:999px;cursor:pointer;color:var(--muted)}
-.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 4px 12px -6px rgba(0,0,0,.2)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
-.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.card .ph{aspect-ratio:4/3}
-.card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h3{font-size:1.35rem}
-.facts{display:flex;gap:14px;font-size:.85rem;color:var(--muted)}
-.card p{font-size:.93rem;color:var(--muted);flex:1}
-.card .go{font-weight:600;font-size:.9rem;color:var(--sea-deep);text-decoration:none;margin-top:6px}
-.panel[hidden]{display:none}
-.dt .ph{background:linear-gradient(140deg,#e9dfcd,#f6efe2 55%,#dfe9ee)}
-.dt .ph .mark{position:absolute;inset:0;z-index:1;display:grid;place-items:center;font-family:"Fraunces",serif;font-style:italic;font-size:1.4rem;color:rgba(47,85,104,.55)}
+.band{position:relative;height:92vh;min-height:560px;color:#fff;display:flex;align-items:center;overflow:hidden;padding:0}
+.band .m{position:absolute;inset:0}
+.band .m img{height:116%}
+.band::after{content:"";position:absolute;inset:0;background:rgba(10,20,24,.35)}
+.band .copy{position:relative;z-index:2;text-align:center;width:100%;padding:0 24px}
+.band h2{font-size:clamp(2.8rem,6vw,5.4rem);margin-top:20px}
 
-/* why direct */
-.why{background:var(--sand)}
-.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.why .ph{border-radius:var(--radius);aspect-ratio:5/4}
-.points{display:grid;gap:22px;margin-top:28px}
-.point{display:grid;grid-template-columns:44px 1fr;gap:16px}
-.point .ic{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:1.2rem}
-.point h3{font-family:"DM Sans";font-weight:600;font-size:1.05rem;margin-bottom:2px}
-.point p{color:var(--muted);font-size:.95rem}
-.quote-linda{margin-top:30px;font-family:"Fraunces",serif;font-style:italic;font-size:1.35rem;color:var(--sea-deep)}
+.slider-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:50px}
+.slider-head h2{font-size:clamp(2.2rem,3.8vw,3.4rem);margin-top:18px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:54px;height:54px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:1.1rem;color:var(--ink);transition:background .3s}
+.arrows button:hover{background:var(--ink);color:#fff}
+.track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(24px,calc((100vw - 1320px)/2));scrollbar-width:none;padding:0 24px 0 max(24px,calc((100vw - 1320px)/2))}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(360px,78vw);scroll-snap-align:start}
+.slide .m{aspect-ratio:3/4;background:linear-gradient(160deg,#d9cdb9,#efe8dc 60%,#c8d6da)}
+.slide .m span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:1.5rem;color:rgba(35,64,75,.5)}
+.slide h3{font-size:1.6rem;margin-top:18px}
 
-/* reviews */
-.rev-top{display:flex;align-items:center;gap:20px;margin-bottom:34px}
-.rev-top .score{font-family:"Fraunces",serif;font-size:3.4rem;line-height:1}
-.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.review{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-.review p{font-family:"Fraunces",serif;font-size:1.12rem;line-height:1.45;margin:10px 0 16px}
-.review cite{font-style:normal;font-size:.85rem;color:var(--muted)}
+.moments{background:var(--paper-2)}
+.mom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:70px}
+.mom .m{aspect-ratio:4/5}
+.mom h3{font-size:1.9rem;margin:24px 0 8px}
+.mom p{color:var(--soft);font-size:.98rem;max-width:34ch}
 
-/* local */
-.local-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
-.walk{list-style:none;border-top:1px solid var(--line)}
-.walk li{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:1rem}
-.walk li span:last-child{color:var(--muted);font-size:.9rem}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.gallery .ph{border-radius:14px;aspect-ratio:1}
+.quote{text-align:center}
+.quote blockquote{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(2rem,4vw,3.4rem);line-height:1.2;max-width:22ch;margin:30px auto 26px}
+.quote cite{font-style:normal;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
 
-/* inquiry */
-.inquire{background:var(--sea-deep);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
-.inquire h2{font-size:clamp(2rem,3.4vw,2.8rem)}
-.inquire p{color:#cfe0e8;margin-top:14px}
-.inquire .direct{margin-top:26px;font-size:.95rem;color:#fff}
-form.iq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.direct{background:var(--sea);color:#fff}
+.direct p{color:rgba(255,255,255,.75)}
+.perks{list-style:none;margin-top:30px;border-top:1px solid rgba(255,255,255,.2)}
+.perks li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:.98rem;display:flex;justify-content:space-between;gap:16px}
+.perks li span:last-child{opacity:.7}
+form.iq{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+form.iq label{display:flex;flex-direction:column;font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;opacity:.9;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.3)}
 form.iq .full{grid-column:1/-1}
-form.iq input,form.iq select,form.iq textarea{width:100%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:14px;font:400 .95rem "DM Sans"}
-form.iq ::placeholder{color:#b9cfd9}
+form.iq input,form.iq select{background:transparent;border:0;color:#fff;font:300 1.05rem var(--sans);padding-top:8px;outline:none;letter-spacing:0;text-transform:none;color-scheme:dark}
 form.iq select option{color:var(--ink)}
-form.iq .btn{background:#fff;color:var(--sea-deep)}
-.thanks{display:none;background:rgba(255,255,255,.1);border-radius:16px;padding:22px}
+form.iq button{grid-column:1/-1;margin-top:34px;background:#fff;color:var(--ink);border:0;padding:20px;font:400 .74rem var(--sans);letter-spacing:.34em;text-transform:uppercase;cursor:pointer}
+.thanks{display:none;font-family:var(--serif);font-size:1.6rem;font-style:italic}
 .thanks.show{display:block}
 
-footer{padding:56px 0 40px;color:var(--muted);font-size:.88rem}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+footer{padding:90px 0 50px;font-size:.88rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;border-bottom:1px solid var(--line);padding-bottom:60px}
+.foot .logo{text-align:left}
+.foot h4{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;font-weight:400;margin-bottom:16px;color:var(--soft)}
+.foot p{line-height:1.9}
+.legal{display:flex;justify-content:space-between;gap:20px;padding-top:28px;font-size:.75rem;color:var(--soft);flex-wrap:wrap}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.m img{transition:none}html{scroll-behavior:auto}}
 
-@media (max-width:960px){
-  nav.links{display:none}
-  .hero-grid,.why-grid,.local-grid,.inquire{grid-template-columns:1fr}
-  .hero-photos{height:400px}
-  .grid,.reviews{grid-template-columns:1fr 1fr}
-  .search{grid-template-columns:1fr 1fr}
-  .search .btn{grid-column:1/-1;padding:14px}
-  .head{flex-direction:column;align-items:start}
+@media (max-width:1000px){
+  .hdr-right .tel{display:none}
+  .split,.overlay{grid-template-columns:1fr}
+  .overlay .m{display:none}
+  .homes{display:flex;flex-direction:column;row-gap:60px}
+  .home{margin-top:0!important}
+  .mom-grid{grid-template-columns:1fr;gap:56px}
+  .foot{grid-template-columns:1fr 1fr}
+  .bbar{grid-template-columns:1fr 1fr;width:100%}
+  .bbar .when{grid-column:1/-1}
+  .bbar button{grid-column:1/-1;padding:20px}
+  section{padding:100px 0}
 }
-@media (max-width:620px){
-  .call small{display:none}
-  .hero{padding-top:32px}
-  .hero-photos{height:320px}
-  .hero-photos .stamp{left:10px;bottom:10px}
-  .grid,.reviews{grid-template-columns:1fr}
-  section{padding:64px 0}
-  .inquire{padding:32px 22px;border-radius:22px}
+@media (max-width:640px){
+  .wrap{width:min(1320px,100% - 32px)}
+  header .wrap{grid-template-columns:auto 1fr auto;gap:12px;height:76px}
+  .menu-btn span{display:none}
+  .logo b{font-size:1.25rem;letter-spacing:.14em}
+  .logo small{font-size:.5rem;letter-spacing:.32em}
+  .book-btn{padding:10px 14px;letter-spacing:.22em}
+  .concept{top:86px;font-size:.55rem;letter-spacing:.16em}
+  .hero-copy{padding-bottom:220px}
+  .bbar label{padding:14px 16px}
+  .bbar .dates input{max-width:118px;font-size:.9rem}
+  .homes-head,.slider-head{flex-direction:column;align-items:start}
+  .foot{grid-template-columns:1fr}
   form.iq{grid-template-columns:1fr}
-}
-
-/* v2: cinematic hero */
-.concept{position:absolute;z-index:40;top:88px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(31,45,53,.88);color:#e6eef2;font-size:.75rem;padding:8px 14px;border-radius:999px;text-decoration:none;backdrop-filter:blur(8px)}
-header.top{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:1px solid transparent;backdrop-filter:none;transition:background .35s,border-color .35s,color .35s;color:#fff}
-header.top .logo span{color:#bfe0ee}
-header.top nav.links a{color:rgba(255,255,255,.85)}
-header.top .call small{color:rgba(255,255,255,.7)}
-header.top.solid{background:rgba(251,249,244,.94);backdrop-filter:blur(12px);border-color:var(--line);color:var(--ink)}
-header.top.solid .logo span{color:var(--sea)}
-header.top.solid nav.links a{color:var(--muted)}
-header.top.solid .call small{color:var(--muted)}
-.top .wrap{height:76px}
-.top-cta{display:flex;align-items:center;gap:18px}
-.btn-book{background:#fff;color:var(--ink);padding:12px 20px}
-header.top.solid .btn-book{background:var(--sea-deep);color:#fff}
-.btn-book:hover{transform:translateY(-1px)}
-.vhero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;padding:0}
-.vbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#7fa6b8 linear-gradient(160deg,#9cc0cf,#d9cdb5)}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,38,.45) 0%,rgba(12,28,38,.05) 30%,rgba(12,28,38,.15) 55%,rgba(12,28,38,.72) 100%)}
-.vh-inner{position:relative;z-index:2;padding-bottom:150px}
-.eyebrow.light{color:rgba(255,255,255,.85)}
-.vhero h1{font-size:clamp(3rem,8.4vw,7.4rem);font-weight:400;line-height:.98;letter-spacing:-.025em;margin:16px 0 22px;text-shadow:0 2px 30px rgba(0,0,0,.25)}
-.vhero h1 em{font-style:italic;color:#e9f4f8}
-.vh-lead{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:44ch;color:rgba(255,255,255,.9)}
-.vsearch{position:absolute;z-index:3;left:50%;bottom:36px;transform:translateX(-50%);width:min(1180px,100% - 32px);display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr auto;gap:4px;padding:8px;border-radius:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.vsearch label{display:flex;flex-direction:column;padding:8px 16px;border-radius:14px;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)}
-.vsearch label:hover{background:rgba(255,255,255,.12)}
-.vsearch input,.vsearch select{border:0;background:transparent;color:#fff;font:500 1rem "DM Sans",sans-serif;padding-top:3px;outline:none;width:100%;letter-spacing:0;text-transform:none;color-scheme:dark}
-.vsearch select option{color:var(--ink)}
-.vsearch .btn{border-radius:14px;padding:0 28px}
-.cue{position:absolute;z-index:3;right:28px;bottom:130px;width:26px;height:42px;border:1.5px solid rgba(255,255,255,.7);border-radius:14px}
-.cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s infinite}
-@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
-.trust{background:var(--ink);color:#fff}
-.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:34px 0}
-.trust div{display:flex;align-items:baseline;gap:12px}
-.trust strong{font-family:"Fraunces",serif;font-weight:400;font-size:2.4rem;line-height:1}
-.trust strong small{font-size:1rem;opacity:.7}
-.trust span{color:#b9cad2;font-size:.92rem}
-.band{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;padding:0}
-.band-img{position:absolute;inset:0;background:linear-gradient(135deg,#9cc0cf,#e3d7c2)}
-.band-img img{width:100%;height:115%;object-fit:cover;will-change:transform}
-.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,38,0) 35%,rgba(12,28,38,.7))}
-.band-copy{position:relative;z-index:2;padding:0 0 72px}
-.band-copy h2{font-size:clamp(2.4rem,5.4vw,4.6rem);font-weight:400;margin:12px 0 14px}
-.band-copy p{max-width:44ch;color:rgba(255,255,255,.88);font-size:1.1rem}
-.card .ph{aspect-ratio:4/5}
-.card h3{font-size:1.5rem}
-@media (max-width:960px){
-  .vsearch{grid-template-columns:1fr 1fr;bottom:20px}
-  .vsearch .btn{grid-column:1/-1;padding:14px}
-  .vh-inner{padding-bottom:250px}
-  .cue{display:none}
-  .trust .wrap{grid-template-columns:1fr 1fr}
-  .top-cta .call{display:none}
-}
-@media (max-width:620px){
-  .vh-inner{padding-bottom:270px}
-  .vsearch label{padding:6px 10px}
-  .trust strong{font-size:1.9rem}
-  .concept{top:80px;font-size:.68rem;padding:6px 12px}
 }
 </style>
 </head>
 <body>
 
-<a class="concept" href="#book">Concept redesign by STR Booster · not the official site</a>
-
-<header class="top" id="top">
+<header id="hdr">
   <div class="wrap">
-    <a class="logo" href="#">Lindas<span>Beach</span></a>
-    <nav class="links">
-      <a href="#stays">Oceanfront</a>
-      <a href="#stays" data-tab="downtown">Historic Downtown</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#local">The area</a>
-    </nav>
-    <div class="top-cta">
-      <a class="call" href="tel:+19044653852"><span>904-465-3852<small>I always answer my phone</small></span></a>
-      <a class="btn btn-book" href="#book">Book direct</a>
+    <button class="menu-btn" id="openMenu" aria-label="Open menu"><i></i><span>Menu</span></button>
+    <a class="logo" href="#"><b>LindasBeach</b><small>St. Augustine</small></a>
+    <div class="hdr-right">
+      <a class="tel" href="tel:+19044653852">904 465 3852</a>
+      <a class="book-btn" href="#book">Book</a>
     </div>
   </div>
 </header>
 
+<div class="overlay" id="menu" aria-hidden="true">
+  <button class="close" id="closeMenu">Close ✕</button>
+  <nav>
+    <a href="#homes">Oceanfront cottages</a>
+    <a href="#downtown">Historic downtown</a>
+    <a href="#moments">St. Augustine</a>
+    <a href="#book">Book direct</a>
+  </nav>
+  <div class="m"><img src="https://www.visitstaugustine.com/sites/default/files/2024-03/linda-beach-cotages-sign-25x15-WEB.jpg" alt="" onerror="this.remove()"></div>
+  <p class="info">904 465 3852 · Info@Lindasbeach.com</p>
+</div>
+
 <main>
-<section class="vhero">
-  <video class="vbg" autoplay muted loop playsinline preload="auto" poster="https://www.visitstaugustine.com/sites/default/files/styles/node_gallery_xxl/public/lindasbeachcover.jpg?itok=dESxBxYG">
+<section class="hero">
+  <video autoplay muted loop playsinline preload="auto" poster="https://www.visitstaugustine.com/sites/default/files/styles/node_gallery_xxl/public/lindasbeachcover.jpg?itok=dESxBxYG">
     <source src="https://assets.mixkit.co/videos/5016/5016-1080.mp4" type="video/mp4">
     <source src="https://assets.mixkit.co/videos/5016/5016-720.mp4" type="video/mp4">
     <source src="https://assets.mixkit.co/videos/5016/5016-360.mp4" type="video/mp4">
   </video>
-  <div class="shade"></div>
-  <div class="wrap vh-inner">
-    <p class="eyebrow light">St. Augustine Beach &amp; Historic Downtown</p>
-    <h1>Your second home<br>in <em>St. Augustine.</em></h1>
-    <p class="vh-lead">Five cottages right on the sand. Eight historic homes downtown. Soft beach colors, crisp white linens, and you can walk to everything.</p>
+  <div class="concept">Concept by STR Booster · not the official site</div>
+  <div class="hero-copy">
+    <p class="eyebrow">Oceanfront cottages &amp; historic homes</p>
+    <h1>Ten steps <em>from the sand.</em></h1>
   </div>
-  <form class="vsearch" onsubmit="event.preventDefault();document.getElementById('book').scrollIntoView();">
-    <label>Where<select id="where"><option>Oceanfront cottages</option><option>Historic downtown</option><option>Anywhere</option></select></label>
-    <label>Check in<input type="date"></label>
-    <label>Check out<input type="date"></label>
-    <label>Guests<select><option>2 guests</option><option>4 guests</option><option>6 guests</option><option>8+ guests</option><option>12+ guests</option></select></label>
-    <button class="btn btn-book" type="submit">Check availability</button>
+  <form class="bbar" onsubmit="event.preventDefault();document.getElementById('book').scrollIntoView();">
+    <label class="when">Check in — Check out<span class="dates"><input type="date" aria-label="Check in"> — <input type="date" aria-label="Check out"></span></label>
+    <label>Guests<select><option>2 adults</option><option>4 guests</option><option>6 guests</option><option>8 guests</option><option>12+ guests</option></select></label>
+    <label>Home<select><option>Any home</option><option>Oceanfront cottage</option><option>Historic downtown</option><option>The whole compound</option></select></label>
+    <button type="submit">Book</button>
   </form>
-  <a class="cue" href="#trust" aria-label="Scroll down"><span></span></a>
 </section>
 
-<div class="trust" id="trust">
-  <div class="wrap">
-    <div><strong>9.8<small>/10</small></strong><span>147 guest reviews</span></div>
-    <div><strong>13</strong><span>homes, beach &amp; downtown</span></div>
-    <div><strong>$0</strong><span>booking fees when you book here</span></div>
-    <div><strong>1</strong><span>host who answers her phone</span></div>
+<section>
+  <div class="wrap intro rv">
+    <p class="eyebrow">Welcome</p>
+    <h2>Your second home<br>in St. Augustine.</h2>
+    <p>Five cottages on the beach at 9th Street. Eight historic homes downtown. Soft beach colors, crisp white linens, and one host who always answers her phone.</p>
   </div>
-</div>
+</section>
 
-<section id="stays">
+<section id="homes" style="padding-top:0">
   <div class="wrap">
-    <div class="head rv">
-      <h2>Pick your St. Augustine.</h2>
-      <p>Wake up ten steps from the beach on 9th Street, or stroll to St. George Street from a restored downtown home. Every home is one Linda looks after herself.</p>
+    <div class="homes-head rv">
+      <div><p class="eyebrow">On the beach</p><h2>The cottages</h2></div>
+      <a class="more" href="#book">Check availability</a>
     </div>
-    <div class="tabs rv" role="tablist">
-      <button role="tab" aria-selected="true" data-panel="ocean">Oceanfront · 5 homes</button>
-      <button role="tab" aria-selected="false" data-panel="downtown">Historic Downtown · 8 homes</button>
-    </div>
-
-    <div class="panel grid" id="ocean">
-      <article class="card rv"><div class="ph"><img src="https://www.visitstaugustine.com/sites/default/files/2024-03/linda-beach-chautauqua-great-room-25x15-WEB.jpg" alt="The Chautauqua great room" loading="lazy" onerror="this.remove()"><span class="tag">Oceanfront · 1926</span></div>
-        <div class="body"><h3>The Chautauqua</h3><div class="facts"><span>7 bedrooms</span><span>6.5 baths</span><span>Sleeps 21</span></div>
-        <p>A 1926 beach bungalow with heart-of-pine floors, two kitchens, a playroom with pool table and piano, and three oceanfront porches.</p><a class="go" href="#book">Check dates →</a></div></article>
-      <article class="card rv"><div class="ph"><img src="https://www.visitstaugustine.com/sites/default/files/2024-03/linda-beach-cottage-1-great-room-25x15-WEB.jpg" alt="Seaside Cottage 1 great room" loading="lazy" onerror="this.remove()"><span class="tag">Oceanfront</span></div>
-        <div class="body"><h3>Seaside Cottage 1</h3><div class="facts"><span>6 bedrooms</span><span>5 baths</span><span>Sleeps 19</span></div>
-        <p>The big one. Two kitchens, two great rooms, jetted tubs and a four-car garage. Made for reunions and wedding parties.</p><a class="go" href="#book">Check dates →</a></div></article>
-      <article class="card rv"><div class="ph"><img src="https://www.visitstaugustine.com/sites/default/files/2024-03/linda-beach-cottage-2-great-room-25x15-WEB.jpg" alt="Seaside Cottage 2 great room" loading="lazy" onerror="this.remove()"><span class="tag">Oceanfront</span></div>
-        <div class="body"><h3>Seaside Cottage 2</h3><div class="facts"><span>2 bedrooms</span><span>3 baths</span><span>Sleeps 7</span></div>
-        <p>A private paved patio, grill and outdoor shower, with beach chairs and boogie boards waiting by the door.</p><a class="go" href="#book">Check dates →</a></div></article>
-      <article class="card rv"><div class="ph"><img src="https://www.visitstaugustine.com/sites/default/files/2024-03/linda-beach-cottage-3-bedroom-2515-WEB.jpg" alt="Seaside Cottage 3 bedroom" loading="lazy" onerror="this.remove()"><span class="tag">Oceanfront</span></div>
-        <div class="body"><h3>Seaside Cottage 3</h3><div class="facts"><span>2 bedrooms</span><span>2 baths</span><span>Sleeps 6</span></div>
-        <p>Two ocean-view bedrooms, a covered lanai with grill, and a round game table for long beach evenings.</p><a class="go" href="#book">Check dates →</a></div></article>
-      <article class="card rv"><div class="ph"><img src="https://www.visitstaugustine.com/sites/default/files/2024-03/linda-beach-cottage-4-deck-25x15-WEB.jpg" alt="Seaside Cottage 4 deck" loading="lazy" onerror="this.remove()"><span class="tag">Guest favorite · 9.8</span></div>
-        <div class="body"><h3>Seaside Cottage 4</h3><div class="facts"><span>1 bedroom</span><span>1.5 baths</span><span>Sleeps 4</span></div>
-        <p>The couples' cottage. A pergola-covered patio about ten feet from the beach access. Guests rate it 9.8 out of 10.</p><a class="go" href="#book">Check dates →</a></div></article>
-      <article class="card rv" style="background:var(--sand);border:0;justify-content:center"><div class="body" style="justify-content:center">
-        <p class="eyebrow">Planning a wedding or reunion?</p><h3>Rent the whole beach compound.</h3>
-        <p>All five oceanfront homes sit together on 9th Street and 1st Lane. Together they sleep over 50 guests.</p><a class="go" href="#book">Ask Linda →</a></div></article>
-    </div>
-
-    <div class="panel grid dt" id="downtown" hidden>
-      <article class="card"><div class="ph"><span class="mark">Lemon Street</span><span class="tag">Downtown</span></div><div class="body"><h3>Lemon Street Retreat</h3><div class="facts"><span>3 bedrooms</span><span>3 baths</span><span>Sleeps 8</span></div><p>Three king bedrooms in the main house on Lemon Street, a short stroll from the historic district.</p><a class="go" href="#book">Check dates →</a></div></article>
-      <article class="card"><div class="ph"><span class="mark">Lemon Street</span><span class="tag">Downtown</span></div><div class="body"><h3>Lemon Guesthouse</h3><div class="facts"><span>4 bedrooms</span><span>3.5 baths</span><span>Sleeps 14</span></div><p>Both floors of the guesthouse together. Ideal with the main house for big groups.</p><a class="go" href="#book">Check dates →</a></div></article>
-      <article class="card"><div class="ph"><span class="mark">Lemon Street</span><span class="tag">Downtown</span></div><div class="body"><h3>Lemon Palm View</h3><div class="facts"><span>3 bedrooms</span><span>2 baths</span><span>Sleeps 9</span></div><p>The second-floor guesthouse, up among the palms.</p><a class="go" href="#book">Check dates →</a></div></article>
-      <article class="card"><div class="ph"><span class="mark">Lemon Street</span><span class="tag">Downtown</span></div><div class="body"><h3>Lemon Secret Garden</h3><div class="facts"><span>1 bedroom</span><span>1.5 baths</span><span>Sleeps 5</span></div><p>The first-floor guesthouse, opening onto the garden.</p><a class="go" href="#book">Check dates →</a></div></article>
-      <article class="card"><div class="ph"><span class="mark">Riberia Street</span><span class="tag">Renovated 2016</span></div><div class="body"><h3>Riberia Historic Lady</h3><div class="facts"><span>3 bedrooms</span><span>4 baths</span><span>Sleeps 10</span></div><p>A historic main house, fully renovated in 2016.</p><a class="go" href="#book">Check dates →</a></div></article>
-      <article class="card"><div class="ph"><span class="mark">Riberia Street</span><span class="tag">Downtown</span></div><div class="body"><h3>Riberia Romantic Getaway</h3><div class="facts"><span>1 bedroom</span><span>1 bath</span><span>Sleeps 4</span></div><p>The guesthouse behind the Historic Lady. Made for two.</p><a class="go" href="#book">Check dates →</a></div></article>
-      <article class="card"><div class="ph"><span class="mark">Saragossa Street</span><span class="tag">Downtown</span></div><div class="body"><h3>Saragossa Grand Oak</h3><div class="facts"><span>1 bedroom</span><span>1 bath</span><span>Sleeps 4</span></div><p>Shaded by a grand old oak, minutes from St. George Street.</p><a class="go" href="#book">Check dates →</a></div></article>
-      <article class="card"><div class="ph"><span class="mark">Saragossa Street</span><span class="tag">Downtown</span></div><div class="body"><h3>Saragossa Palm Paradise</h3><div class="facts"><span>1 bedroom</span><span>1 bath</span><span>Sleeps 4</span></div><p>A palm-lined hideaway in the heart of old St. Augustine.</p><a class="go" href="#book">Check dates →</a></div></article>
+    <div class="homes">
+      <a class="home rv" href="#book"><div class="m"><img src="https://www.visitstaugustine.com/sites/default/files/2024-03/linda-beach-chautauqua-great-room-25x15-WEB.jpg" alt="The Chautauqua" loading="lazy" onerror="this.remove()"></div><p class="num">01</p><h3>The Chautauqua</h3><p class="meta">1926 bungalow · 7 bedrooms · sleeps 21</p></a>
+      <a class="home rv" href="#book"><div class="m"><img src="https://www.visitstaugustine.com/sites/default/files/2024-03/linda-beach-cottage-1-great-room-25x15-WEB.jpg" alt="Seaside Cottage 1" loading="lazy" onerror="this.remove()"></div><p class="num">02</p><h3>Seaside Cottage 1</h3><p class="meta">6 bedrooms · sleeps 19</p></a>
+      <a class="home rv" href="#book"><div class="m"><img src="https://www.visitstaugustine.com/sites/default/files/2024-03/linda-beach-cottage-2-great-room-25x15-WEB.jpg" alt="Seaside Cottage 2" loading="lazy" onerror="this.remove()"></div><p class="num">03</p><h3>Seaside Cottage 2</h3><p class="meta">2 bedrooms · sleeps 7</p></a>
+      <a class="home rv" href="#book"><div class="m"><img src="https://www.visitstaugustine.com/sites/default/files/2024-03/linda-beach-cottage-3-bedroom-2515-WEB.jpg" alt="Seaside Cottage 3" loading="lazy" onerror="this.remove()"></div><p class="num">04</p><h3>Seaside Cottage 3</h3><p class="meta">2 bedrooms · sleeps 6</p></a>
+      <a class="home rv" href="#book"><div class="m"><img src="https://www.visitstaugustine.com/sites/default/files/2024-03/linda-beach-cottage-4-deck-25x15-WEB.jpg" alt="Seaside Cottage 4" loading="lazy" onerror="this.remove()"></div><p class="num">05</p><h3>Seaside Cottage 4</h3><p class="meta">For two · rated 9.8 / 10</p></a>
     </div>
   </div>
 </section>
 
-<section class="why">
-  <div class="wrap why-grid">
-    <div class="ph rv" style="border-radius:var(--radius)"><img src="https://www.visitstaugustine.com/sites/default/files/styles/node_gallery_xxl/public/2024-03/Linda-beach-cottage-3-game-table-25x15-WEB.jpg?itok=6SCbMVuQ" alt="Cottage 3 game table with ocean view" loading="lazy" onerror="this.remove()"></div>
+<section class="band">
+  <div class="m"><img src="https://www.visitstaugustine.com/sites/default/files/styles/node_gallery_xxl/public/2024-03/Linda-beach-cottage-3-game-table-25x15-WEB.jpg?itok=6SCbMVuQ" alt="Ocean view from Cottage 3" loading="lazy" onerror="this.remove()"></div>
+  <div class="copy rv"><p class="eyebrow">Inside</p><h2>Soft blues.<br><em>White beadboard.</em></h2></div>
+</section>
+
+<section id="downtown">
+  <div class="wrap slider-head rv">
+    <div><p class="eyebrow">In the old city</p><h2>Historic downtown</h2></div>
+    <div class="arrows"><button type="button" data-dir="-1" aria-label="Previous">←</button><button type="button" data-dir="1" aria-label="Next">→</button></div>
+  </div>
+  <div class="track" id="track">
+    <a class="slide" href="#book"><div class="m"><span>Lemon Street</span></div><h3>Lemon Street Retreat</h3><p class="meta">3 bedrooms · sleeps 8</p></a>
+    <a class="slide" href="#book"><div class="m"><span>Lemon Street</span></div><h3>Lemon Guesthouse</h3><p class="meta">4 bedrooms · sleeps 14</p></a>
+    <a class="slide" href="#book"><div class="m"><span>Lemon Street</span></div><h3>Lemon Palm View</h3><p class="meta">3 bedrooms · sleeps 9</p></a>
+    <a class="slide" href="#book"><div class="m"><span>Lemon Street</span></div><h3>Lemon Secret Garden</h3><p class="meta">1 bedroom · sleeps 5</p></a>
+    <a class="slide" href="#book"><div class="m"><span>Riberia Street</span></div><h3>Riberia Historic Lady</h3><p class="meta">3 bedrooms · sleeps 10</p></a>
+    <a class="slide" href="#book"><div class="m"><span>Riberia Street</span></div><h3>Riberia Romantic Getaway</h3><p class="meta">For two · sleeps 4</p></a>
+    <a class="slide" href="#book"><div class="m"><span>Saragossa Street</span></div><h3>Saragossa Grand Oak</h3><p class="meta">For two · sleeps 4</p></a>
+    <a class="slide" href="#book"><div class="m"><span>Saragossa Street</span></div><h3>Saragossa Palm Paradise</h3><p class="meta">For two · sleeps 4</p></a>
+  </div>
+</section>
+
+<section class="moments" id="moments">
+  <div class="wrap">
+    <div class="intro rv"><p class="eyebrow">St. Augustine</p><h2>A day at LindasBeach</h2></div>
+    <div class="mom-grid">
+      <div class="mom rv"><div class="m"><img src="https://www.visitstaugustine.com/sites/default/files/lindasbeach6_0.jpg" alt="" loading="lazy" onerror="this.remove()"></div><h3>Mornings</h3><p>Coffee on the porch, then straight onto the sand. No car, no parking, no crowds.</p></div>
+      <div class="mom rv"><div class="m"><img src="https://www.visitstaugustine.com/sites/default/files/lindasbeach7.jpg" alt="" loading="lazy" onerror="this.remove()"></div><h3>Days</h3><p>Walk to the pier, Crabby's and Rita's. Anastasia State Park is a short ride away.</p></div>
+      <div class="mom rv"><div class="m"><img src="https://www.visitstaugustine.com/sites/default/files/lindasbeach8.jpg" alt="" loading="lazy" onerror="this.remove()"></div><h3>Evenings</h3><p>Grill on the patio, or head into the oldest city in America for dinner on St. George Street.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap rv">
+    <p class="eyebrow">9.8 / 10 · 147 reviews</p>
+    <blockquote>"I loved the cottage right next to the ocean."</blockquote>
+    <cite>Lynette F. · August 2026</cite>
+  </div>
+</section>
+
+<section class="direct" id="book">
+  <div class="wrap split">
     <div class="rv">
-      <p class="eyebrow">Why book direct</p>
-      <h2 style="font-size:clamp(2rem,3.4vw,2.8rem)">Same homes. No middleman.</h2>
-      <div class="points">
-        <div class="point"><div class="ic">💸</div><div><h3>No third-party booking fees</h3><p>Booking here skips the service fees Airbnb and Vrbo add on top of your stay.</p></div></div>
-        <div class="point"><div class="ic">☎️</div><div><h3>You talk to Linda, not a call center</h3><p>Questions about beds, parking or a late check-in go straight to the person who knows every home.</p></div></div>
-        <div class="point"><div class="ic">🐚</div><div><h3>Like walking into Pottery Barn</h3><p>Soft blues, white beadboard and crisp linens in every home, plus beach chairs, grills and outdoor showers.</p></div></div>
-      </div>
-      <p class="quote-linda">"Linda was very efficient answering and getting things done."<br><span style="font-family:'DM Sans';font-style:normal;font-size:.85rem;color:var(--muted)">Frances V., via Expedia</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="band" aria-label="Soft beach colors">
-  <div class="band-img"><img src="https://www.visitstaugustine.com/sites/default/files/2024-03/linda-beach-cottage-2-great-room-25x15-WEB.jpg" alt="Seaside Cottage 2 great room" loading="lazy" onerror="this.remove()"></div>
-  <div class="band-copy wrap rv"><p class="eyebrow light">Inside every home</p><h2>Soft beach colors.<br>Crisp white linens.</h2><p>White beadboard, soft blues and the sound of the ocean. Guests say it's like walking into Pottery Barn.</p></div>
-</section>
-
-<section id="reviews">
-  <div class="wrap">
-    <div class="rev-top rv"><div class="score">9.8</div><div><span class="stars">★★★★★</span><br><span style="color:var(--muted)">147 reviews for Seaside Cottage 4 on Expedia</span></div></div>
-    <div class="reviews">
-      <figure class="review rv"><span class="stars">★★★★★</span><p>"I loved the cottage right next to the ocean! It was clean and comfortable and had all that was needed."</p><cite>Lynette F. · August 2026</cite></figure>
-      <figure class="review rv"><span class="stars">★★★★★</span><p>"The entire stay was outstanding! Hope to return asap!"</p><cite>Ron S. · September 2026</cite></figure>
-      <figure class="review rv"><span class="stars">★★★★★</span><p>"It was the perfect size cottage for my husband and me."</p><cite>Kellie H. · May 2026</cite></figure>
-    </div>
-  </div>
-</section>
-
-<section id="local" style="background:#fff">
-  <div class="wrap local-grid">
-    <div class="rv">
-      <p class="eyebrow">Walk to everything</p>
-      <h2 style="font-size:clamp(2rem,3.4vw,2.8rem);margin-bottom:28px">Park the car. You won't need it.</h2>
-      <ul class="walk">
-        <li><span>The beach</span><span>About 10 steps from the cottages</span></li>
-        <li><span>St. Augustine Beach Pier</span><span>Short walk</span></li>
-        <li><span>Crabby's Beachside &amp; Salt Life Food Shack</span><span>Walk</span></li>
-        <li><span>Rita's Italian Ice</span><span>Walk</span></li>
-        <li><span>Anastasia State Park</span><span>Short drive or bike</span></li>
-        <li><span>St. George Street &amp; the historic district</span><span>About 5 miles, or stay downtown</span></li>
+      <p class="eyebrow">Book direct</p>
+      <h2>Our best rate is always here.</h2>
+      <p>Book with Linda and skip the Airbnb and Vrbo fees.</p>
+      <ul class="perks">
+        <li><span>No booking fees</span><span>Direct only</span></li>
+        <li><span>Talk to your host</span><span>904 465 3852</span></li>
+        <li><span>Weddings &amp; reunions</span><span>Whole compound</span></li>
       </ul>
     </div>
-    <div class="gallery rv">
-      <div class="ph"><img src="https://www.visitstaugustine.com/sites/default/files/lindasbeach6_0.jpg" alt="LindasBeach" loading="lazy" onerror="this.remove()"></div>
-      <div class="ph"><img src="https://www.visitstaugustine.com/sites/default/files/lindasbeach7.jpg" alt="LindasBeach" loading="lazy" onerror="this.remove()"></div>
-      <div class="ph"><img src="https://www.visitstaugustine.com/sites/default/files/lindasbeach8.jpg" alt="LindasBeach" loading="lazy" onerror="this.remove()"></div>
-      <div class="ph"><img src="https://www.visitstaugustine.com/sites/default/files/lindasbeach9.jpg" alt="LindasBeach" loading="lazy" onerror="this.remove()"></div>
-    </div>
-  </div>
-</section>
-
-<section id="book">
-  <div class="wrap">
-    <div class="inquire rv">
-      <div>
-        <p class="eyebrow" style="color:#cfe0e8">Book direct</p>
-        <h2>Tell Linda your dates.</h2>
-        <p>Send your dates and group size and you'll get availability and the best rate back fast. No booking fees, ever.</p>
-        <p class="direct">Rather talk? <a href="tel:+19044653852" style="font-weight:600">904-465-3852</a><br>Email <a href="mailto:Info@Lindasbeach.com" style="font-weight:600">Info@Lindasbeach.com</a></p>
-      </div>
-      <div>
-        <form class="iq" id="iq">
-          <input placeholder="Your name" required>
-          <input type="email" placeholder="Email" required>
-          <input type="date" aria-label="Check in">
-          <input type="date" aria-label="Check out">
-          <select class="full"><option>Any home that fits</option><option>The Chautauqua</option><option>Seaside Cottage 1</option><option>Seaside Cottage 2</option><option>Seaside Cottage 3</option><option>Seaside Cottage 4</option><option>A historic downtown home</option><option>The whole beach compound</option></select>
-          <textarea class="full" rows="3" placeholder="Group size, occasion, anything we should know"></textarea>
-          <button class="btn full" type="submit">Check availability</button>
-        </form>
-        <div class="thanks" id="thanks"><strong>Thanks! This is a concept page, so nothing was sent.</strong><br>On the live site, this enquiry would reach Linda and get an instant personal reply.</div>
-      </div>
+    <div class="rv">
+      <form class="iq" id="iq">
+        <label>Name<input required></label>
+        <label>Email<input type="email" required></label>
+        <label>Check in<input type="date"></label>
+        <label>Check out<input type="date"></label>
+        <label class="full">Home<select><option>Any home that fits</option><option>The Chautauqua</option><option>Seaside Cottage 1</option><option>Seaside Cottage 2</option><option>Seaside Cottage 3</option><option>Seaside Cottage 4</option><option>A historic downtown home</option><option>The whole beach compound</option></select></label>
+        <button type="submit">Check availability</button>
+      </form>
+      <p class="thanks" id="thanks">Thank you. This is a concept page, so nothing was sent.</p>
     </div>
   </div>
 </section>
@@ -407,30 +316,28 @@ header.top.solid .btn-book{background:var(--sea-deep);color:#fff}
 
 <footer>
   <div class="wrap">
-    <span>LindasBeach · St. Augustine Beach &amp; Historic Downtown, Florida</span>
-    <span>Concept by STR Booster · details taken from public listings</span>
+    <div class="foot">
+      <div><a class="logo" href="#"><b style="font-size:1.6rem">LindasBeach</b><small>St. Augustine, Florida</small></a></div>
+      <div><h4>Stay</h4><p>Oceanfront cottages, 9th Street<br>Historic homes, downtown</p></div>
+      <div><h4>Contact</h4><p><a href="tel:+19044653852">904 465 3852</a><br><a href="mailto:Info@Lindasbeach.com">Info@Lindasbeach.com</a></p></div>
+    </div>
+    <div class="legal"><span>© LindasBeach</span><span>Concept redesign by STR Booster · details from public listings</span></div>
   </div>
 </footer>
 
 <script>
 (function(){
-  var hdr=document.getElementById('top');
-  var bandImg=document.querySelector('.band-img img');
-  function onScroll(){
-    hdr.classList.toggle('solid',window.scrollY>window.innerHeight*0.6);
-    if(bandImg&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var r=bandImg.parentNode.getBoundingClientRect();bandImg.style.transform='translateY('+(r.top*-0.12)+'px)';}
-  }
+  var hdr=document.getElementById('hdr'), menu=document.getElementById('menu');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>window.innerHeight*0.75);}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-  var tabs=document.querySelectorAll('.tabs button');
-  function show(id){
-    tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.panel===id?'true':'false');});
-    document.querySelectorAll('.panel').forEach(function(p){p.hidden=p.id!==id;});
-    document.querySelectorAll('#'+id+' .rv').forEach(function(el){el.classList.add('in');});
-  }
-  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.panel);});});
-  document.querySelectorAll('[data-tab]').forEach(function(a){a.addEventListener('click',function(){show(a.dataset.tab);});});
-  document.getElementById('where').addEventListener('change',function(e){show(e.target.selectedIndex===1?'downtown':'ocean');});
+  document.getElementById('openMenu').onclick=function(){menu.classList.add('open');menu.setAttribute('aria-hidden','false');};
+  document.getElementById('closeMenu').onclick=function(){menu.classList.remove('open');menu.setAttribute('aria-hidden','true');};
+  menu.querySelectorAll('nav a').forEach(function(a){a.onclick=function(){menu.classList.remove('open');};});
+  var track=document.getElementById('track');
+  document.querySelectorAll('.arrows button').forEach(function(b){b.onclick=function(){track.scrollBy({left:(+b.dataset.dir)*380,behavior:'smooth'});};});
   document.getElementById('iq').addEventListener('submit',function(e){e.preventDefault();this.style.display='none';document.getElementById('thanks').classList.add('show');});
+  var band=document.querySelector('.band .m img');
+  if(band&&!matchMedia('(prefers-reduced-motion: reduce)').matches){window.addEventListener('scroll',function(){var r=band.parentNode.getBoundingClientRect();band.style.transform='translateY('+(r.top*-0.1)+'px)';},{passive:true});}
   var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in');});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});

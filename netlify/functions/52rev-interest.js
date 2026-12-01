@@ -10,7 +10,7 @@
 //
 // Bot filtering. Submissions that fail these checks get the normal success reply
 // (so bots don't learn what to change) but are not sent to HighLevel:
-//   - the hidden "website" field (a honeypot real visitors never see) is filled
+//   - the hidden "website" field (sent from the form's rev_hp input) (a honeypot real visitors never see) is filled
 //   - the form was submitted less than 3 seconds after the page loaded
 //   - the request didn't come from the strbooster.com page
 //   - the name is one long random-looking word (e.g. "QoiDkKpbDIqumWQVpAbJc")
@@ -63,6 +63,11 @@ function looksLikeBot(event, d, name, email) {
 }
 
 exports.handler = async (event) => {
+  // A GET shows whether the webhook variable reached this function (never the URL itself),
+  // so a broken setup can be checked from a browser at /.netlify/functions/52rev-interest.
+  if (event.httpMethod === 'GET') {
+    return reply(200, { ok: false, error: 'Use the waitlist form.', webhook_configured: Boolean(process.env.GHL_52REV_WEBHOOK_URL) });
+  }
   if (event.httpMethod !== 'POST') return reply(405, { ok: false, error: 'Use the waitlist form.' });
 
   let d;
@@ -93,7 +98,7 @@ exports.handler = async (event) => {
   const webhook = process.env.GHL_52REV_WEBHOOK_URL;
   if (!webhook) {
     console.error('52rev-interest: GHL_52REV_WEBHOOK_URL is not set');
-    return reply(500, { ok: false, error: 'Submission could not be confirmed.' });
+    return reply(500, { ok: false, error: 'Submission could not be confirmed.', code: 'webhook_not_configured' });
   }
 
   const [first_name, ...last] = name.split(/\s+/);
@@ -135,8 +140,11 @@ exports.handler = async (event) => {
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(10000),
     });
-    return r.ok ? reply(200, { ok: true }) : reply(502, { ok: false, error: 'Submission could not be confirmed.' });
-  } catch {
-    return reply(502, { ok: false, error: 'Submission could not be confirmed.' });
+    if (r.ok) return reply(200, { ok: true });
+    console.error('52rev-interest: HighLevel webhook returned ' + r.status);
+    return reply(502, { ok: false, error: 'Submission could not be confirmed.', code: 'webhook_' + r.status });
+  } catch (e) {
+    console.error('52rev-interest: HighLevel webhook request failed: ' + (e && e.message));
+    return reply(502, { ok: false, error: 'Submission could not be confirmed.', code: 'webhook_unreachable' });
   }
 };

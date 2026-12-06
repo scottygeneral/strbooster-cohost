@@ -64,8 +64,10 @@ exports.handler = async (event) => {
   if (!d || typeof d !== 'object') return done(false, 'Something went wrong. Please try again.');
   const page = clean(d.page, 120);
   const anchor = clean(d.anchor, 60);
-  // Honeypot: people never fill the hidden "company" field.
-  if (clean(d.company, 200)) return done(true, 'You’re in.', page, anchor);
+  // Honeypot: people never fill the hidden "sb_trap" field. It used to be called
+  // "company", which browser autofill filled in for real visitors, silently
+  // dropping their signups.
+  if (clean(d.sb_trap, 200)) return done(true, 'You’re in.', page, anchor);
 
   const email = clean(d.email, 254).toLowerCase();
   const firstName = clean(d.first_name, 80);

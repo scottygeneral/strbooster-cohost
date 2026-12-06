@@ -23,6 +23,11 @@ ROOT = Path(__file__).resolve().parent.parent
 KIT_DIR = ROOT / 'assets' / 'kits'
 SKILL_DIR = ROOT / 'skills'
 GITHUB_SKILLS = 'https://github.com/scottygeneral/strbooster-cohost/tree/main/skills'
+# Skills whose source of truth lives in another public repo. skills/<slug>/ here is a
+# synced copy so the site can zip it; the GitHub link points at the original.
+GITHUB_SKILL_OVERRIDES = {
+    'ota-listing-copywriter': 'https://github.com/scottygeneral/str-booster-skills/tree/main/plugins/str-booster/skills/ota-listing-copywriter',
+}
 PLACEHOLDER_MARK = 'STATUS: placeholder'
 
 PAINS = [
@@ -68,7 +73,7 @@ JOURNEY = [
       'Note your views and bookings now, then run the audit again in 30 days.'],
      'Audit this listing for my target guest. Score the title, first photo and photo order, opening lines, fit signals, amenities, objection handling, proof and house rules from 1 to 5 with evidence. Then give me the top five fixes, free ones first, and three rewritten titles.',
      '15 minutes per listing',
-     [('listing-audit', 'Listing Audit')]),
+     [('listing-audit', 'Listing Audit'), ('skill:ota-listing-copywriter', 'OTA Listing Copywriter skill')]),
     ('distribution', 'OTA distribution',
      'One channel is one algorithm change away from an empty calendar. But every channel has its own guests, fees and rules, and the wrong one discounts your best nights.',
      ['Match the channels to your guest, your brand and your strategy: Airbnb, Vrbo, Booking.com, your own site, and niche ones like Whimstay for last-minute gaps.',
@@ -327,7 +332,7 @@ def skill_card(key, name, desc, n, step_title, kind, ready):
         extra = (f'<p class="bx-small">{len(files)} files: ' + ', '.join(html.escape(f) for f in files) + '</p>')
         links = (f'<a class="bx-file bx-file-skill" href="/skills/{key}.zip" download data-kit="{key}">Download .zip <span aria-hidden="true">↓</span></a>'
                  f'<a class="bx-file" href="/skills/{key}/SKILL.md" target="_blank" rel="noopener">Read SKILL.md</a>'
-                 f'<a class="bx-file" href="{GITHUB_SKILLS}/{key}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>')
+                 f'<a class="bx-file" href="{GITHUB_SKILL_OVERRIDES.get(key, GITHUB_SKILLS + '/' + key)}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>')
     else:
         extra = ''
         links = (f'<a class="bx-file bx-file-skill" href="/skills/{key}.zip" download data-kit="{key}">Download .zip <span aria-hidden="true">↓</span></a>'

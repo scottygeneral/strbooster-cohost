@@ -4,7 +4,7 @@
 // HighLevel workflow's Inbound Webhook, so the webhook URL never appears in
 // the page source and bots can't post to it directly.
 //
-// Needs one Netlify environment variable:
+// Optional Netlify environment variable (a built-in fallback is below):
 //   GHL_SIGNUP_WEBHOOK_URL  the URL from the "Inbound Webhook" trigger of the
 //                           HighLevel workflow "Newsletter welcome".
 // The workflow maps first_name and email to the contact, adds the tags and
@@ -24,8 +24,14 @@ function parse(event) {
   return Object.fromEntries(new URLSearchParams(raw));
 }
 
+// The HighLevel "Newsletter welcome" workflow's Inbound Webhook. The Netlify variable
+// GHL_SIGNUP_WEBHOOK_URL wins when it is set; this built-in address is the fallback,
+// added Dec 2026 because the variable did not reach the live function. The repo is
+// public, so anyone could post to this address: if junk contacts ever appear, make a
+// new Inbound Webhook in HighLevel and replace the address here.
+const DEFAULT_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/VYmmcd3zhhauMLyqAUSb/webhook-trigger/bc23ad89-4289-447f-8a56-ef6b2a8fc823';
 // Trimmed, because a pasted value often carries a stray space or line break.
-const webhookUrl = () => String(process.env.GHL_SIGNUP_WEBHOOK_URL || '').trim();
+const webhookUrl = () => String(process.env.GHL_SIGNUP_WEBHOOK_URL || DEFAULT_WEBHOOK).trim();
 
 exports.handler = async (event) => {
   const wantsJson = String((event.headers && event.headers.accept) || '').includes('application/json');

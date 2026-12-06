@@ -11,8 +11,9 @@ GitHub. scripts/build-public.py zips each one to /skills/<slug>.zip, ready to
 upload to Claude. A step resource written as "skill:<slug>" links that zip, and
 shows "Coming soon" until skills/<slug>/SKILL.md exists.
 
-The full playbook is a separate document sent by email to newsletter signups.
-The optional signup is the embedded HighLevel form "Newsletter Sign Up".
+The optional signup (newsletter_form, posted to netlify/functions/newsletter-signup.js)
+unlocks the starter pack, /skills/strbooster-starter-pack.zip, built by build-public.py.
+After any download, download-nudge.js offers the same pack in a small panel.
 """
 import html
 import re
@@ -184,7 +185,7 @@ def newsletter_form(form_id, heading_id, page):
 <div class="sb-signup-row">
 <label class="sb-field"><span>First name</span><input type="text" name="first_name" autocomplete="given-name" maxlength="80" placeholder="Jamie"></label>
 <label class="sb-field"><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
-<button type="submit" class="bx-btn sb-signup-btn">Send It To Me</button>
+<button type="submit" class="bx-btn sb-signup-btn">Send Me The Pack</button>
 </div>
 <input type="hidden" name="page" value="{page}"><input type="hidden" name="anchor" value="{form_id}">
 <label class="sb-hp" aria-hidden="true">Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
@@ -271,11 +272,11 @@ def body():
            + '</div></div></div></section>')
 
     email = ('<section class="bx-section bx-last" id="get-the-kits"><div class="bx-wrap">' + tab('Email', '✉')
-             + '<div class="bx-card bx-panel"><h2 id="pb-signup-heading">Get The Playbook.</h2>'
-             '<p class="bx-sub">The whole journey in one document. One email when a new file drops. No spam. Nothing to buy.</p>'
+             + '<div class="bx-card bx-panel"><h2 id="pb-signup-heading">Get The Starter Pack.</h2>'
+             '<p class="bx-sub">Every skill in one download, plus a setup checklist so you install them in the right order. Then one email when a new skill drops. No spam. Nothing to buy.</p>'
              + signup_form('pb-signup-form', 'pb-signup-heading') + '</div></div></section>')
 
-    return '<div class="bx">' + hero + problem + journey + how + faq + email + '</div><script src="/playbook.js" defer></script><script src="/motion.js" defer></script>'
+    return '<div class="bx">' + hero + problem + journey + how + faq + email + '</div><script src="/playbook.js" defer></script><script src="/download-nudge.js" defer></script><script src="/motion.js" defer></script>'
 
 
 def step_for(slug):
@@ -362,8 +363,8 @@ def skills_body():
             f'<ol class="bx-skills">{cards}</ol></div></div></section>')
 
     email = ('<section class="bx-section bx-last" id="get-the-kits"><div class="bx-wrap">' + tab('Email', '✉')
-             + '<div class="bx-card bx-panel"><h2 id="sk-signup-heading">Get New Skills By Email.</h2>'
-             '<p class="bx-sub">One email when a new skill drops, plus the whole journey in one document. No spam. Nothing to buy.</p>'
+             + '<div class="bx-card bx-panel"><h2 id="sk-signup-heading">Get The Starter Pack.</h2>'
+             '<p class="bx-sub">Every skill in one download, plus a setup checklist so you install them in the right order. Then one email when a new skill drops. No spam. Nothing to buy.</p>'
              + signup_form('sk-signup-form', 'sk-signup-heading', '/skills') + '</div></div></section>')
 
     faq = ('<section class="bx-section" id="faq"><div class="bx-wrap">' + tab('Questions', '?')
@@ -371,7 +372,7 @@ def skills_body():
            + ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in SKILLS_FAQ)
            + '</div></div></div></section>')
 
-    return '<div class="bx">' + hero + grid + install + faq + email + '</div><script src="/playbook.js" defer></script><script src="/motion.js" defer></script>'
+    return '<div class="bx">' + hero + grid + install + faq + email + '</div><script src="/playbook.js" defer></script><script src="/download-nudge.js" defer></script><script src="/motion.js" defer></script>'
 
 
 # ---- Structured data and llms.txt, built from the same lists as the pages ----

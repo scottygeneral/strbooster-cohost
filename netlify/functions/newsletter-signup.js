@@ -29,7 +29,7 @@ function parse(event) {
 // added Dec 2026 because the variable did not reach the live function. The repo is
 // public, so anyone could post to this address: if junk contacts ever appear, make a
 // new Inbound Webhook in HighLevel and replace the address here.
-const DEFAULT_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/VYmmcd3zhhauMLyqAUSb/webhook-trigger/bc23ad89-4289-447f-8a56-ef6b2a8fc823';
+const DEFAULT_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/VYmmcd3zhhauMLyqAUSb/webhook-trigger/ef963524-6a67-4d4a-a11f-b2a5dfc4bc2d';
 // Trimmed, because a pasted value often carries a stray space or line break.
 const webhookUrl = () => String(process.env.GHL_SIGNUP_WEBHOOK_URL || DEFAULT_WEBHOOK).trim();
 

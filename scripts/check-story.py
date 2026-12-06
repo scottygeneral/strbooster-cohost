@@ -101,8 +101,10 @@ def check(root, content_only=False):
         require(not [key for key, n in Counter(page.ids).items() if n > 1],
                 f'{name}: duplicate HTML IDs.')
         require(not page.json_errors, f'{name}: invalid structured data.')
-        require('GTM-55FK2NZ' in page_text and 'G-YQ9L9GHV31' in page_text,
-                f'{name}: existing analytics identifiers missing.')
+        # GA4 (G-YQ9L9GHV31) loads once, through the GTM container's Google tag. A second,
+        # direct gtag.js config would double-count page views, so it must stay out.
+        require('GTM-55FK2NZ' in page_text and 'gtag/js?id=' not in page_text and 'function gtag()' in page_text,
+                f'{name}: analytics must load once through GTM-55FK2NZ, with the gtag() stub for events.')
         navigation = [a for tag, a in page.tags if tag == 'a' and a.get('data-cta') == 'navigation']
         require(len(navigation) == 1 and navigation[0].get('href') in PLAYBOOK_URLS,
                 f'{name}: navigation CTA must open the free playbook.')

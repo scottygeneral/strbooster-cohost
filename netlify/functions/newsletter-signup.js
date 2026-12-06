@@ -9,7 +9,33 @@
 //                           HighLevel workflow "Newsletter welcome".
 // The workflow maps first_name and email to the contact, adds the tags and
 // sends the welcome email.
+const https = require('https');
 const TAGS = 'str-booster-brief,free-playbook';
+
+// POST JSON with Node's https module, so it works on every Netlify Node runtime
+// (global fetch and AbortSignal.timeout are missing on older ones).
+function postJson(url, payload, timeoutMs = 10000) {
+  return new Promise((resolve, reject) => {
+    const body = JSON.stringify(payload);
+    const req = https.request(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) } }, (res) => {
+      let text = '';
+      res.on('data', (c) => { if (text.length < 500) text += c; });
+      res.on('end', () => resolve({ status: res.statusCode, text: text.slice(0, 300) }));
+    });
+    req.setTimeout(timeoutMs, () => req.destroy(new Error('timed out after ' + timeoutMs + 'ms')));
+    req.on('error', reject);
+    req.end(body);
+  });
+}
+
+const payloadFor = (firstName, email, page) => ({
+  first_name: firstName,
+  email,
+  tags: TAGS,
+  source: 'strbooster.com' + (page || '/'),
+  page: page || '/',
+  signed_up_at: new Date().toISOString(),
+});
 
 const clean = (value, max) =>
   typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, max) : '';
@@ -53,6 +79,19 @@ exports.handler = async (event) => {
   // so a broken setup can be checked from a browser at /.netlify/functions/newsletter-signup.
   if (event.httpMethod === 'GET') {
     const configured = webhookUrl();
+    // ?send_sample=1 forwards one fixed test contact to HighLevel and reports its answer,
+    // so the workflow's trigger can be given a sample and the connection checked from a browser.
+    const q = event.queryStringParameters || {};
+    if (q.send_sample === '1') {
+      let result;
+      try { result = await postJson(configured, payloadFor('Website Test', 'website-test@strbooster.com', '/sample')); }
+      catch (err) { result = { error: err.message }; }
+      return {
+        statusCode: 200,
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+        body: JSON.stringify({ sample_sent: true, node: process.version, highlevel: result }),
+      };
+    }
     return {
       statusCode: 200,
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
@@ -76,24 +115,18 @@ exports.handler = async (event) => {
   const url = webhookUrl();
   if (!url) return done(false, 'Signup isn’t switched on yet. Email info@strbooster.com and we’ll add you.', page, anchor);
 
+  let forwarded;
   try {
-    const r = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        first_name: firstName,
-        email,
-        tags: TAGS,
-        source: 'strbooster.com' + (page || '/'),
-        page: page || '/',
-        signed_up_at: new Date().toISOString(),
-      }),
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!r.ok) throw new Error('Webhook returned ' + r.status);
+    forwarded = await postJson(url, payloadFor(firstName, email, page));
+    if (forwarded.status < 200 || forwarded.status >= 300) throw new Error('HighLevel returned ' + forwarded.status + ': ' + forwarded.text);
   } catch (err) {
     console.error('newsletter-signup failed', err.message);
+    if (wantsJson) {
+      return { statusCode: 502, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+        body: JSON.stringify({ ok: false, message: 'Something went wrong. Please try again, or email info@strbooster.com.', detail: err.message }) };
+    }
     return done(false, 'Something went wrong. Please try again, or email info@strbooster.com.', page, anchor);
   }
+  console.log('newsletter-signup forwarded', forwarded.status);
   return done(true, 'You’re in. Check your inbox for the welcome email.', page, anchor);
 };

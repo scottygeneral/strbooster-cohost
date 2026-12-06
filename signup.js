@@ -38,7 +38,7 @@
      track('newsletter_signup',{page:data.page,form_id:form.id});
      form.dispatchEvent(new CustomEvent('sb:signed-up',{bubbles:true}));
     }
-    else show(false,j.message||'Something went wrong. Please try again.');
+    else show(false,(j.message||'Something went wrong. Please try again.')+(j.detail?' ('+j.detail+')':''));
    }catch{show(false,'Couldn’t reach the server. Check your connection and try again.');}
    button.disabled=false;button.textContent=label;
   });

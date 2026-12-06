@@ -27,7 +27,7 @@
 <button type="submit" class="bx-btn sb-signup-btn">Send Me The Pack</button>
 </div>
 <input type="hidden" name="page" value="${page}/after-download"><input type="hidden" name="anchor" value="nudge-signup-form">
-<label class="sb-hp" aria-hidden="true">Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+<label class="sb-hp" aria-hidden="true">Leave this empty<input type="text" name="sb_trap" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore></label>
 <p class="sb-signup-status" role="status" aria-live="polite"></p>
 <p class="pb-consent-note">Unsubscribe any time. <a href="/privacy">Privacy</a>. <button type="button" class="sb-nudge-no">No thanks</button></p>
 </form>`;

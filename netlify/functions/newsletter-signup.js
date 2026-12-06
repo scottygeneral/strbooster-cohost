@@ -24,6 +24,9 @@ function parse(event) {
   return Object.fromEntries(new URLSearchParams(raw));
 }
 
+// Trimmed, because a pasted value often carries a stray space or line break.
+const webhookUrl = () => String(process.env.GHL_SIGNUP_WEBHOOK_URL || '').trim();
+
 exports.handler = async (event) => {
   const wantsJson = String((event.headers && event.headers.accept) || '').includes('application/json');
   const done = (ok, message, back, anchor) => {
@@ -40,6 +43,16 @@ exports.handler = async (event) => {
     return { statusCode: 303, headers: { Location: page + '?signup=' + (ok ? 'ok' : 'error') + hash }, body: '' };
   };
 
+  // A GET shows whether the webhook variable reached this function (never the URL itself),
+  // so a broken setup can be checked from a browser at /.netlify/functions/newsletter-signup.
+  if (event.httpMethod === 'GET') {
+    const configured = webhookUrl();
+    return {
+      statusCode: 200,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+      body: JSON.stringify({ ok: false, error: 'Use the signup form.', webhook_configured: Boolean(configured), webhook_looks_valid: /^https:\/\/\S+$/.test(configured) }),
+    };
+  }
   if (event.httpMethod !== 'POST') return done(false, 'Use the signup form.');
   const d = parse(event);
   if (!d || typeof d !== 'object') return done(false, 'Something went wrong. Please try again.');
@@ -52,7 +65,7 @@ exports.handler = async (event) => {
   const firstName = clean(d.first_name, 80);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return done(false, 'Please check your email address.', page, anchor);
 
-  const url = process.env.GHL_SIGNUP_WEBHOOK_URL;
+  const url = webhookUrl();
   if (!url) return done(false, 'Signup isn’t switched on yet. Email info@strbooster.com and we’ll add you.', page, anchor);
 
   try {

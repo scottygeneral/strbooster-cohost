@@ -26,7 +26,10 @@ document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListen
  try{sessionStorage.setItem(KEY,JSON.stringify({updated_at:Date.now(),data:attribution}));}catch{}
  window.strBoosterAttribution=()=>({...attribution});
  window.strBoosterTrack=(name,details={})=>{
+  // GA4 loads through GTM's Google tag, which also handles these gtag() event commands.
+  // The plain dataLayer event lets a GTM trigger use the same moment (e.g. a Meta Lead).
   try{if(typeof window.gtag==='function')window.gtag('event',name,{...details,send_to:GA_ID,transport_type:'beacon',page_path:location.pathname});}catch{}
+  try{(window.dataLayer=window.dataLayer||[]).push({event:'sb_'+name,...details});}catch{}
  };
  document.addEventListener('click',event=>{
   const link=event.target.closest('a[href]');if(!link)return;

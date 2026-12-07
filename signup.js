@@ -17,6 +17,7 @@
  };
  const bind=form=>{
   if(form.dataset.bound)return;form.dataset.bound='1';
+  const shownAt=Date.now();
   const status=form.querySelector('.sb-signup-status');
   const button=form.querySelector('button[type=submit]');
   const show=(ok,msg)=>{status.textContent=msg;status.dataset.state=ok?'ok':'error';};
@@ -28,6 +29,7 @@
    e.preventDefault();
    if(!form.reportValidity())return;
    const data=Object.fromEntries(new FormData(form));
+   data.elapsed_ms=Date.now()-shownAt;
    button.disabled=true;const label=button.textContent;button.textContent='Sending…';show(true,'');
    try{
     const r=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});

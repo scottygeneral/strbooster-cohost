@@ -59,6 +59,58 @@ const DEFAULT_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/VYmmcd3zhhau
 // Trimmed, because a pasted value often carries a stray space or line break.
 const webhookUrl = () => String(process.env.GHL_SIGNUP_WEBHOOK_URL || DEFAULT_WEBHOOK).trim();
 
+// Bot filtering, the same checks as 52rev-interest.js. Submissions that fail get the
+// normal success reply (so bots don't learn what to change) but are not sent to HighLevel:
+//   - the hidden "sb_trap" field (a honeypot real visitors never see) is filled
+//   - the form was sent less than 3 seconds after it appeared (signup.js sends elapsed_ms;
+//     a post without it, from a script or with JavaScript off, is treated as a bot)
+//   - the request didn't come from a strbooster.com page
+//   - the name is one long random-looking word (e.g. "QoiDkKpbDIqumWQVpAbJc")
+//   - the address is a Gmail address padded with dots (e.g. s.m.a.rq.uez7@gmail.com)
+//   - the same visitor sent more than 3 signups in 10 minutes
+const SITE_HOSTS = ['strbooster.com', 'www.strbooster.com'];
+const MIN_FILL_MS = 3000;
+const header = (event, name) => {
+  const h = event.headers || {};
+  return String(h[name] || h[name.toLowerCase()] || '');
+};
+function fromSite(event) {
+  const source = header(event, 'origin') || header(event, 'referer');
+  try { return SITE_HOSTS.includes(new URL(source).hostname); } catch { return false; }
+}
+function randomLookingName(name) {
+  if (!/^[A-Za-z]{12,}$/.test(name)) return false;
+  return (name.slice(1).match(/[A-Z]/g) || []).length >= 3;
+}
+function dotPaddedGmail(email) {
+  const [local, domain] = email.split('@');
+  if (!['gmail.com', 'googlemail.com'].includes(domain)) return false;
+  return (local.match(/\./g) || []).length >= 3;
+}
+// Per-instance memory only (it resets when Netlify starts a new instance), so it slows
+// a burst from one address rather than blocking it for good.
+const recent = new Map();
+function tooMany(event) {
+  const ip = header(event, 'x-nf-client-connection-ip') || header(event, 'client-ip') || header(event, 'x-forwarded-for').split(',')[0].trim();
+  if (!ip) return false;
+  const now = Date.now();
+  const hits = (recent.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
+  hits.push(now);
+  recent.set(ip, hits);
+  if (recent.size > 5000) recent.clear();
+  return hits.length > 3;
+}
+function looksLikeBot(event, d, firstName, email) {
+  if (clean(d.sb_trap, 200)) return 'honeypot';
+  const elapsed = Number(d.elapsed_ms);
+  if (!Number.isFinite(elapsed) || elapsed < MIN_FILL_MS) return 'too fast';
+  if (!fromSite(event)) return 'not from site';
+  if (randomLookingName(firstName)) return 'random name';
+  if (dotPaddedGmail(email)) return 'dot-padded gmail';
+  if (tooMany(event)) return 'rate limited';
+  return '';
+}
+
 exports.handler = async (event) => {
   const wantsJson = String((event.headers && event.headers.accept) || '').includes('application/json');
   const done = (ok, message, back, anchor) => {
@@ -79,19 +131,8 @@ exports.handler = async (event) => {
   // so a broken setup can be checked from a browser at /.netlify/functions/newsletter-signup.
   if (event.httpMethod === 'GET') {
     const configured = webhookUrl();
-    // ?send_sample=1 forwards one fixed test contact to HighLevel and reports its answer,
-    // so the workflow's trigger can be given a sample and the connection checked from a browser.
-    const q = event.queryStringParameters || {};
-    if (q.send_sample === '1') {
-      let result;
-      try { result = await postJson(configured, payloadFor('Website Test', 'website-test@strbooster.com', '/sample')); }
-      catch (err) { result = { error: err.message }; }
-      return {
-        statusCode: 200,
-        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-        body: JSON.stringify({ sample_sent: true, node: process.version, highlevel: result }),
-      };
-    }
+    // (The old ?send_sample=1 test link was removed in Dec 2026: anything that opened it,
+    // crawlers included, sent a test contact into HighLevel.)
     return {
       statusCode: 200,
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
@@ -103,14 +144,14 @@ exports.handler = async (event) => {
   if (!d || typeof d !== 'object') return done(false, 'Something went wrong. Please try again.');
   const page = clean(d.page, 120);
   const anchor = clean(d.anchor, 60);
-  // Honeypot: people never fill the hidden "sb_trap" field. It used to be called
-  // "company", which browser autofill filled in for real visitors, silently
-  // dropping their signups.
-  if (clean(d.sb_trap, 200)) return done(true, 'You’re in.', page, anchor);
-
   const email = clean(d.email, 254).toLowerCase();
   const firstName = clean(d.first_name, 80);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return done(false, 'Please check your email address.', page, anchor);
+  const bot = looksLikeBot(event, d, firstName, email);
+  if (bot) {
+    console.log('newsletter-signup dropped:', bot);
+    return done(true, 'You’re in. Check your inbox for the welcome email.', page, anchor);
+  }
 
   const url = webhookUrl();
   if (!url) return done(false, 'Signup isn’t switched on yet. Email info@strbooster.com and we’ll add you.', page, anchor);

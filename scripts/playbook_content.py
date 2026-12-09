@@ -11,8 +11,9 @@ GitHub. scripts/build-public.py zips each one to /skills/<slug>.zip, ready to
 upload to Claude. A step resource written as "skill:<slug>" links that zip, and
 shows "Coming soon" until skills/<slug>/SKILL.md exists.
 
-The full playbook is a separate document sent by email to newsletter signups.
-The optional signup is the embedded HighLevel form "Newsletter Sign Up".
+The optional signup (newsletter_form, posted to netlify/functions/newsletter-signup.js)
+unlocks the starter pack, /skills/strbooster-starter-pack.zip, built by build-public.py.
+After any download, download-nudge.js offers the same pack in a small panel.
 """
 import html
 import re
@@ -22,6 +23,11 @@ ROOT = Path(__file__).resolve().parent.parent
 KIT_DIR = ROOT / 'assets' / 'kits'
 SKILL_DIR = ROOT / 'skills'
 GITHUB_SKILLS = 'https://github.com/scottygeneral/strbooster-cohost/tree/main/skills'
+# Skills whose source of truth lives in another public repo. skills/<slug>/ here is a
+# synced copy so the site can zip it; the GitHub link points at the original.
+GITHUB_SKILL_OVERRIDES = {
+    'ota-listing-copywriter': 'https://github.com/scottygeneral/str-booster-skills/tree/main/plugins/str-booster/skills/ota-listing-copywriter',
+}
 PLACEHOLDER_MARK = 'STATUS: placeholder'
 
 PAINS = [
@@ -67,7 +73,7 @@ JOURNEY = [
       'Note your views and bookings now, then run the audit again in 30 days.'],
      'Audit this listing for my target guest. Score the title, first photo and photo order, opening lines, fit signals, amenities, objection handling, proof and house rules from 1 to 5 with evidence. Then give me the top five fixes, free ones first, and three rewritten titles.',
      '15 minutes per listing',
-     [('listing-audit', 'Listing Audit')]),
+     [('listing-audit', 'Listing Audit'), ('skill:ota-listing-copywriter', 'OTA Listing Copywriter skill')]),
     ('distribution', 'OTA distribution',
      'One channel is one algorithm change away from an empty calendar. But every channel has its own guests, fees and rules, and the wrong one discounts your best nights.',
      ['Match the channels to your guest, your brand and your strategy: Airbnb, Vrbo, Booking.com, your own site, and niche ones like Whimstay for last-minute gaps.',
@@ -184,10 +190,10 @@ def newsletter_form(form_id, heading_id, page):
 <div class="sb-signup-row">
 <label class="sb-field"><span>First name</span><input type="text" name="first_name" autocomplete="given-name" maxlength="80" placeholder="Jamie"></label>
 <label class="sb-field"><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
-<button type="submit" class="bx-btn sb-signup-btn">Send It To Me</button>
+<button type="submit" class="bx-btn sb-signup-btn">Send Me The Pack</button>
 </div>
 <input type="hidden" name="page" value="{page}"><input type="hidden" name="anchor" value="{form_id}">
-<label class="sb-hp" aria-hidden="true">Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+<label class="sb-hp" aria-hidden="true">Leave this empty<input type="text" name="sb_trap" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore></label>
 <p class="sb-signup-status" role="status" aria-live="polite"></p>
 <p class="pb-consent-note">One email when a new skill drops. Unsubscribe any time. <a href="/privacy.html">Privacy</a>.</p>
 </form><script src="/signup.js" defer></script>'''
@@ -271,11 +277,11 @@ def body():
            + '</div></div></div></section>')
 
     email = ('<section class="bx-section bx-last" id="get-the-kits"><div class="bx-wrap">' + tab('Email', '✉')
-             + '<div class="bx-card bx-panel"><h2 id="pb-signup-heading">Get The Playbook.</h2>'
-             '<p class="bx-sub">The whole journey in one document. One email when a new file drops. No spam. Nothing to buy.</p>'
+             + '<div class="bx-card bx-panel"><h2 id="pb-signup-heading">Get The Starter Pack.</h2>'
+             '<p class="bx-sub">Every skill in one download, plus a setup checklist so you install them in the right order. Then one email when a new skill drops. No spam. Nothing to buy.</p>'
              + signup_form('pb-signup-form', 'pb-signup-heading') + '</div></div></section>')
 
-    return '<div class="bx">' + hero + problem + journey + how + faq + email + '</div><script src="/playbook.js" defer></script><script src="/motion.js" defer></script>'
+    return '<div class="bx">' + hero + problem + journey + how + faq + email + '</div><script src="/playbook.js" defer></script><script src="/download-nudge.js" defer></script><script src="/motion.js" defer></script>'
 
 
 def step_for(slug):
@@ -326,7 +332,7 @@ def skill_card(key, name, desc, n, step_title, kind, ready):
         extra = (f'<p class="bx-small">{len(files)} files: ' + ', '.join(html.escape(f) for f in files) + '</p>')
         links = (f'<a class="bx-file bx-file-skill" href="/skills/{key}.zip" download data-kit="{key}">Download .zip <span aria-hidden="true">↓</span></a>'
                  f'<a class="bx-file" href="/skills/{key}/SKILL.md" target="_blank" rel="noopener">Read SKILL.md</a>'
-                 f'<a class="bx-file" href="{GITHUB_SKILLS}/{key}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>')
+                 f'<a class="bx-file" href="{GITHUB_SKILL_OVERRIDES.get(key, GITHUB_SKILLS + '/' + key)}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>')
     else:
         extra = ''
         links = (f'<a class="bx-file bx-file-skill" href="/skills/{key}.zip" download data-kit="{key}">Download .zip <span aria-hidden="true">↓</span></a>'
@@ -362,8 +368,8 @@ def skills_body():
             f'<ol class="bx-skills">{cards}</ol></div></div></section>')
 
     email = ('<section class="bx-section bx-last" id="get-the-kits"><div class="bx-wrap">' + tab('Email', '✉')
-             + '<div class="bx-card bx-panel"><h2 id="sk-signup-heading">Get New Skills By Email.</h2>'
-             '<p class="bx-sub">One email when a new skill drops, plus the whole journey in one document. No spam. Nothing to buy.</p>'
+             + '<div class="bx-card bx-panel"><h2 id="sk-signup-heading">Get The Starter Pack.</h2>'
+             '<p class="bx-sub">Every skill in one download, plus a setup checklist so you install them in the right order. Then one email when a new skill drops. No spam. Nothing to buy.</p>'
              + signup_form('sk-signup-form', 'sk-signup-heading', '/skills') + '</div></div></section>')
 
     faq = ('<section class="bx-section" id="faq"><div class="bx-wrap">' + tab('Questions', '?')
@@ -371,7 +377,7 @@ def skills_body():
            + ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in SKILLS_FAQ)
            + '</div></div></div></section>')
 
-    return '<div class="bx">' + hero + grid + install + faq + email + '</div><script src="/playbook.js" defer></script><script src="/motion.js" defer></script>'
+    return '<div class="bx">' + hero + grid + install + faq + email + '</div><script src="/playbook.js" defer></script><script src="/download-nudge.js" defer></script><script src="/motion.js" defer></script>'
 
 
 # ---- Structured data and llms.txt, built from the same lists as the pages ----

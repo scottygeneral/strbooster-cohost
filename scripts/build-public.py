@@ -91,6 +91,49 @@ def build_skill_zips():
     return made
 
 
+# Email-only starter pack: every skill zip in one download, plus a setup
+# checklist. The signup success message (signup.js) links it, so it is not
+# linked from any page. Keep STARTER_PACK in step with signup.js.
+STARTER_PACK = 'strbooster-starter-pack.zip'
+
+
+def starter_checklist(slugs):
+    """START-HERE.md for the starter pack, built from the journey steps so it never drifts."""
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    from playbook_content import JOURNEY
+    lines = ['# STR Booster Starter Pack', '',
+             'Every free STR Booster Claude skill in one download. Thanks for signing up.', '',
+             '## Install (2 minutes per skill)', '',
+             '1. Unzip this pack once. Inside, each skill is its own .zip file. Do not unzip those.',
+             '2. In Claude, open Settings, find Skills, and upload a skill .zip.',
+             '3. Turn on code execution if Claude asks. Some skills run a small script.',
+             '4. Ask for the job in plain words. Claude picks the right skill on its own.', '',
+             '## Setup checklist (go in order)', '',
+             'Step 1 matters most: every later skill reads the business-brain.md file it makes.', '']
+    for n, step in enumerate(JOURNEY, 1):
+        title, when, resources = step[1], step[5], step[6]
+        files = []
+        for key, name in resources:
+            slug = key[6:] if key.startswith('skill:') else key
+            if slug in slugs:
+                files.append(f'{name} (`{slug}.zip`)')
+        if files:
+            lines.append(f'- [ ] **Step {n}. {title}** ({when}): ' + ', '.join(files))
+        else:
+            lines.append(f'- [ ] **Step {n}. {title}** ({when}): prompt only, see https://strbooster.com/playbook#step-{n}')
+    lines += ['', '## Next', '',
+              'Full walkthrough with the prompt for each step: https://strbooster.com/playbook',
+              'Free community of hosts using these skills: https://strbooster.com/community',
+              'You will get one email when a new skill drops.', '']
+    return '\n'.join(lines)
+
+
+def build_starter_pack(slugs):
+    entries = [('START-HERE.md', starter_checklist(set(slugs)).encode('utf-8'))]
+    entries += [(f'skills/{slug}.zip', (OUT / 'skills' / f'{slug}.zip').read_bytes()) for slug in sorted(slugs)]
+    write_zip(OUT / 'skills' / STARTER_PACK, entries)
+
+
 def resolves(url_path):
     """True when a site path like /assets/x.png or /52rev exists in _site."""
     rel = url_path.lstrip('/')
@@ -114,6 +157,7 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dest)
     zips = build_skill_zips()
+    build_starter_pack(zips)
 
     # Paths handled by netlify.toml redirects rather than files.
     redirected = {'/community', '/community.html'}
@@ -131,6 +175,7 @@ def main():
     pages = len(list(OUT.glob('*.html')))
     print(f'Published {len(files)} files ({pages} HTML pages) to _site/.')
     print(f'Packaged {len(zips)} Claude skills as /skills/*.zip: {", ".join(zips)}')
+    print(f'Packaged the email starter pack as /skills/{STARTER_PACK} ({len(zips)} skills + START-HERE.md).')
     if missing:
         print('FAIL: published pages reference files that are not in _site/:')
         for item in sorted(missing):

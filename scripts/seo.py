@@ -32,8 +32,7 @@ FOUNDER = {'@type': 'Person', '@id': BASE + '/#founder', 'name': 'David Anthony 
 ORGANIZATION = {'@type': 'Organization', '@id': BASE + '/#organization', 'name': 'STR Booster', 'url': BASE + '/',
                 'email': 'info@strbooster.com',
                 'description': ('STR Booster shares free growth systems for short-term rental hosts and property '
-                                'managers, built on Claude: a nine-step STR AI Journey and free Claude skills. '
-                                'Nothing is for sale.'),
+                                'managers, built on Claude: a nine-step STR AI Journey and free Claude skills.'),
                 'slogan': 'Growth systems for short-term rentals. Built on Claude.',
                 'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/logo-512.png', 'width': 512, 'height': 512},
                 'parentOrganization': {'@type': 'Organization', 'name': 'Green Door Hotel Inc.'},
@@ -64,7 +63,7 @@ RETIRED_STORY_PAGES = frozenset({
     'our-approach.html',
 })
 META = {
- 'index': ('Growth Systems for Short-Term Rentals, Built on Claude', 'Free growth systems for short-term rental hosts and managers, built on Claude: a nine-step journey and free Claude skills. No new apps, nothing to buy.'),
+ 'index': ('Growth Systems for Short-Term Rentals, Built on Claude', 'Free growth systems for short-term rental hosts and managers, built on Claude: a nine-step journey and free Claude skills. No new apps.'),
  'our-approach': ('Vacation Rental Growth Strategy', 'Connect guest positioning, pricing, marketing and automation in one vacation rental growth strategy. Build a more valuable stay and a stronger business.'),
  'growth-services': ('Short-Term Rental Growth Systems & Pricing', 'Direct Revenue, Owner Acquisition and Growth Partner plans for STR managers with 10 to 100 doors, with starting prices, guarantees and a free Growth Audit.'),
  'owner-acquisition': ('Owner Acquisition for Vacation Rental Managers', 'Win more owner contracts with an owner landing page, revenue estimates, AI follow-up and nurture for owners and realtors. Built and run for property managers.'),

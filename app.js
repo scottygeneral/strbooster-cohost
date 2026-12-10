@@ -49,6 +49,8 @@ document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListen
   }else if(link.rel.split(/\s+/).includes('sponsored')){
    const partner=link.closest('article')?.querySelector('h2,h3')?.textContent.trim();
    if(partner)window.strBoosterTrack('affiliate_click',{...detail,partner_name:partner});
+  }else if(url.origin===location.origin&&/^\/owner-pipeline-blueprint(\.html)?$/.test(url.pathname)&&location.pathname.indexOf('/owner-pipeline-blueprint')!==0){
+   window.strBoosterTrack('blueprint_open',{...detail,from_page:location.pathname});
   }else if(url.origin===location.origin&&url.pathname==='/get-expert-help.html'){
    window.strBoosterTrack('service_enquiry_click',{...detail,service:clean(url.searchParams.get('service'))||'general'});
   }

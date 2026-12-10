@@ -1,6 +1,6 @@
 # STR Booster — Growth Systems for STR Property Managers
 
-> **Here for the free Claude skills?** Browse them at [strbooster.com/skills](https://strbooster.com/skills?utm_source=github&utm_medium=readme&utm_campaign=site-repo), or **[get the starter pack by email](https://strbooster.com/?utm_source=github&utm_medium=readme&utm_campaign=site-repo#get-the-playbook)**: every skill in one download plus a setup checklist, and one email when a new skill drops. Free, nothing for sale.
+> **Here for the free Claude skills?** Browse them at [strbooster.com/skills](https://strbooster.com/skills?utm_source=github&utm_medium=readme&utm_campaign=site-repo), or **[get the starter pack by email](https://strbooster.com/?utm_source=github&utm_medium=readme&utm_campaign=site-repo#get-the-playbook)**: every skill in one download plus a setup checklist, and one email when a new skill drops. Free.
 >
 > The rest of this README is build notes for the website.
 

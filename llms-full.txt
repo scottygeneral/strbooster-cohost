@@ -1,6 +1,6 @@
 # STR Booster
 
-> STR Booster shares free growth systems for short-term rental hosts and property managers, built on Claude: a nine-step STR AI Journey and free, downloadable Claude skills. Nothing is for sale: no services, no pricing, no affiliate links. Founded by David Anthony Scott. A division of Green Door Hotel Inc.
+> STR Booster shares free growth systems for short-term rental hosts and property managers, built on Claude: a nine-step STR AI Journey and free, downloadable Claude skills, with no affiliate links. Founded by David Anthony Scott. A division of Green Door Hotel Inc.
 
 Key facts:
 
@@ -100,7 +100,7 @@ The STR AI Journey is a free, nine-step system for running a short-term rental b
 
 ### Is it really free?
 
-Yes. The journey, the prompts, the files and the emailed playbook are free, and there is nothing to buy. You do not need to sign up to use anything on this page.
+Yes. The journey, the prompts, the files and the emailed playbook are free. You do not need to sign up to use anything on this page.
 
 ### What order should I follow?
 
@@ -132,7 +132,7 @@ Download the skill’s .zip without unzipping it. In Claude, open Settings, find
 
 ### Are these skills free?
 
-Yes. Every skill is free to download, use and change. There is no sign-up, and nothing is for sale.
+Yes. Every skill is free to download, use and change. There is no sign-up.
 
 ### Which skill should I start with?
 

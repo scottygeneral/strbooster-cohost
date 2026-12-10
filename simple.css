@@ -180,7 +180,7 @@ a.bx-file:hover { background: var(--ink); color: var(--cream); }
   .bx-tabbar a { text-align: center; padding: 10px 2px; color: var(--ink); text-decoration: none; font: 700 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
   .bx-home { padding-bottom: 60px; }
 }
-/* No testimonial badge: nothing is for sale. */
+/* No testimonial badge. */
 .bx-home .sb-reviews, body:has(.bx) .sb-reviews { display: none; }
 /* Footer on the same ink as the panels' borders */
 .site-footer.story-footer { background: var(--ink); border-top: 4px solid var(--ink); }

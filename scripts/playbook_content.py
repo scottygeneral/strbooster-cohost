@@ -128,7 +128,7 @@ SKILLS_ANSWER = ('A Claude skill is a small folder of instructions, and sometime
                  'marketing plan and guest experience. They are free and open on GitHub.')
 JOURNEY_FAQ = [
     ('What is the STR AI Journey?', JOURNEY_ANSWER),
-    ('Is it really free?', 'Yes. The journey, the prompts, the files and the emailed playbook are free, and there is nothing to buy. You do not need to sign up to use anything on this page.'),
+    ('Is it really free?', 'Yes. The journey, the prompts, the files and the emailed playbook are free. You do not need to sign up to use anything on this page.'),
     ('What order should I follow?', 'Go in order. Step 1, the business brain, gives Claude your goals, numbers and rules, and every later skill reads it. Property managers who want more homes can jump to step 8 once steps 1 to 3 are done.'),
     ('How long does the journey take?', 'Step 1 takes about 45 minutes, once. Most other steps take 15 to 60 minutes to set up, then a few minutes each week or month to run.'),
     ('Why Claude?', 'One assistant, set up once with your facts, replaces a pile of single-purpose apps. Projects keep each property’s facts together, and Skills let Claude follow the same steps every time.'),
@@ -139,7 +139,7 @@ JOURNEY_FAQ = [
 SKILLS_FAQ = [
     ('What is a Claude skill?', SKILLS_ANSWER),
     ('How do I install a Claude skill?', 'Download the skill’s .zip without unzipping it. In Claude, open Settings, find Skills and upload the .zip. Then ask for the job in plain words and Claude uses the skill on its own.'),
-    ('Are these skills free?', 'Yes. Every skill is free to download, use and change. There is no sign-up, and nothing is for sale.'),
+    ('Are these skills free?', 'Yes. Every skill is free to download, use and change. There is no sign-up.'),
     ('Which skill should I start with?', 'Start with The Brain. It builds your business-brain.md file with your goals, numbers and rules, and the other skills read that file so their answers fit your business.'),
     ('Can I use a skill without uploading it?', 'Yes. Every skill is plain text. You can read SKILL.md on the site or on GitHub, and the single-file .md kits also work dropped into a Claude project.'),
     ('Can I change a skill to fit my business?', 'Yes. Edit the text in SKILL.md, zip the folder again and upload it. Every skill is open on GitHub, so you can see exactly what it tells Claude to do.'),
@@ -278,7 +278,7 @@ def body():
 
     email = ('<section class="bx-section bx-last" id="get-the-kits"><div class="bx-wrap">' + tab('Email', '✉')
              + '<div class="bx-card bx-panel"><h2 id="pb-signup-heading">Get The Starter Pack.</h2>'
-             '<p class="bx-sub">Every skill in one download, plus a setup checklist so you install them in the right order. Then one email when a new skill drops. No spam. Nothing to buy.</p>'
+             '<p class="bx-sub">Every skill in one download, plus a setup checklist so you install them in the right order. Then one email when a new skill drops. No spam.</p>'
              + signup_form('pb-signup-form', 'pb-signup-heading') + '</div></div></section>')
 
     return '<div class="bx">' + hero + problem + journey + how + faq + email + '</div><script src="/playbook.js" defer></script><script src="/download-nudge.js" defer></script><script src="/motion.js" defer></script>'
@@ -369,7 +369,7 @@ def skills_body():
 
     email = ('<section class="bx-section bx-last" id="get-the-kits"><div class="bx-wrap">' + tab('Email', '✉')
              + '<div class="bx-card bx-panel"><h2 id="sk-signup-heading">Get The Starter Pack.</h2>'
-             '<p class="bx-sub">Every skill in one download, plus a setup checklist so you install them in the right order. Then one email when a new skill drops. No spam. Nothing to buy.</p>'
+             '<p class="bx-sub">Every skill in one download, plus a setup checklist so you install them in the right order. Then one email when a new skill drops. No spam.</p>'
              + signup_form('sk-signup-form', 'sk-signup-heading', '/skills') + '</div></div></section>')
 
     faq = ('<section class="bx-section" id="faq"><div class="bx-wrap">' + tab('Questions', '?')
@@ -433,8 +433,8 @@ def llms_txt(full=False):
     rows = [r for r in catalog() if r[6]]
     out = ['# STR Booster', '',
            '> STR Booster shares free growth systems for short-term rental hosts and property managers, built on Claude: '
-           'a nine-step STR AI Journey and free, downloadable Claude skills. Nothing is for sale: no services, no pricing, '
-           'no affiliate links. Founded by David Anthony Scott. A division of Green Door Hotel Inc.', '',
+           'a nine-step STR AI Journey and free, downloadable Claude skills, with no affiliate links. '
+           'Founded by David Anthony Scott. A division of Green Door Hotel Inc.', '',
            'Key facts:', '',
            '- What it is: a free, open playbook and skill library for running a short-term rental (vacation rental, Airbnb, Vrbo) business with Claude.',
            '- Who it is for: hosts who run everything themselves, and property managers and co-hosts who want to win more homes.',

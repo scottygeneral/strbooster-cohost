@@ -467,6 +467,7 @@ def llms_txt(full=False):
             f'- [How to identify your ideal vacation rental guest]({SITE}/guest-positioning-guide)',
             f'- [Vacation rental pricing and marketing: a weekly plan]({SITE}/weekly-revenue-guide)',
             f'- [Short-term rental automation: where to start]({SITE}/automation-guide)',
+            f'- [Owner pipeline blueprint]({SITE}/owner-pipeline-blueprint): six steps for hosts and property managers to win more property owners, with outreach templates and a GoHighLevel setup.',
             f'- [Guest Intel]({SITE}/guest-intel): free tool that identifies a rental\'s ideal guest.',
             f'- [52Rev]({SITE}/52rev): weekly revenue marketing planning (free beta waitlist).',
             f'- [All resources]({SITE}/resources)', '']

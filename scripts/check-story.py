@@ -165,8 +165,16 @@ def check(root, content_only=False):
     playbook = texts.get('playbook.html', '')
     require('newsletter-signup' in playbook and 'newsletter-signup' in texts['index.html'] and 'mailto:info@strbooster.com' in texts['index.html'],
             'Playbook signup form and a contact email are required.')
-    require(not any('fp_ref=' in t or 'rel="sponsored' in t for t in texts.values()),
+    # Affiliate links are retired site-wide. The one exception, approved by David on
+    # 2026-12-10, is the owner pipeline blueprint's GoHighLevel referral link, which
+    # must keep its affiliate note and rel="sponsored".
+    AFFILIATE_PAGES = {'owner-pipeline-blueprint.html'}
+    require(not any('fp_ref=' in t or 'rel="sponsored' in t for n, t in texts.items() if n not in AFFILIATE_PAGES),
             'Affiliate links are retired: no page may carry one.')
+    for n in AFFILIATE_PAGES:
+        t = texts.get(n, '')
+        require('fp_ref=' not in t or 'Affiliate note.' in t,
+                f'{n}: affiliate links need the affiliate note.')
 
     # Structured data must match what visitors read: offer prices visible on the
     # page, and every FAQ in the schema shown in the page's FAQ block.

@@ -433,7 +433,7 @@ def llms_txt(full=False):
     rows = [r for r in catalog() if r[6]]
     out = ['# STR Booster', '',
            '> STR Booster shares free growth systems for short-term rental hosts and property managers, built on Claude: '
-           'a nine-step STR AI Journey and free, downloadable Claude skills, with no affiliate links. '
+           'a nine-step STR AI Journey and free, downloadable Claude skills. '
            'Founded by David Anthony Scott. A division of Green Door Hotel Inc.', '',
            'Key facts:', '',
            '- What it is: a free, open playbook and skill library for running a short-term rental (vacation rental, Airbnb, Vrbo) business with Claude.',

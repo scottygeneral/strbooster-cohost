@@ -4,7 +4,7 @@
 >
 > The rest of this README is build notes for the website.
 
-STR Booster builds growth systems for short-term rental hosts and property managers on Claude and shares them for free (Nov 2026: services, pricing, audience sizing and affiliate links were removed). The main entry point is the free STR AI Playbook at `/playbook`, with five Claude kits in `assets/kits/`. Former service pages redirect to `/playbook` (see `netlify.toml`).
+STR Booster builds growth systems for short-term rental hosts and property managers on Claude and shares them for free (Nov 2026: services, pricing and audience sizing were removed; Dec 2026: the "nothing for sale" and "no affiliate links" claims were dropped, and affiliate links are disclosed only where they appear). The main entry point is the free STR AI Playbook at `/playbook`, with five Claude kits in `assets/kits/`. Former service pages redirect to `/playbook` (see `netlify.toml`).
 
 The primary site-wide CTA is **Get the free playbook** (`/playbook`). `scripts/check-story.py` enforces it and fails the build if any page carries an affiliate link.
 

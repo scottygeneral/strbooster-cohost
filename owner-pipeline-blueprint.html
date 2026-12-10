@@ -230,7 +230,7 @@ footer b{color:var(--ink)}
 <section class="band" id="start"><div class="wrap">
 <h2>Before you start, you need <mark>three things</mark></h2>
 <div class="need">
-<div class="panel"><svg class="big ic"><use href="#i-tool"/></svg><h3>One place to run it</h3><p>A GoHighLevel account holds your contacts, emails, texts, landing page, pipeline and calendar, so nothing lives in five different apps.</p><p style="margin-top:18px"><a class="btn" data-ghl href="https://www.gohighlevel.com/" target="_blank" rel="noopener">Start your trial</a></p></div>
+<div class="panel"><svg class="big ic"><use href="#i-tool"/></svg><h3>One place to run it</h3><p>A GoHighLevel account holds your contacts, emails, texts, landing page, pipeline and calendar, so nothing lives in five different apps.</p><p style="margin-top:18px"><a class="btn" data-ghl href="https://www.gohighlevel.com/?fp_ref=str-booster-18" target="_blank" rel="noopener sponsored">Start your trial</a></p></div>
 <div class="panel"><svg class="big ic"><use href="#i-gift"/></svg><h3>One free offer</h3><p>A rental projection for the owner's own home: what it could earn as a short-term rental. People reply to something made for them.</p></div>
 <div class="panel"><svg class="big ic"><use href="#i-clock"/></svg><h3>A little time, every day</h3><p>Setup takes a few evenings. After that, 30 minutes a day to answer replies, make projections and call your hot leads.</p></div>
 </div>
@@ -256,13 +256,14 @@ footer b{color:var(--ink)}
 <span class="pill">Your next move</span>
 <h2 style="margin-top:16px">Start with <mark>step 1</mark> tonight</h2>
 <p>Pick your area and owner type, open your GoHighLevel account, and import your first 25 owners. Your first small batch will teach you more than a month of planning.</p>
-<p style="margin-top:22px"><a class="btn" data-ghl href="https://www.gohighlevel.com/" target="_blank" rel="noopener">Open GoHighLevel</a></p>
+<p style="margin-top:22px"><a class="btn" data-ghl href="https://www.gohighlevel.com/?fp_ref=str-booster-18" target="_blank" rel="noopener sponsored">Open GoHighLevel</a></p>
 <p class="mini">Your ticks and worksheet answers stay saved in this browser.</p>
 </div></div>
 </section>
 
 <footer class="band"><div class="wrap">
 <p><b>Play by the rules.</b> Every cold email needs your business address and an easy way to unsubscribe. Only text people who gave you their number or permission to text. Check your city's short-term rental rules before you pitch a property, and show projections as ranges, never promises.</p>
+<p><b>Affiliate note.</b> Some links in this guide are affiliate links. If you sign up through them, STR Booster may earn a commission at no extra cost to you. We only recommend tools we use ourselves.</p>
 <p>The projection numbers shown in step 3 are a sample for illustration.</p>
 <div class="foot"><a href="/" aria-label="STR Booster home"><img src="/assets/owner-pipeline/logo-light.webp" width="981" height="177" alt="STR Booster" loading="lazy"></a><span class="links"><a href="/resources">MORE FREE GUIDES</a><a href="/privacy">PRIVACY</a><a href="/terms">TERMS</a></span></div>
 </div></footer>
@@ -270,7 +271,7 @@ footer b{color:var(--ink)}
 
 <script>
 {
-const GHL_LINK = "https://www.gohighlevel.com/";
+const GHL_LINK = "https://www.gohighlevel.com/?fp_ref=str-booster-18";
 
 const route = [
  ["i-target","Target","Pick who you want"],
@@ -331,7 +332,7 @@ const msgs = [
 const realtor = "Hi {name}, it's {your name}. I manage short-term rentals in {area}. When your investor buyers ask what a home could earn, I'll make them a free rental projection, quick turnaround. Can I send you a sample?";
 
 const ck = (i,j,t)=>`<li><label><input type="checkbox" id="c${i}-${j}"><span>${t}</span></label></li>`;
-const btn = `<a class="btn" data-ghl href="https://www.gohighlevel.com/" target="_blank" rel="noopener">Set this up in GoHighLevel</a>`;
+const btn = `<a class="btn" data-ghl href="https://www.gohighlevel.com/?fp_ref=str-booster-18" target="_blank" rel="noopener sponsored">Set this up in GoHighLevel</a>`;
 
 document.getElementById("steps").innerHTML = steps.map((s,i)=>{
  const n=i+1;
@@ -353,7 +354,7 @@ document.getElementById("months").innerHTML = mv.map(v=>`<span class="${v>=90?"p
 document.getElementById("mlab").innerHTML = [...ml].map(c=>`<span>${c}</span>`).join("");
 
 for(const a of document.querySelectorAll("[data-ghl]")){
- a.href = GHL_LINK; a.target="_blank"; a.rel="noopener";
+ a.href = GHL_LINK; a.target="_blank"; a.rel="noopener sponsored";
  if(GHL_LINK.startsWith("[")) a.classList.add("ph");
 }
 

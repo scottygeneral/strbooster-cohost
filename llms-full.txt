@@ -16,6 +16,7 @@ Key facts:
 - [The STR AI Journey](https://strbooster.com/playbook): The STR AI Journey is a free, nine-step system for running a short-term rental business with Claude. Each step names one problem, gives you a prompt to copy and a Claude skill to download, and builds on the step before it: set up your business brain first, then brand, guests, listings, channels, marketing, pricing, owners and guest experience.
 - [Claude skills](https://strbooster.com/skills): A Claude skill is a small folder of instructions, and sometimes scripts and templates, that teaches Claude to do one job the same way every time. These skills cover short-term rental work such as the business brain, brand guide, guest intelligence report, channel plan, marketing plan and guest experience. They are free and open on GitHub.
 - [All skills on GitHub](https://github.com/scottygeneral/strbooster-cohost/tree/main/skills): source for every skill.
+- [About David Anthony Scott](https://strbooster.com/about): the founder's background, credentials and LinkedIn.
 
 ## The nine steps
 

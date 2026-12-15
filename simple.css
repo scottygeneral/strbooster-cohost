@@ -90,7 +90,7 @@ em { color: var(--brand); }
 .bx-stats li { margin: 0; background: var(--cream); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 6px 10px; }
 .bx-stats b { display: block; font: 700 1.15rem/1.1 var(--sans); color: var(--ink); }
 .bx-stats small { font: 600 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
-.bx-photo figcaption { background: var(--ink); color: var(--cream); padding: 14px 16px; font: 700 1.25rem/1.2 var(--sans); letter-spacing: -.01em; }
+.bx-photo .bx-cap { background: var(--ink); color: var(--cream); padding: 14px 16px; font: 700 1.25rem/1.2 var(--sans); letter-spacing: -.01em; }
 
 /* Problem diagram */
 .bx-diagram { display: grid; justify-items: center; padding-top: 6px; }
@@ -191,8 +191,8 @@ a.bx-file:hover { background: var(--ink); color: var(--cream); }
 .bx-tab span { color: #a9dbbc; }
 /* Hero photo: founder caption only */
 .bx-photo img { object-position: 50% 30%; }
-.bx-photo figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 1.05rem; }
-.bx-photo figcaption span { font: 700 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #a9dbbc; }
+.bx-photo .bx-cap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 1.05rem; }
+.bx-photo .bx-cap span { font: 700 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #a9dbbc; }
 
 /* ===== STR Booster signature layer (Nov 23): electric lime, floor-plan paper, key tags ===== */
 :root { --lime: #c4f421; --lime-ink: #0d1f2d; }
@@ -213,7 +213,7 @@ body {
 .bx-path:hover, .bx-routes a:hover, .bx-stack li:not(.is-first) a:hover, a.bx-file:hover { background: var(--lime); color: var(--lime-ink); }
 .bx-path small { color: var(--ink); background: var(--lime); display: inline-block; padding: 4px 6px; }
 .bx h1 .hl, .bx mark { background: linear-gradient(transparent 58%, var(--lime) 58%); color: inherit; }
-.bx-photo figcaption span { color: var(--lime); }
+.bx-photo .bx-cap span { color: var(--lime); }
 .bx-you i { color: var(--lime); }
 .pb-copy:hover { background: var(--lime); color: var(--lime-ink); }
 ::selection { background: var(--lime); color: var(--lime-ink); }
@@ -240,17 +240,17 @@ body {
 @media (max-width: 560px) { .ac-list { grid-template-columns: 1fr; } }
 .bx-tab > span[aria-hidden] { display: none; }
 /* Proof line under the founder photo */
-.bx-photo figcaption { display: block; }
+.bx-photo .bx-cap { display: block; }
 .bx-photo .bx-who { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .bx-photo .bx-proof { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgb(255 255 255 / .2); font: 600 11px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #dfe8e4; }
 .bx-photo .bx-proof b { color: var(--lime); }
 .bx-photo .bx-proof i { font-style: normal; margin: 0 6px; color: var(--lime); }
 .bx-photo .bx-proof cite { font-style: normal; }
-.bx-photo figcaption .bx-who { font: 700 1.05rem/1.2 var(--sans); letter-spacing: -.01em; text-transform: none; color: #fff; }
+.bx-photo .bx-cap .bx-who { font: 700 1.05rem/1.2 var(--sans); letter-spacing: -.01em; text-transform: none; color: #fff; }
 .bx-paths-one { grid-template-columns: minmax(0, 520px); }
 
 /* ===== Bigger problem diagram ===== */
-#problem .bx-split { grid-template-columns: 1.15fr 1fr; }
+@media (min-width: 861px) { #problem .bx-split { grid-template-columns: 1.15fr 1fr; } }
 .bx-diagram { padding: 10px 0 6px; }
 .bx-you { padding: 16px 26px; gap: 14px; box-shadow: 6px 6px 0 var(--ink); border-width: 4px; }
 .bx-you .bx-ico { font-size: 32px; }
@@ -323,3 +323,30 @@ body {
 .sb-signup-compact .sb-signup-btn { width: 100%; }
 @media (prefers-reduced-motion: reduce) { .sb-nudge { transition: none; transform: none; } }
 @media (max-width: 720px) { .sb-nudge { right: 16px; bottom: 76px; } }
+
+/* Homepage changes from the Dec 2026 heatmaps: hero buttons, early starter-pack form,
+   clickable founder card (to /about) with a LinkedIn link, clickable journey stages. */
+.bx-hero-actions { margin-top: 26px; }
+.bx-btn-lg { padding: 15px 22px; font-size: 17px; gap: 8px; }
+.bx-hero-note { margin: 16px 0 0; max-width: 520px; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+.bx-photo-link { display: block; color: inherit; text-decoration: none; }
+.bx-photo .bx-cap { display: block; }
+.bx-photo .bx-cap .bx-meet { display: inline-flex; gap: 6px; margin-top: 10px; font: 700 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--lime, #c4f421); }
+.bx-photo-link:hover .bx-meet, .bx-photo-link:focus-visible .bx-meet { text-decoration: underline; text-underline-offset: 4px; }
+.bx-photo-link:hover img { filter: saturate(1.08); }
+.bx-linkedin { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 42px; height: 42px; background: #fff; color: #0a66c2; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.bx-linkedin:hover { background: var(--ink); color: #fff; }
+.bx-pack-top { padding-top: clamp(36px, 5vw, 56px); }
+.bx-pack-band { margin-top: 0; border-color: var(--ink); }
+.bx-kicker { margin: 0 0 8px; font: 700 12px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
+.bx-pack-band .pb-consent-note { margin: 6px 0 0; font-size: .9rem; }
+.bx-stack a { grid-template-columns: 34px 1fr auto; }
+.bx-go { font: 700 1.3rem/1 var(--mono); font-style: normal; transition: transform .15s ease; }
+.bx-stack a:hover .bx-go { transform: translateX(4px); }
+.bx-about-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; margin-top: 14px; }
+.bx-about-hero .bx-photo img { height: 380px; }
+.bx-about .bx-lede { font-size: 1.15rem; line-height: 1.55; color: var(--ink-2); margin: 18px 0 0; }
+.bx-about .bx-list a { color: var(--brand); font-weight: 600; }
+.bx-quote { margin: 24px 0 0; padding: 16px 18px; border-left: 6px solid var(--lime, #c4f421); background: var(--tan); font: 500 1.1rem/1.5 var(--sans); color: var(--ink); }
+@media (max-width: 860px) { .bx-about-hero { grid-template-columns: 1fr; } .bx-about-hero .bx-photo { max-width: 420px; } }
+@media (prefers-reduced-motion: reduce) { .bx-go { transition: none; } }

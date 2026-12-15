@@ -124,6 +124,52 @@ body=hero('Get Expert Help','Let’s identify the right<br><em>support for your 
 body+=section('<div class="grid two contact-options">'+card('Book a conversation','Use the STR Booster booking calendar to find a time to discuss your rental and the support you need.','https://links.strbooster.com/widget/booking/OnBzpe1qEasSowPwkxXU','Open the booking calendar ↗')+card('Share your priorities by email','Include your listing link, property count, current tools and the main challenge you want to solve.','mailto:info@strbooster.com?subject=STR%20Booster%20growth%20support','Email David')+'</div><p class="note">The booking calendar opens the existing STR Booster scheduling service.</p>','white')
 body+=section(intro('Not ready for implementation?','Start with the community.','Join Host Growth Hub for free and explore the resources at your own pace.')+btn('Join the Free Community','https://my.hostgrowthhub.com/communities/groups/host-growth-hub/home?invite=6aa7a9206e3c5d8ede86e13d'))
 page('get-expert-help','Get Expert Help','Discuss a focused growth project or ongoing revenue and automation support for your rental.',body)
+# About David (Dec 2026): the founder card and the "Who is behind STR Booster?" FAQ were the
+# most-viewed trust signals in the homepage heatmaps, so they link here. Short on purpose,
+# and it ends with the starter pack form so the visit turns into a signup.
+LINKEDIN='https://www.linkedin.com/in/david-anthony-scott/'
+about_li='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.75v5.7h-4v-5.05c0-1.2-.02-2.75-1.75-2.75-1.75 0-2.02 1.3-2.02 2.66v5.14h-4v-11Z"/></svg>'
+body=f'''<div class="bx bx-about"><section class="bx-section" aria-labelledby="about-title"><div class="bx-wrap">
+<p class="bx-tab"><span aria-hidden="true">●</span>About</p>
+<div class="bx-about-hero">
+<div class="bx-card bx-panel" style="margin-top:0">
+<h1 id="about-title">Hi, I’m David.</h1>
+<p class="bx-lede">I’ve spent my career in hospitality, helping independent lodging owners build brands that earn more and depend less on the booking sites. STR Booster is where I share the systems I use, built on Claude, so hosts and managers can run a leaner, more profitable rental without adding another app.</p>
+<ul class="bx-list bx-list-wide">
+<li><span class="bx-ico" aria-hidden="true">▤</span><div><strong>300+ lodging properties.</strong><span>Short-term rentals and boutique hotels, from pricing and positioning to guest marketing and automation.</span></div></li>
+<li><span class="bx-ico" aria-hidden="true">◆</span><div><strong>Cornell certified.</strong><span>Hotel Real Estate Investments and Asset Management, eCornell (2018). I look at a rental as an asset, not just a stay.</span></div></li>
+<li><span class="bx-ico" aria-hidden="true">✎</span><div><strong>Author of <cite>Booked Solid</cite>.</strong><span>A guide to building lodging brands that win direct bookings and guest loyalty. <a href="https://www.amazon.com/dp/B0FF3BR42Q" target="_blank" rel="noopener noreferrer">See it on Amazon ↗</a></span></div></li>
+<li><span class="bx-ico" aria-hidden="true">in</span><div><strong>Nearly 5,000 followers on LinkedIn.</strong><span>Where I share what is working in hospitality and AI. <a href="{LINKEDIN}" target="_blank" rel="noopener noreferrer" data-cta="about-linkedin">Follow me on LinkedIn ↗</a></span></div></li>
+</ul>
+<p class="bx-quote">“Software is not the strategy. The strategy is knowing which guest to win, what the stay is worth, and which parts of the business should run without you.”</p>
+</div>
+<div class="bx-card bx-photo">
+<img src="/assets/david-founder-lime.webp" alt="David Anthony Scott, founder of STR Booster" width="800" height="800" fetchpriority="high">
+<span class="bx-cap"><span class="bx-who">David Anthony Scott <span>Founder</span></span><span class="bx-proof">STR Booster<i aria-hidden="true">·</i>A division of Green Door Hotel Inc.</span></span>
+<a class="bx-linkedin" href="{LINKEDIN}" target="_blank" rel="noopener noreferrer" data-cta="about-linkedin" aria-label="David Anthony Scott on LinkedIn (opens in a new tab)">{about_li}</a>
+</div>
+</div>
+</div></section>
+<section class="bx-section bx-last" id="get-the-playbook" aria-labelledby="about-pack-title"><div class="bx-wrap">
+<p class="bx-tab"><span aria-hidden="true">✉</span>Start Here</p>
+<div class="bx-card bx-panel">
+<h2 id="about-pack-title">Get My Starter Pack.</h2>
+<p class="bx-sub">Every Claude skill I use, in one download, plus a setup checklist so you install them in the right order. Then one email when a new skill drops.</p>
+<form class="sb-signup" id="about-signup-form" action="/.netlify/functions/newsletter-signup" method="post" aria-labelledby="about-pack-title" novalidate>
+<div class="sb-signup-row">
+<label class="sb-field"><span>First name</span><input type="text" name="first_name" autocomplete="given-name" maxlength="80" placeholder="Jamie"></label>
+<label class="sb-field"><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+<button type="submit" class="bx-btn sb-signup-btn">Send Me The Pack</button>
+</div>
+<input type="hidden" name="page" value="/about"><input type="hidden" name="anchor" value="about-signup-form">
+<label class="sb-hp" aria-hidden="true">Leave this empty<input type="text" name="sb_trap" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore></label>
+<p class="sb-signup-status" role="status" aria-live="polite"></p>
+<p class="pb-consent-note">One email when a new skill drops. Unsubscribe any time. <a href="/privacy.html">Privacy</a>.</p>
+</form><script src="/signup.js" defer></script>
+<p class="bx-cta"><a class="bx-btn bx-btn-ghost" href="/playbook.html" data-cta="page-final">Or start the nine-step journey <span aria-hidden="true">→</span></a></p>
+</div>
+</div></section></div>'''
+page('about','About David Anthony Scott, Founder of STR Booster','David Anthony Scott founded STR Booster after 300+ lodging properties. Cornell certified in hotel asset management and author of Booked Solid.',body)
 (R/'scripts/pages.json').write_text(json.dumps(pages,indent=2))
 print(f'Rendered {len(pages)} complete pages')
 

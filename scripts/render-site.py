@@ -276,6 +276,9 @@ def apply_search_polish(root: Path) -> None:
             if slug == 'skills' and not any(n.get('@type') == 'ItemList' for n in nodes):
                 nodes.append(playbook_content.skills_schema())
             for node in nodes:
+                if node.get('@type') == 'WebPage' and slug == 'about':
+                    node['@type'] = 'AboutPage'
+                    node['mainEntity'] = {'@id': SITE + '/#founder'}
                 if node.get('@type') == 'WebPage' and slug in {'playbook', 'skills'}:
                     node['mainEntity'] = {'@id': canonical + ('#howto' if slug == 'playbook' else '#skills')}
             if slug in SERVICE_PAGES and not any(n.get('@type') == 'Service' for n in nodes):

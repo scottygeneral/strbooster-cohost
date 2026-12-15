@@ -447,6 +447,7 @@ def llms_txt(full=False):
            f'- [The STR AI Journey]({SITE}/playbook): {JOURNEY_ANSWER}',
            f'- [Claude skills]({SITE}/skills): {SKILLS_ANSWER}',
            f'- [All skills on GitHub]({GITHUB_SKILLS}): source for every skill.',
+           f'- [About David Anthony Scott]({SITE}/about): the founder\'s background, credentials and LinkedIn.',
            '', '## The nine steps', '']
     for n, row in enumerate(JOURNEY, 1):
         anchor, _t, problem, todo, prompt, time, resources = row

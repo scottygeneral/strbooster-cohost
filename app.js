@@ -51,6 +51,10 @@ document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListen
    if(partner)window.strBoosterTrack('affiliate_click',{...detail,partner_name:partner});
   }else if(url.origin===location.origin&&/^\/owner-pipeline-blueprint(\.html)?$/.test(url.pathname)&&location.pathname.indexOf('/owner-pipeline-blueprint')!==0){
    window.strBoosterTrack('blueprint_open',{...detail,from_page:location.pathname});
+  }else if(url.origin===location.origin&&/^\/about(\.html)?$/.test(url.pathname)&&!/^\/about/.test(location.pathname)){
+   window.strBoosterTrack('about_open',{...detail,from_page:location.pathname});
+  }else if(url.hostname.endsWith('linkedin.com')){
+   window.strBoosterTrack('linkedin_click',{...detail,from_page:location.pathname});
   }else if(url.origin===location.origin&&url.pathname==='/get-expert-help.html'){
    window.strBoosterTrack('service_enquiry_click',{...detail,service:clean(url.searchParams.get('service'))||'general'});
   }

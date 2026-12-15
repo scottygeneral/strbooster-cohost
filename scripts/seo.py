@@ -16,7 +16,7 @@ BOOK = {'@type': 'Book', '@id': BASE + '/#booked-solid',
         'url': 'https://www.amazon.com/dp/B0FF3BR42Q',
         'description': 'A guide to building boutique lodging brands that reduce OTA dependency and drive direct bookings.'}
 FOUNDER = {'@type': 'Person', '@id': BASE + '/#founder', 'name': 'David Anthony Scott',
-           'jobTitle': 'Founder, STR Booster', 'url': BASE + '/#founder',
+           'jobTitle': 'Founder, STR Booster', 'url': BASE + '/about',
            'image': BASE + '/assets/founder-david.png',
            'description': ('Founder of STR Booster. Has optimized more than 300 lodging properties, holds a Cornell '
                            '(eCornell) certificate in hotel real estate investments and asset management, and wrote '
@@ -166,7 +166,7 @@ def enhance_page(markup, slug, title, desc):
         section='<section class="section white"><div class="wrap"><h2>Put the next step into practice</h2><ul>'+links+'</ul></div></section>'
         markup=markup.replace('</main>',section+'</main>')
     if slug in GUIDES:
-        byline=('<p class="note guide-byline">By <a href="/#founder">David Anthony Scott</a>, founder of STR Booster · '
+        byline=('<p class="note guide-byline">By <a href="/about.html">David Anthony Scott</a>, founder of STR Booster · '
                 f'Updated <time datetime="{GUIDE_UPDATED}">{GUIDE_UPDATED_LABEL}</time></p>')
         markup=re.sub(r'(<section class="page-hero">.*?</h1>)', lambda m: m.group(1)+byline, markup, count=1, flags=re.S)
     if slug in FAQS:

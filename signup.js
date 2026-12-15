@@ -17,6 +17,8 @@
  };
  const bind=form=>{
   if(form.dataset.bound)return;form.dataset.bound='1';
+  // HighLevel needs a name to file the contact properly, so every starter pack form asks for one.
+  form.querySelector('input[name=first_name]')?.setAttribute('required','');
   const shownAt=Date.now();
   const status=form.querySelector('.sb-signup-status');
   const button=form.querySelector('button[type=submit]');

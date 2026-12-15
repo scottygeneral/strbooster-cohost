@@ -21,7 +21,7 @@ from seo import BOOK, FOUNDER, ORGANIZATION  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOKING_URL = 'https://api.leadconnectorhq.com/widget/booking/OnBzpe1qEasSowPwkxXU'
-# Nov 2026: nothing is for sale; every primary CTA leads to the free playbook.
+# Nov 2026: every primary CTA leads to the free playbook.
 PLAYBOOK_URL = '/playbook.html'
 DISCOVERY_TITLE = 'Book a Discovery Call: STR Growth Systems'
 DISCOVERY_DESCRIPTION = (

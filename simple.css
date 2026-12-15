@@ -37,8 +37,6 @@ em { color: var(--brand); }
 .sb-button:hover, .story-header .sb-nav-links .sb-button:hover, .btn:hover { background: var(--brand); border-color: var(--ink); color: #fff; }
 
 /* Banner + boxed nav */
-.bx-banner { margin: 0; padding: 7px 16px; background: var(--ink); color: var(--cream); text-align: center; font: 700 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-.bx-banner span { color: #a9dbbc; margin-right: 6px; }
 .site-header.story-header { position: sticky; top: 0; background: transparent; border: 0; box-shadow: none; backdrop-filter: none; padding: 0 0 4px; }
 .story-header .sb-navigation { margin-top: 10px; background: var(--cream); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding-inline: 18px; min-height: 58px; }
 .sb-brand { color: var(--ink); font-family: var(--mono); font-weight: 700; letter-spacing: .06em; font-size: 14px; }
@@ -182,7 +180,7 @@ a.bx-file:hover { background: var(--ink); color: var(--cream); }
   .bx-tabbar a { text-align: center; padding: 10px 2px; color: var(--ink); text-decoration: none; font: 700 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
   .bx-home { padding-bottom: 60px; }
 }
-/* No testimonial badge: nothing is for sale. */
+/* No testimonial badge. */
 .bx-home .sb-reviews, body:has(.bx) .sb-reviews { display: none; }
 /* Footer on the same ink as the panels' borders */
 .site-footer.story-footer { background: var(--ink); border-top: 4px solid var(--ink); }
@@ -190,7 +188,7 @@ a.bx-file:hover { background: var(--ink); color: var(--cream); }
 .bx-btn:not(.bx-btn-ghost), .story-header .sb-nav-links .sb-button { background: var(--brand); border-color: var(--ink); color: #fff; }
 .bx-btn:not(.bx-btn-ghost):hover, .story-header .sb-nav-links .sb-button:hover { background: var(--ink); }
 .bx-num { box-shadow: 3px 3px 0 #a9dbbc; }
-.bx-tab span, .bx-banner span { color: #a9dbbc; }
+.bx-tab span { color: #a9dbbc; }
 /* Hero photo: founder caption only */
 .bx-photo img { object-position: 50% 30%; }
 .bx-photo figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 1.05rem; }
@@ -207,7 +205,6 @@ body {
 .bx-tab { position: relative; padding: 8px 14px 8px 30px; border-radius: 16px 4px 4px 16px; }
 .bx-tab::before { content: ""; position: absolute; left: 10px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: #eef5f1; box-shadow: 0 0 0 2px var(--lime); }
 .bx-tab span { color: var(--lime); }
-.bx-banner span { color: var(--lime); }
 /* Lime highlights, numbers and hovers */
 .bx-num { background: var(--lime); color: var(--lime-ink); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); border-radius: 50%; }
 .bx-stack .is-first b { color: var(--lime); }

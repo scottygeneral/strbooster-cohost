@@ -3,7 +3,7 @@
 Free Claude skills for short-term rental hosts and property managers, one folder per skill.
 Download them ready to upload at **https://strbooster.com/skills**.
 
-**[📦 Get the starter pack by email](https://strbooster.com/?utm_source=github&utm_medium=readme&utm_campaign=skills-folder#get-the-playbook)**: every skill in one download, a setup checklist so you install them in the right order, and one email when a new skill drops. Free, nothing for sale.
+**[📦 Get the starter pack by email](https://strbooster.com/?utm_source=github&utm_medium=readme&utm_campaign=skills-folder#get-the-playbook)**: every skill in one download, a setup checklist so you install them in the right order, and one email when a new skill drops. Free.
 
 | Journey step | Skill | What it does |
 |---|---|---|

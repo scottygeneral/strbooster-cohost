@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
 const BASE = new URL(process.env.QA_BASE_URL || 'http://127.0.0.1:8765/');
 assert.ok(['127.0.0.1', 'localhost'].includes(BASE.hostname) && BASE.protocol === 'http:',
   'Browser checks may run only against a local HTTP server.');
-// Nov 2026: nothing is for sale; the primary action on every page is the free playbook.
+// Nov 2026: the primary action on every page is the free playbook.
 const PLAYBOOK = new Set(['/playbook', '/playbook.html']);
 const PAGES = JSON.parse(fs.readFileSync(path.join(__dirname, 'pages.json'), 'utf8'));
 const OUTPUT = path.resolve(process.env.QA_OUTPUT_DIR || 'previews/site-check');

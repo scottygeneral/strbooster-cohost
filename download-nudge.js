@@ -23,6 +23,7 @@
 <p class="sb-nudge-sub">All the skills in one download, plus a setup checklist so you install them in the right order. Then one email when a new skill drops.</p>
 <form class="sb-signup sb-signup-compact" id="nudge-signup-form" action="/.netlify/functions/newsletter-signup" method="post" aria-labelledby="sb-nudge-title" novalidate>
 <div class="sb-signup-row">
+<label class="sb-field"><span>First name</span><input type="text" name="first_name" autocomplete="given-name" maxlength="80" placeholder="Jamie" required></label>
 <label class="sb-field"><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
 <button type="submit" class="bx-btn sb-signup-btn">Send Me The Pack</button>
 </div>

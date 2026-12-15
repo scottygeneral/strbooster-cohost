@@ -7,8 +7,11 @@
 // Optional Netlify environment variable (a built-in fallback is below):
 //   GHL_SIGNUP_WEBHOOK_URL  the URL from the "Inbound Webhook" trigger of the
 //                           HighLevel workflow "Newsletter welcome".
-// The workflow maps first_name and email to the contact, adds the tags and
-// sends the welcome email.
+// IMPORTANT: an Inbound Webhook trigger does not create a contact by itself. The
+// workflow needs a "Create Contact" (or "Create or Update Contact") action right after
+// the trigger that maps {{inboundWebhookRequest.email}} and
+// {{inboundWebhookRequest.first_name}}, and adds the tags. Without it every run shows
+// in the execution log with no name and nothing lands in Contacts (Dec 2026).
 const https = require('https');
 const TAGS = 'str-booster-brief,free-playbook';
 
@@ -28,8 +31,12 @@ function postJson(url, payload, timeoutMs = 10000) {
   });
 }
 
+// Field names follow HighLevel's own contact fields (first_name, name, email) so the
+// workflow's "Create Contact" action can map them straight from the webhook data.
 const payloadFor = (firstName, email, page) => ({
   first_name: firstName,
+  name: firstName,
+  full_name: firstName,
   email,
   tags: TAGS,
   source: 'strbooster.com' + (page || '/'),
@@ -147,9 +154,10 @@ exports.handler = async (event) => {
   const email = clean(d.email, 254).toLowerCase();
   const firstName = clean(d.first_name, 80);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return done(false, 'Please check your email address.', page, anchor);
+  if (!firstName) return done(false, 'Please add your first name.', page, anchor);
   const bot = looksLikeBot(event, d, firstName, email);
   if (bot) {
-    console.log('newsletter-signup dropped:', bot);
+    console.log('newsletter-signup dropped:', bot, 'name:', JSON.stringify(firstName.slice(0, 40)));
     return done(true, 'You’re in. Check your inbox for the welcome email.', page, anchor);
   }
 

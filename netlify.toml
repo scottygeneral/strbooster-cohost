@@ -25,13 +25,13 @@
 
 [[redirects]]
   from = "/community.html"
-  to = "https://my.hostgrowthhub.com/communities/groups/host-growth-hub/home?invite=6aa7a9206e3c5d8ede86e13d"
+  to = "https://my.hostgrowthhub.com/communities/groups/direct-bookings-club/home?invite=6b212f885c06597389e981c6"
   status = 302
   force = true
 
 [[redirects]]
   from = "/community"
-  to = "https://my.hostgrowthhub.com/communities/groups/host-growth-hub/home?invite=6aa7a9206e3c5d8ede86e13d"
+  to = "https://my.hostgrowthhub.com/communities/groups/direct-bookings-club/home?invite=6b212f885c06597389e981c6"
   status = 302
   force = true
 

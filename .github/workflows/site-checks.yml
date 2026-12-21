@@ -35,7 +35,7 @@ jobs:
           fi
       - name: JavaScript syntax
         run: |
-          for f in *.js netlify/functions/*.js; do node --check "$f"; done
+          for f in *.js netlify/functions/*.js api/*.js api/_lib/*.js; do node --check "$f"; done
 
   browser:
     name: Pages load on desktop and phone

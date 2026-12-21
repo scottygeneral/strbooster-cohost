@@ -1,0 +1,208 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "python3 scripts/render-site.py && python3 scripts/check-story.py && python3 scripts/build-public.py",
+  "outputDirectory": "_site",
+  "installCommand": "",
+  "framework": null,
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.strbooster.com"
+        }
+      ],
+      "destination": "https://strbooster.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/community.html",
+      "destination": "https://my.hostgrowthhub.com/communities/groups/host-growth-hub/home?invite=6aa7a9206e3c5d8ede86e13d",
+      "statusCode": 302
+    },
+    {
+      "source": "/community",
+      "destination": "https://my.hostgrowthhub.com/communities/groups/host-growth-hub/home?invite=6aa7a9206e3c5d8ede86e13d",
+      "statusCode": 302
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/growth-services.html",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/growth-services",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/owner-acquisition.html",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/owner-acquisition",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/listing-optimization.html",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/listing-optimization",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/revenue-management.html",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/revenue-management",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/technology-automation.html",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/technology-automation",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/websites-funnels.html",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/websites-funnels",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools-partners.html",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools-partners",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-expert-help.html",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-expert-help",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-approach.html",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-approach",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/STR%20Booster%20Website.dc.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/client-results.html",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/client-results",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-study-brigantine.html",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-study-brigantine",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-study-north-carolina.html",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-study-north-carolina",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-study-tuscany.html",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-study-tuscany",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-study-phoenix.html",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-study-phoenix",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/growth-sprint.html",
+      "destination": "/playbook",
+      "statusCode": 301
+    },
+    {
+      "source": "/growth-sprint",
+      "destination": "/playbook",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/.netlify/functions/:name",
+      "destination": "/api/:name"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    }
+  ]
+}

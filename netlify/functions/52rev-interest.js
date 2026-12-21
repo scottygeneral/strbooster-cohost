@@ -29,10 +29,16 @@ const header = (event, name) => {
   return String(h[name] || h[name.toLowerCase()] || '');
 };
 
+// Our own domains, or the host this function is running on, so a test signup
+// on a Vercel preview (or the Netlify default domain) is not dropped as a bot.
+function isSiteHost(hostname, event) {
+  const own = (header(event, 'x-forwarded-host') || header(event, 'host')).split(',')[0].trim().split(':')[0];
+  return SITE_HOSTS.includes(hostname) || (own !== '' && hostname === own);
+}
 function fromSite(event) {
   const source = header(event, 'origin') || header(event, 'referer');
   try {
-    return SITE_HOSTS.includes(new URL(source).hostname);
+    return isSiteHost(new URL(source).hostname, event);
   } catch {
     return false;
   }

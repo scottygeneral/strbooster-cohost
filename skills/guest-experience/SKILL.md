@@ -36,10 +36,10 @@ The experience has to prove the brand promise. So never write a storyboard witho
 ## Step 1: The brand (must come first)
 
 Look for an existing brand before asking anything:
-- A `brand.md` or brand guide from the **Brand Guide** skill (step 2), or brand notes in `business-brain.md`.
-- If there is no brand yet, offer to run the Brand Guide skill first. It takes longer but gives the full brand.
+- "The business" section of `business-brain.md` from **The Brain** skill (step 2): why guests pick this place, the voice and the rules. Start the promise from that line.
+- A `brand.md`, brand guide or logo they already have.
 
-If there's nothing, build a **brand core** in about 10 minutes. Ask one question at a time:
+Fill whatever is missing by building a **brand core** in about 10 minutes. Ask one question at a time:
 1. "In a few words, what is this place, and where is it?" (Read the listing if they give a URL.)
 2. "What's the one feeling you want guests to leave with?" (Prompt: rest, adventure, togetherness, quiet, discovery, celebration.)
 3. "If this property were a person, how would they act with guests?"
@@ -59,9 +59,9 @@ Save it as `brand.md` so later steps can reuse it.
 
 ## Step 2: The ideal guest
 
-Look for the Guest Intelligence Report first (its JSON, HTML or PDF). If they have it, take the avatar from it: name, age, home city, job, household, why they travel, pain points, what triggers a booking, and the 7-stage journey notes. Don't re-ask anything it already answers.
+Look for the guest profile from playbook step 1 first, in `business-brain.md` or a saved note, or a report from STR Guest Intel. If they have one, take the avatar from it: name, age, home city, job, household, why they travel, pain points, what triggers a booking, and the 7-stage journey notes. Don't re-ask anything it already answers.
 
-If there's no report, offer to run the Guest Intelligence Report skill on their listing URL, or ask four quick questions: Who books most often (and who would you love more of)? Why do they come? What worries them before booking? What makes them rave in reviews? Then write one composite guest with a believable name. Never use a real person's name or details.
+If there's no profile, ask four quick questions: Who books most often (and who would you love more of)? Why do they come? What worries them before booking? What makes them rave in reviews? Then write one composite guest with a believable name. Never use a real person's name or details.
 
 One guest only. If they have two very different guests (say, families and wedding parties), make one storyboard per guest.
 

@@ -109,7 +109,7 @@ latest_tutorials = ('<div class="resources-section-heading"><div><p class="eyebr
 body+=section(latest_tutorials,'white resources-latest','latest-tutorials')
 resources=''.join('<div data-category="guides">'+card(t,d,'/'+s+'.html','Read the guide')+'</div>' for s,t,d,_ in guides)
 resources+='<div data-category="guides">'+card('The owner pipeline blueprint','Six steps to bring more property owners to you: pick target owners, build a list, offer a free rental projection, reach out, qualify and book calls.','/owner-pipeline-blueprint.html','Open the blueprint')+'</div>'
-resources+='<div data-category="guides">'+card('The free STR AI Playbook','Twelve steps and five downloadable AI kits for guest messages, listings, pricing, reviews and owner reports.','/playbook.html','Get the playbook')+'</div>'
+resources+='<div data-category="guides">'+card('The free STR AI Playbook','Eight steps and nine free Claude skills for guest messages, listings, pricing, reviews and owner reports.','/playbook.html','Get the playbook')+'</div>'
 resources+='<div data-category="videos">'+card('STR Booster on YouTube','Explore videos about AI, automation and improving your rental business.','https://www.youtube.com/@strbooster','Watch on YouTube ↗')+'</div><div data-category="apps">'+card('Free tools from STR Booster','Try Guest Intel and join the 52Rev beta waitlist.','/our-apps.html','Explore the free tools')+'</div>'
 body+=section('<h2 class="resources-more-heading">More resources</h2><div class="filter-bar" aria-label="Filter resources">'+''.join(f'<button data-filter="{key}" aria-pressed="{str(key=="all").lower()}">{label}</button>' for key,label in [('all','All resources'),('guides','Guides'),('videos','Videos'),('apps','Free tools')])+'</div><p class="sr-only" id="filter-status" role="status">7 resources shown</p><div class="grid three">'+resources+'</div>','white resources-library')+section(founder,id='experience')
 page('resources','Resources for Vacation Rental Owners','Practical guides, videos and tools for improving your rental business.',body)
@@ -159,6 +159,7 @@ body=f'''<div class="bx bx-about"><section class="bx-section" aria-labelledby="a
 <div class="sb-signup-row">
 <label class="sb-field"><span>First name</span><input type="text" name="first_name" autocomplete="given-name" maxlength="80" placeholder="Jamie"></label>
 <label class="sb-field"><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+{playbook_content.HOMES_FIELD}
 <button type="submit" class="bx-btn sb-signup-btn">Send Me The Pack</button>
 </div>
 <input type="hidden" name="page" value="/about"><input type="hidden" name="anchor" value="about-signup-form">
@@ -166,7 +167,7 @@ body=f'''<div class="bx bx-about"><section class="bx-section" aria-labelledby="a
 <p class="sb-signup-status" role="status" aria-live="polite"></p>
 <p class="pb-consent-note">One email when a new skill drops. Unsubscribe any time. <a href="/privacy.html">Privacy</a>.</p>
 </form><script src="/signup.js" defer></script>
-<p class="bx-cta"><a class="bx-btn bx-btn-ghost" href="/playbook.html" data-cta="page-final">Or start the nine-step journey <span aria-hidden="true">→</span></a></p>
+<p class="bx-cta"><a class="bx-btn bx-btn-ghost" href="/playbook.html" data-cta="page-final">Or start the eight-step journey <span aria-hidden="true">→</span></a></p>
 </div>
 </div></section></div>'''
 page('about','About David Anthony Scott, Founder of STR Booster','David Anthony Scott founded STR Booster after 300+ lodging properties. Cornell certified in hotel asset management and author of Booked Solid.',body)

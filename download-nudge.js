@@ -25,6 +25,7 @@
 <div class="sb-signup-row">
 <label class="sb-field"><span>First name</span><input type="text" name="first_name" autocomplete="given-name" maxlength="80" placeholder="Jamie" required></label>
 <label class="sb-field"><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+<label class="sb-field"><span>How many homes do you manage?</span><select name="homes" required><option value="">Choose one</option><option>None yet</option><option>1</option><option>2 to 4</option><option>5 to 9</option><option>10 to 24</option><option>25 or more</option></select></label>
 <button type="submit" class="bx-btn sb-signup-btn">Send Me The Pack</button>
 </div>
 <input type="hidden" name="page" value="${page}/after-download"><input type="hidden" name="anchor" value="nudge-signup-form">

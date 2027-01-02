@@ -1,5 +1,5 @@
 {
-  "business": {"name": ""},
+  "business": {"name": "", "guest": "", "why_us": "", "voice": "", "rules": ""},
   "as_of": "YYYY-MM-DD",
   "period": "last 12 months",
   "goals": {

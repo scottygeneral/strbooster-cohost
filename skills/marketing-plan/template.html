@@ -83,7 +83,7 @@ let h = '';
 let n = 0;
 const sec = (title, note) => { n++; return `<h2>${n}. ${esc(title)}</h2>` + (note ? `<p class="mute">${esc(note)}</p>` : ''); };
 
-h += `<div class="head"><div><div class="kicker">STR Booster playbook · Step 6</div><div class="disp">${esc(D.propertyName)}</div><div class="mute">${esc(D.location)}</div></div>
+h += `<div class="head"><div><div class="kicker">STR Booster playbook · Step 5</div><div class="disp">${esc(D.propertyName)}</div><div class="mute">${esc(D.location)}</div></div>
 <div class="meta">Prepared for <b>${esc(D.preparedFor)}</b><br>${esc(D.date)}</div></div>`;
 h += `<div class="banner">Marketing Plan<small>${esc(D.month)}</small></div>`;
 if (B.promise) h += `<div class="promise"><div class="disp">“${esc(B.promise)}”</div><div class="sub">The guest is the hero. The property is the setting. Every post and email below keeps this promise.</div></div>`;

@@ -5,7 +5,7 @@ description: Build a monthly marketing plan for a short-term rental. Four weeks 
 
 # Monthly Marketing Plan
 
-Step 6 of the free STR Booster playbook (Marketing and sales). It gives one property (or a group of similar ones) a plan for next month that takes about an hour to run:
+Step 5 of the free STR Booster playbook (Marketing and sales). It gives one property (or a group of similar ones) a plan for next month that takes about an hour to run:
 
 1. **Which nights need help?** Marketing starts from the calendar, not from a content calendar.
 2. **What story sells them?** The guest is the hero and the property is the setting. Two or three guest stories carry the month.
@@ -40,16 +40,16 @@ Look for these files first and don't re-ask what they answer:
 
 | Input | Where it comes from | What you take |
 |---|---|---|
-| Goals and guardrails | `business-brain.md` from **The Brain** skill (step 1) | The 12-month goal, the floor (lowest nightly rate after fees), rules never broken, and any strategy pointed at marketing. |
-| Brand | `brand.md` from the **Brand Guide** skill (step 2), or the brand core in the **Guest Experience Storyboard** JSON | Promise, voice, banned words (anti-vocabulary), palette and display font. |
-| Ideal guest | The **Guest Intelligence Report** (JSON, HTML or PDF) | Who they are, what they want from the trip, pain points, booking triggers, where they research (Instagram, Facebook groups, search), occasion types and lead time. |
+| Goals and guardrails | `business-brain.md` from **The Brain** skill (step 2) | The 12-month goal, the floor (lowest nightly rate after fees), rules never broken, and any strategy pointed at marketing. |
+| Brand | "The business" section of `business-brain.md` (why guests pick this place, voice), plus a `brand.md` or the brand core in the **Guest Experience Storyboard** JSON if they have one | Promise, voice, banned words (anti-vocabulary), palette and display font. |
+| Ideal guest | The guest profile from playbook step 1, or a report from STR Guest Intel if they have one | Who they are, what they want from the trip, pain points, booking triggers, where they research (Instagram, Facebook groups, search), occasion types and lead time. |
 | Guest experience | The **Guest Experience Storyboard** | The signature moment, the after-stay and advocacy beats, scripts already in use. Marketing must promise only what the stay delivers. |
-| Calendar plan | The plan JSON from the **OTA Distribution** skill (step 5) | Night classes (Peak, High, Shoulder, Soft, Gap), high-demand dates, the floor, and any "past guests first" release rule. |
+| Calendar plan | The channel plan from the OTA distribution prompt (step 4), if they made one | Night classes (Peak, High, Shoulder, Soft, Gap), high-demand dates, the floor, and any "past guests first" release rule. |
 
 If a file is missing, ask only the short version, one question at a time:
 - **No brain:** "What's the one number you want to move this year, and what's the lowest nightly rate you'll take?"
 - **No brand:** "In six words or fewer, why does a guest pick your place? And which words should never appear in your posts?"
-- **No guest report:** "Who books most often, what are they hoping the trip feels like, and where do they look for places to stay?" Or offer to run the Guest Intelligence Report skill first.
+- **No guest report:** "Who books most often, what are they hoping the trip feels like, and where do they look for places to stay?"
 - **No calendar plan:** "Which nights next month are still open, and which dates always sell out?"
 
 Then ask for this month's material, in one message. **The plan is built only from this:**
@@ -69,13 +69,13 @@ From the calendar plan or the open nights, write one line: which nights this mon
 Never rely on memory for an event date, a platform rule or a fee. Before writing:
 - Confirm every event date on the organizer's own page. If it isn't published yet, say "confirm" and how.
 - Check the current off-platform and messaging rules of each booking channel the property uses.
-- Reuse the fees from the OTA Distribution plan if they're less than three months old; otherwise check them.
+- Reuse the fees from their channel plan if they have one and they're less than three months old; otherwise check them.
 
 **If you have the Agent tool**, send two researchers in parallel: an **event checker** ("List next month's events, holidays and seasonal moments within 30 minutes of [town] that fit [guest], with dates and source URLs") and a **rules checker** ("For [channels], find the current rules on contacting guests off-platform and using guest contact details, with source URLs"). **If not**, run both yourself with web search. Mark anything you can't confirm as "Unverified". Keep the sources for the last section of the plan.
 
 ## Step 3: Write two or three guest stories
 
-For each `angle`, write: `name`, `guest` (the ideal guest in a specific situation), `desire`, `tension`, `moment` (one sentence the reader can see), `proof` (3 to 4 real facts that make the moment true) and `useFor`. Build them from the guest report's desires and pain points, the brand promise and the nights to sell. Every `proof` item must be a real fact from the listing, a review or the host. If a moment needs something the property doesn't have, change the moment.
+For each `angle`, write: `name`, `guest` (the ideal guest in a specific situation), `desire`, `tension`, `moment` (one sentence the reader can see), `proof` (3 to 4 real facts that make the moment true) and `useFor`. Build them from the guest profile's desires and pain points, the brand promise and the nights to sell. Every `proof` item must be a real fact from the listing, a review or the host. If a moment needs something the property doesn't have, change the moment.
 
 ## Step 4: Write the four weeks
 
@@ -112,7 +112,7 @@ Before any offer, compare what the same stay leaves after costs (`offer.math`). 
 
 ## Step 8: Add discovery, scenes and the hour
 
-- `discovery`: 2 to 4 routes beyond social: one genuinely helpful search page for the direct site, the Google Vacation Rentals connection (from step 5), community groups where self-promotion is allowed, and one local partner (a feature swap, no money and no referral deals).
+- `discovery`: 2 to 4 routes beyond social: one genuinely helpful search page for the direct site, the Google Vacation Rentals connection (from the channel plan, playbook step 4), community groups where self-promotion is allowed, and one local partner (a feature swap, no money and no referral deals).
 - `sceneLibrary`: 4 to 5 guest moments with the shots to capture and where each is used.
 - `routine`: the hour a month (gather, run, edit, schedule, read the numbers).
 - `never`: 5 to 6 rules. `measures`: 4 to 5 numbers about meaningful interest and booked nights by source.
@@ -273,7 +273,7 @@ let h = '';
 let n = 0;
 const sec = (title, note) => { n++; return `<h2>${n}. ${esc(title)}</h2>` + (note ? `<p class="mute">${esc(note)}</p>` : ''); };
 
-h += `<div class="head"><div><div class="kicker">STR Booster playbook · Step 6</div><div class="disp">${esc(D.propertyName)}</div><div class="mute">${esc(D.location)}</div></div>
+h += `<div class="head"><div><div class="kicker">STR Booster playbook · Step 5</div><div class="disp">${esc(D.propertyName)}</div><div class="mute">${esc(D.location)}</div></div>
 <div class="meta">Prepared for <b>${esc(D.preparedFor)}</b><br>${esc(D.date)}</div></div>`;
 h += `<div class="banner">Marketing Plan<small>${esc(D.month)}</small></div>`;
 if (B.promise) h += `<div class="promise"><div class="disp">“${esc(B.promise)}”</div><div class="sub">The guest is the hero. The property is the setting. Every post and email below keeps this promise.</div></div>`;

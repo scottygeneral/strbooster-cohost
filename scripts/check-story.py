@@ -162,6 +162,14 @@ def check(root, content_only=False):
                     require(unquote(url.fragment) in target_doc.ids,
                             f'{name}: missing anchor {value}')
 
+    # Every Starter Pack form asks how many homes, and the managers' strip shows once on two pages.
+    for name, page in managed.items():
+        forms = sum(tag == 'form' and 'sb-signup' in a.get('class', '').split() for tag, a in page.tags)
+        asks = sum(tag == 'select' and a.get('name') == 'homes' for tag, a in page.tags)
+        require(forms == asks, f'{name}: every Starter Pack form needs the homes question.')
+        strips = sum(a.get('data-cta') == 'managers-strip' for _, a in page.tags)
+        require(strips == (name in {'index.html', 'skills.html'}), f'{name}: unexpected managers strip count {strips}.')
+
     playbook = texts.get('playbook.html', '')
     require('newsletter-signup' in playbook and 'newsletter-signup' in texts['index.html'] and 'mailto:info@strbooster.com' in texts['index.html'],
             'Playbook signup form and a contact email are required.')

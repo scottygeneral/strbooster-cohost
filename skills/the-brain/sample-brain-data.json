@@ -1,6 +1,10 @@
 {
   "business": {
-    "name": "Hollow & Loft Stays (sample, made up)"
+    "name": "Hollow & Loft Stays (sample, made up)",
+    "guest": "Couples from Atlanta taking a quiet two-night break.",
+    "why_us": "You hear the creek, not the neighbors.",
+    "voice": "Calm, plain, warm.",
+    "rules": "No parties. Never under $150 a night at the cabin."
   },
   "as_of": "2026-11-23",
   "period": "Dec 2025 to Nov 2026 (last 12 months)",

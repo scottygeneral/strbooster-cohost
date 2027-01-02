@@ -237,3 +237,41 @@
   to = "/playbook"
   status = 301
   force = true
+
+# Jan 2027: three skills retired. Old download and SKILL.md links lead somewhere useful.
+
+[[redirects]]
+  from = "/skills/brand-guide.zip"
+  to = "/skills"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/skills/brand-guide/*"
+  to = "/skills"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/skills/guest-intelligence-report.zip"
+  to = "/playbook#step-1"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/skills/guest-intelligence-report/*"
+  to = "/playbook#step-1"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/skills/ota-distribution.zip"
+  to = "/playbook#step-4"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/skills/ota-distribution/*"
+  to = "/playbook#step-4"
+  status = 301
+  force = true

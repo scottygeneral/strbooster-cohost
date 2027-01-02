@@ -14,6 +14,11 @@
 // in the execution log with no name and nothing lands in Contacts (Dec 2026).
 const https = require('https');
 const TAGS = 'str-booster-brief,free-playbook';
+// Answers to "How many homes do you manage?". Anything else is sent on as blank. From 10 homes
+// up, the signup also carries the tag "portfolio-review" and homes_10_plus "yes", so the
+// workflow can put the contact on David's to-do list. The workflow has to add that step itself.
+const HOMES = ['None yet', '1', '2 to 4', '5 to 9', '10 to 24', '25 or more'];
+const PORTFOLIO = ['10 to 24', '25 or more'];
 
 // POST JSON with Node's https module, so it works on every Netlify Node runtime
 // (global fetch and AbortSignal.timeout are missing on older ones).
@@ -36,12 +41,14 @@ function postJson(url, payload, timeoutMs = 10000) {
 // `source` says where the visitor came from, for the contact's "Contact source" field, e.g.
 // "instagram / dm / pack (strbooster.com/playbook)", "www.google.com (strbooster.com/)" or
 // "direct (strbooster.com/)". The workflow's Create Contact action has to map it.
-const payloadFor = (firstName, email, page, attribution) => ({
+const payloadFor = (firstName, email, page, attribution, homes) => ({
   first_name: firstName,
   name: firstName,
   full_name: firstName,
   email,
-  tags: TAGS,
+  tags: PORTFOLIO.includes(homes) ? TAGS + ',portfolio-review' : TAGS,
+  homes,
+  homes_10_plus: PORTFOLIO.includes(homes) ? 'yes' : 'no',
   source: sourceLabel(attribution) + ' (strbooster.com' + (page || '/') + ')',
   page: page || '/',
   signed_up_at: new Date().toISOString(),
@@ -179,6 +186,7 @@ exports.handler = async (event) => {
   const anchor = clean(d.anchor, 60);
   const email = clean(d.email, 254).toLowerCase();
   const firstName = clean(d.first_name, 80);
+  const homes = HOMES.includes(d.homes) ? d.homes : '';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return done(false, 'Please check your email address.', page, anchor);
   if (!firstName) return done(false, 'Please add your first name.', page, anchor);
   const bot = looksLikeBot(event, d, firstName, email);
@@ -192,7 +200,7 @@ exports.handler = async (event) => {
 
   let forwarded;
   try {
-    forwarded = await postJson(url, payloadFor(firstName, email, page, attributionFrom(d.attribution)));
+    forwarded = await postJson(url, payloadFor(firstName, email, page, attributionFrom(d.attribution), homes));
     if (forwarded.status < 200 || forwarded.status >= 300) throw new Error('HighLevel returned ' + forwarded.status + ': ' + forwarded.text);
   } catch (err) {
     console.error('newsletter-signup failed', err.message);

@@ -109,7 +109,7 @@ def starter_checklist(slugs):
              '3. Turn on code execution if Claude asks. Some skills run a small script.',
              '4. Ask for the job in plain words. Claude picks the right skill on its own.', '',
              '## Setup checklist (go in order)', '',
-             'Step 1 matters most: every later skill reads the business-brain.md file it makes.', '']
+             'Know your guest first, then build The Brain: every later skill reads the business-brain.md file it makes.', '']
     for n, step in enumerate(JOURNEY, 1):
         title, when, resources = step[1], step[5], step[6]
         files = []

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Brain calculator (STR Booster playbook, step 1).
+"""The Brain calculator (STR Booster playbook, step 2).
 
 Reads brain-data.json (the answers from the interview), works out NOI,
 cap rate, break-even and calibrated targets for each property and the
@@ -30,12 +30,12 @@ UTILITY_KEYS = {"electric", "water", "gas", "internet", "trash", "sewer", "utili
 REPAIR_KEYS = {"repairs", "repairs_maintenance", "maintenance"}
 
 PLAYBOOK = {
-    4: "Step 4, Optimize Your Listings",
-    5: "Step 5, OTA Distribution",
-    6: "Step 6, Marketing And Sales",
-    7: "Step 7, Revenue Management",
-    8: "Step 8, Scale Up: Win More Homes",
-    9: "Step 9, Guest Experience",
+    3: "Step 3, Optimize Your Listings",
+    4: "Step 4, OTA Distribution",
+    5: "Step 5, Marketing And Sales",
+    6: "Step 6, Revenue Management",
+    7: "Step 7, Scale Up: Win More Homes",
+    8: "Step 8, Guest Experience",
 }
 
 
@@ -186,14 +186,14 @@ def flags_for(p, m):
     mkt = p.get("market", {})
     if mkt.get("occupancy") and m["occupancy"] < mkt["occupancy"] - 0.03:
         flags.append((f"Occupancy {pct(m['occupancy'])} is below the market's {pct(mkt['occupancy'])}.",
-                      [4, 5, 6]))
+                      [3, 4, 5]))
     busy = mkt.get("occupancy") and m["occupancy"] > mkt["occupancy"] + 0.03
     if busy and mkt.get("adr") and m["adr"] < mkt["adr"]:
         flags.append((f"Occupancy {pct(m['occupancy'])} beats the market's {pct(mkt['occupancy'])} while the nightly rate "
                       f"{money(m['adr'])} trails its {money(mkt['adr'])}, so prices are probably too low. "
-                      "Rate is the lever here, not more nights.", [7]))
+                      "Rate is the lever here, not more nights.", [6]))
     elif mkt.get("adr") and m["adr"] < mkt["adr"] * 0.95:
-        flags.append((f"Average nightly rate {money(m['adr'])} is below the market's {money(mkt['adr'])}.", [7, 4]))
+        flags.append((f"Average nightly rate {money(m['adr'])} is below the market's {money(mkt['adr'])}.", [6, 3]))
 
     groups = {"management": 0.0, "platform": 0.0, "utilities": 0.0, "repairs": 0.0, "reserve": 0.0}
     cleaning_cost = 0.0
@@ -216,11 +216,11 @@ def flags_for(p, m):
         if g == "management" and p.get("self_managed"):
             continue
         if amt and amt / tot > hi:
-            step = [5] if g == "platform" else [9] if g in ("repairs",) else []
+            step = [4] if g == "platform" else [8] if g in ("repairs",) else []
             flags.append((f"{nice(g)} is {pct(amt / tot)} of revenue, above the usual top of {pct(hi, 0)}. {why}", step))
     if cleaning_cost and m["cleaning_fees"] and cleaning_cost > m["cleaning_fees"] * 1.05:
         flags.append((f"Cleaning and laundry cost {money(cleaning_cost)} but cleaning fees bring in {money(m['cleaning_fees'])}. "
-                      "Raise the fee or renegotiate the turnover rate.", [7]))
+                      "Raise the fee or renegotiate the turnover rate.", [6]))
     if m["noi_margin"] < NOI_MARGIN_FLOOR:
         flags.append((f"NOI margin is {pct(m['noi_margin'])}. Below about {pct(NOI_MARGIN_FLOOR, 0)}, one bad month or repair "
                       "wipes out the year, so costs need a line-by-line review.", []))
@@ -228,7 +228,7 @@ def flags_for(p, m):
         flags.append((f"Most of this property's NOI is really your own unpaid labor: with a paid manager it drops to "
                       f"{money(m['noi_with_manager'])}. Count your hours before you buy the next one.", []))
     if m["breakeven_occ"] and m["breakeven_occ"] > 0.55:
-        flags.append((f"Break-even occupancy is {pct(m['breakeven_occ'])}. A slow season can push this property into a loss.", [6, 7]))
+        flags.append((f"Break-even occupancy is {pct(m['breakeven_occ'])}. A slow season can push this property into a loss.", [5, 6]))
     return flags
 
 
@@ -322,10 +322,16 @@ def render_md(data, out):
     L = []
     L.append(f"# Business Brain: {biz.get('name', 'My STR business')}")
     L.append("")
-    L.append(f"_Built with The Brain kit (STR Booster playbook, step 1) on {data.get('as_of', '')}. "
+    L.append(f"_Built with The Brain kit (STR Booster playbook, step 2) on {data.get('as_of', '')}. "
              f"Numbers cover {data.get('period', 'the last 12 months')}. "
              "Every later step reads this file. \"Est.\" marks an estimate, not a fact._")
     L.append("")
+    about = [("Who books", "guest"), ("Why guests pick us over a cheaper place nearby", "why_us"),
+             ("Voice", "voice"), ("Rules we never break", "rules")]
+    if any(biz.get(key) for _, key in about):
+        L += ["## The business", ""]
+        L += [f"- **{label}:** {biz[key]}" for label, key in about if biz.get(key)]
+        L.append("")
     L.append("## 1. Goals for the next 12 months")
     L.append("")
     for g in goal.get("statements", []):
@@ -471,10 +477,10 @@ def render_md(data, out):
     L.append("")
     L.append("## 6. How later steps use this file")
     L.append("")
-    L.append("- Step 4 (listings) and step 6 (marketing) start with the properties flagged for low occupancy.")
-    L.append("- Step 7 (revenue management) uses the rate and occupancy targets and the break-even floor as the minimum price guardrail.")
-    L.append("- Step 8 (win more homes) uses NOI, cap rate and the paid-manager view to show owners what a property earns.")
-    L.append("- Step 9 (guest experience) uses the repairs, cleaning and reserve lines to keep standards up without blowing the budget.")
+    L.append("- Step 3 (listings) and step 5 (marketing) start with the properties flagged for low occupancy.")
+    L.append("- Step 6 (revenue management) uses the rate and occupancy targets and the break-even floor as the minimum price guardrail.")
+    L.append("- Step 7 (win more homes) uses NOI, cap rate and the paid-manager view to show owners what a property earns.")
+    L.append("- Step 8 (guest experience) uses the repairs, cleaning and reserve lines to keep standards up without blowing the budget.")
     L.append("")
     L.append("## 7. Definitions")
     L.append("")

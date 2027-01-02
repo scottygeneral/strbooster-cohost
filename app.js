@@ -38,7 +38,7 @@ document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListen
   const detail={button_location:locationName};
   if(url.hostname==='my.hostgrowthhub.com'&&url.pathname.startsWith('/communities/')){
    window.strBoosterTrack('community_click',detail);
-  }else if(['links.strbooster.com','api.leadconnectorhq.com'].includes(url.hostname)&&url.pathname.includes('/widget/booking/')){
+  }else if(['links.strbooster.com','api.leadconnectorhq.com'].includes(url.hostname)&&/\/widget\/bookings?\//.test(url.pathname)){
    window.strBoosterTrack('booking_click',detail);
   }else if(url.hostname==='guest-intel.strbooster.com'){
    window.strBoosterTrack('app_click',{...detail,app_name:'guest_intel'});

@@ -5,9 +5,9 @@ description: Build the business brain for a short-term rental business. Intervie
 
 # The Brain: Objectives And Strategies
 
-Step 1 of the free STR Booster playbook. It turns a host's or property manager's scattered numbers into one file, `business-brain.md`, that every later step reads. That file holds the goals, each property's revenue and costs, NOI, value, cap rate, break-even point and the targets for the next 12 months.
+Step 2 of the free STR Booster playbook. It turns a host's or property manager's scattered numbers into one file, `business-brain.md`, that every later step reads. That file holds the goals, each property's revenue and costs, NOI, value, cap rate, break-even point and the targets for the next 12 months.
 
-Use it when someone asks to build their business brain, set goals or targets for their rentals, work out NOI or cap rate, see what each property really makes, or "start step 1".
+Use it when someone asks to build their business brain, set goals or targets for their rentals, work out NOI or cap rate, see what each property really makes, or "start the brain step".
 
 The person is usually busy and has no system yet. Keep it fast, plain and friendly. They should be done in about 45 minutes, even if they only have rough numbers.
 
@@ -20,6 +20,14 @@ The person is usually busy and has no system yet. Keep it fast, plain and friend
 - **Accept whatever they have.** If they paste or upload a P&L, owner statement, payout CSV, PMS report or tax Schedule E, read the numbers from it and only ask about what is missing. Confirm what you read in a short table before using it.
 - **NOI leaves out** mortgage payments, depreciation, income tax and big one-off improvements (a new roof or a full refurnish). If they list those as costs, set them aside and say why in one line. Mortgage payments go in `annual_debt_service` so the file can show cash flow after debt.
 - **Privacy.** Don't send addresses or owner names to any outside service except to look up a value estimate the person asked for.
+
+## Before you start: the guest (3 minutes)
+
+Step 1 of the playbook is "know your guest". If they saved a guest profile from their reviews, or have a report from STR Guest Intel (https://guest-intel.strbooster.com), read it and take the guest from there. If they have neither, ask "Who books most often, and who would you love more of?" and carry on. Never make them go back a step or sign up for anything.
+
+Then ask one question that stands in for a brand guide: **"Why does a guest pick your place over a cheaper one nearby?"** Write their answer in one short line. It must be true of their place and false of the cheaper one. If they aren't sure, offer two or three drafts from their listing or reviews and let them pick.
+
+Save both under `business.guest` and `business.why_us`. Later steps use them for listings, marketing and guest messages.
 
 ## Step 1: Goals (5 minutes)
 
@@ -118,7 +126,7 @@ The calculator builds four levels for every property:
 
 | Level | What it means |
 |---|---|
-| **Floor** | Break-even occupancy at today's nightly rate. Below this the property loses money. It becomes the price and occupancy guardrail for step 7. |
+| **Floor** | Break-even occupancy at today's nightly rate. Below this the property loses money. It becomes the price and occupancy guardrail for playbook step 6. |
 | **Today** | The last 12 months. |
 | **Target (12 months)** | Realistic: up to +5 occupancy points and +5% nightly rate, capped near the market (market occupancy + 5 points, market rate + 5%, never above 85% occupancy). |
 | **Stretch** | Up to +10 points, +10% rate and 3% lower fixed and per-stay costs, capped at market + 10 points and market rate + 15%. |
@@ -131,13 +139,13 @@ Calibrate with the person before saving:
 1. Show the portfolio table and the goal check.
 2. If the goal is beyond stretch, say so plainly and offer three fixes: a longer timeline, a cost project, or a lower goal. Never quietly inflate the targets to fit the goal.
 3. If they know something the defaults don't, such as a renovation, a new listing, a market slump or a planned rate rise, change that property's `levers` and re-run.
-4. Rewrite section 4, "Strategies", from the calculator's first draft into 3 to 5 concrete moves. Each move names the property, the lever (rate, occupancy, a cost line), the expected NOI impact in dollars, and the playbook step that delivers it: 4 Listings, 5 OTA Distribution, 6 Marketing, 7 Revenue Management, 8 Win More Homes, 9 Guest Experience.
+4. Rewrite section 4, "Strategies", from the calculator's first draft into 3 to 5 concrete moves. Each move names the property, the lever (rate, occupancy, a cost line), the expected NOI impact in dollars, and the playbook step that delivers it: 3 Listings, 4 OTA Distribution, 5 Marketing, 6 Revenue Management, 7 Win More Homes, 8 Guest Experience.
 
 Typical cost ranges the calculator uses to flag lines are rough rules of thumb, not facts about any market. Present them as "worth a look", never as errors.
 
 ## Step 9: Save and hand off
 
-1. Add a short **Business** section at the top of `business-brain.md` if the person wants it (2 minutes): who their guests are in one line, their voice in three words, and their non-negotiable rules. Later steps fill in more detail.
+1. Check the **The business** section at the top of `business-brain.md`. It holds the guest and the reason they pick this place. Ask for the two missing lines (1 minute): their voice in three words (`business.voice`) and their non-negotiable rules (`business.rules`), then re-run the calculator.
 2. Show a short summary in chat: portfolio NOI, cap rate, the goal check, and the top 3 strategies. Then give them the file.
 3. Tell them: "Create a Claude project called 'Business brain' and add business-brain.md and brain-data.json to it. Every later step starts there. Re-run this each quarter with fresh numbers."
 

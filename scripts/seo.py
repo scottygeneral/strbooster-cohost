@@ -31,8 +31,8 @@ FOUNDER = {'@type': 'Person', '@id': BASE + '/#founder', 'name': 'David Anthony 
                           'Boutique lodging investment', 'Hospitality automation', 'Claude AI workflows for short-term rentals']}
 ORGANIZATION = {'@type': 'Organization', '@id': BASE + '/#organization', 'name': 'STR Booster', 'url': BASE + '/',
                 'email': 'info@strbooster.com',
-                'description': ('STR Booster shares free growth systems for short-term rental hosts and property '
-                                'managers, built on Claude: a nine-step STR AI Journey and free Claude skills.'),
+                'description': ('STR Booster runs pricing and a weekly revenue plan for rental managers with 10 or more homes, to fill '
+                                'their quiet months, and shares a free eight-step STR AI Journey and free Claude skills.'),
                 'slogan': 'Growth systems for short-term rentals. Built on Claude.',
                 'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/logo-512.png', 'width': 512, 'height': 512},
                 'parentOrganization': {'@type': 'Organization', 'name': 'Green Door Hotel Inc.'},
@@ -63,7 +63,7 @@ RETIRED_STORY_PAGES = frozenset({
     'our-approach.html',
 })
 META = {
- 'index': ('Growth Systems for Short-Term Rentals, Built on Claude', 'Free growth systems for short-term rental hosts and managers, built on Claude: a nine-step journey and free Claude skills. No new apps.'),
+ 'index': ('Vacation Rental Revenue Management, Run for You', 'For rental managers with 10 or more homes: we run your pricing and weekly revenue plan to fill the quiet months. Start with a free portfolio review.'),
  'our-approach': ('Vacation Rental Growth Strategy', 'Connect guest positioning, pricing, marketing and automation in one vacation rental growth strategy. Build a more valuable stay and a stronger business.'),
  'growth-services': ('Short-Term Rental Growth Systems & Pricing', 'Direct Revenue, Owner Acquisition and Growth Partner plans for STR managers with 10 to 100 doors, with starting prices, guarantees and a free Growth Audit.'),
  'owner-acquisition': ('Owner Acquisition for Vacation Rental Managers', 'Win more owner contracts with an owner landing page, revenue estimates, AI follow-up and nurture for owners and realtors. Built and run for property managers.'),
@@ -78,8 +78,8 @@ META = {
  'get-expert-help': ('Vacation Rental Consulting: Talk to STR Booster', 'Discuss your vacation rental with STR Booster. Get help choosing a focused project or ongoing support for revenue, positioning, marketing and automation.'),
  'guest-positioning-guide': ('How to Identify Your Ideal Vacation Rental Guest', 'Use guest reviews, travel needs and seasonal demand to identify your ideal vacation rental guest and improve your listing positioning.'),
  'weekly-revenue-guide': ('Vacation Rental Pricing & Marketing Weekly Plan', 'Follow a weekly routine to review booking pace, target relevant guests and coordinate vacation rental pricing, stay rules and marketing.'),
- 'skills': ('Free Claude Skills for Short-Term Rentals', 'Free Claude skills for short-term rentals: business brain, brand guide, guest report, channel plan, marketing plan and more. Download, upload to Claude, done.'),
- 'playbook': ('The Free STR AI Journey: 9 Steps with Claude', 'A free 9-step system for running a short-term rental business with Claude: brain, brand, guests, listings, channels, marketing, pricing, owners and guest experience.'),
+ 'skills': ('Free Claude Skills for Short-Term Rentals', 'Free Claude skills for short-term rentals: business brain, listing copy, pricing check, marketing plan and more. Download, upload to Claude, done.'),
+ 'playbook': ('The Free STR AI Journey: 8 Steps with Claude', 'A free 8-step system for running a short-term rental business with Claude: guests, brain, listings, channels, marketing, pricing, owners and guest experience.'),
  'resources': ('Guides & Tools for Short-Term Rental Managers', 'Free guides, video tutorials and tools for short-term rental managers: direct bookings, pricing, guest positioning and automation.'),
  'automation-guide': ('Short-Term Rental Automation: Where to Start', 'Choose your first short-term rental automation: map the task, check your existing tools, test the workflow and measure the effort saved.'),
 }
@@ -180,6 +180,8 @@ def enhance_page(markup, slug, title, desc):
            {'@type':'WebPage','@id':canonical+'#webpage','url':canonical,'name':title,'description':desc,'isPartOf':{'@id':BASE+'/#website'}}]
     if slug!='index':
         graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':BASE+'/'},{'@type':'ListItem','position':2,'name':title,'item':canonical}]})
+    if slug=='skills':  # lives under Resources; the address stays /skills
+        graph[-1]['itemListElement'][1:]=[{'@type':'ListItem','position':2,'name':'Resources','item':BASE+'/resources'},{'@type':'ListItem','position':3,'name':title,'item':canonical}]
     if slug in ['listing-optimization','revenue-management','technology-automation','websites-funnels']:
         graph.append({'@type':'Service','name':title,'description':desc,'url':canonical,'provider':{'@id':BASE+'/#organization'}})
     if slug in GUIDES:

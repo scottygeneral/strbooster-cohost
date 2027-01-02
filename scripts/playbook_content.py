@@ -1,4 +1,4 @@
-"""Free STR AI journey page (/playbook): nine open steps, each with .md resources.
+"""Free STR AI journey page (/playbook): eight open steps, each with .md resources.
 
 Original STR Booster content. Nothing on the page is gated. Resources live in
 assets/kits/*.md. A resource file that still contains the line
@@ -33,42 +33,35 @@ PLACEHOLDER_MARK = 'STATUS: placeholder'
 PAINS = [
     ('“Not another app.”', 'You already juggle a PMS, a channel manager, a pricing tool and three inboxes. This journey adds no new app. It runs in Claude, one assistant you set up once.'),
     ('“The margins are too thin to experiment.”', 'Everything here is free. Each step is small, takes minutes, and pays you back in time before you move on.'),
-    ('“I tried ChatGPT once and it was generic.”', 'Generic in, generic out. Step 1 gives Claude your facts, goals and voice, so every answer after that is about your business.'),
+    ('“I tried ChatGPT once and it was generic.”', 'Generic in, generic out. Steps 1 and 2 give Claude your guest, facts, goals and voice, so every answer after that is about your business.'),
     ('“I don’t want a robot talking to my guests.”', 'You stay in charge. Everything here drafts and checks. Refunds, complaints, safety and money always come back to a person.'),
     ('“I don’t know where to start.”', 'Start at step 1 and go in order. Each step builds on the one before, and you can stop at any point and keep what works.'),
     ('“I’m not technical.”', 'If you can write a guest message, you can do this. Every step is plain language, a prompt to copy and a file to download.'),
 ]
 
-# David's journey order (Nov 23 2026).
+# David's journey order (Nov 23 2026; Jan 2 2027: know your guest first, no brand step, and the
+# guest report and OTA distribution skills retired. OTA distribution is a prompt-only step).
 # (anchor, title, the problem, what to do, copy-paste prompt, time, [(resource slug, resource name)])
 JOURNEY = [
+    ('guest', 'Know your guest',
+     'You cannot market to everyone. Your reviews already tell you who loves your place most, and why.',
+     ['Paste your last 30 to 50 reviews into Claude with the prompt below or the Review Insight kit.',
+      'Find your happiest guest: why they came, who they came with, what they praised.',
+      'Save that guest profile. It goes into your business brain in step 2 and drives every step after this.'],
+     'Here are my latest reviews. Find the guests who were happiest: their trip purpose, group type and season. List the top five things they praise, with exact short quotes, and anything that comes up more than once as a problem. Do not invent quotes or counts.',
+     '20 minutes',
+     [('review-reply-and-insights', 'Review Reply + Insight Miner')]),
     ('brain', 'The brain: objectives and strategies',
      'AI with no goals and no facts gives random answers. Most hosts skip this step, then decide AI does not work.',
      ['Write down your goals for the next 12 months: revenue, occupancy, owners, time back.',
-      'List your properties, who books them, the numbers you watch and the rules you never break.',
+      'Add the guest profile from step 1, your properties, the numbers you watch and the rules you never break.',
       'Create one Claude project called “Business brain” and add that document. Every later step starts here.'],
-     'Interview me one question at a time to build the “business brain” for my short-term rental business: my goals for the next 12 months, my properties, my guests, the numbers I track, my voice and my rules. When we are done, write it as one clear document I can add to a Claude project. Do not invent anything I have not told you.',
+     'Interview me one question at a time to build the “business brain” for my short-term rental business: my goals for the next 12 months, my properties, my guests and why they pick my place over a cheaper one nearby, the numbers I track, my voice and my rules. When we are done, write it as one clear document I can add to a Claude project. Do not invent anything I have not told you.',
      '45 minutes, once',
      [('skill:the-brain', 'The Brain skill')]),
-    ('brand', 'Brand building',
-     'If your listing sounds like every other listing, you compete on price. A clear brand is why a guest books you, and books direct next time.',
-     ['Write your promise in six words or fewer. It must be true of your place and false of the cheaper one down the road.',
-      'Say who it is for and who it is not for, then pick three voice words and the words you never use.',
-      'Save the brand guide and its brand.md in your business brain. Every later step reads it.'],
-     'Using my business brain, draft a brand guide for my rentals: the promise in six words or fewer, who it is for and who it is not for, three voice words with a do and a don’t example for each, and five phrases we use and five we avoid. Ask me before you invent any detail.',
-     '30 minutes',
-     [('skill:brand-guide', 'Brand Guide skill')]),
-    ('guest', 'Know your guest',
-     'You cannot market to everyone. Your reviews already tell you who loves your place most, and why.',
-     ['Paste your last 30 to 50 reviews into Claude with the Review Insight kit.',
-      'Find your happiest guest: why they came, who they came with, what they praised.',
-      'Add that guest profile to your business brain. It drives every step after this.'],
-     'Here are my latest reviews. Find the guests who were happiest: their trip purpose, group type and season. List the top five things they praise, with exact short quotes, and anything that comes up more than once as a problem. Do not invent quotes or counts.',
-     '20 minutes',
-     [('skill:guest-intelligence-report', 'Guest Intelligence Report skill'), ('review-reply-and-insights', 'Review Reply + Insight Miner')]),
     ('listings', 'Optimize your listings',
      'Most listings are written for the host, not the guest. The title, first photo and first two lines decide the click.',
-     ['Run the Listing Audit for the guest you found in step 3.',
+     ['Run the Listing Audit for the guest you found in step 1.',
       'Make the free fixes first: title, photo order, opening lines, amenity names.',
       'Note your views and bookings now, then run the audit again in 30 days.'],
      'Audit this listing for my target guest. Score the title, first photo and photo order, opening lines, fit signals, amenities, objection handling, proof and house rules from 1 to 5 with evidence. Then give me the top five fixes, free ones first, and three rewritten titles.',
@@ -79,15 +72,15 @@ JOURNEY = [
      ['Match the channels to your guest, your brand and your strategy: Airbnb, Vrbo, Booking.com, your own site, and niche ones like Whimstay for last-minute gaps.',
       'Write each channel its own first line for its own users, and keep every fact identical everywhere.',
       'Decide which nights open where: peak nights on the channels where you keep the most, soft nights and gaps on the rest, nothing below your floor.'],
-     'Using my business brain, brand promise and guest profile, research which booking channels fit this property, including niche ones. Score each on guest fit, brand fit, strategy fit, money kept after fees and effort. Recommend two or three core channels and at most two tests, say how to position the listing on each, and tell me which high-demand nights to open on which channel. Check current fees and event dates with sources. Never let a channel sell below my floor.',
+     'Using my business brain and guest profile, research which booking channels fit this property, including niche ones. Score each on guest fit, brand fit, strategy fit, money kept after fees and effort. Recommend two or three core channels and at most two tests, say how to position the listing on each, and tell me which high-demand nights to open on which channel. Check current fees and event dates with sources. Never let a channel sell below my floor.',
      '1 hour, then quarterly',
-     [('skill:ota-distribution', 'OTA Distribution skill')]),
+     []),
     ('marketing', 'Marketing and sales',
      'No time for content, and past guests forgotten the day they check out. Your cheapest next booking is someone who already stayed.',
      ['Collect past-guest emails with consent, and send a short note each season.',
       'Turn real reviews and local events into posts. No stock phrases, no fake urgency.',
       'Answer every direct enquiry within five minutes, even with a holding reply.'],
-     'Using my brand guide and guest profile, write a four-week plan: one past-guest email and two social posts a week, each built only from the reviews, photos and local events I give you. Keep my voice. No discounts unless I ask for one.',
+     'Using my business brain and guest profile, write a four-week plan: one past-guest email and two social posts a week, each built only from the reviews, photos and local events I give you. Keep my voice. No discounts unless I ask for one.',
      '1 hour a month',
      [('skill:marketing-plan', 'Monthly Marketing Plan skill')]),
     ('revenue', 'Revenue management',
@@ -118,19 +111,19 @@ JOURNEY = [
 
 # Answer-first copy. Each answer is short and self-contained so search engines and
 # AI assistants can quote it as is. The FAQPage schema is read from the visible FAQ.
-JOURNEY_ANSWER = ('The STR AI Journey is a free, nine-step system for running a short-term rental business '
+JOURNEY_ANSWER = ('The STR AI Journey is a free, eight-step system for running a short-term rental business '
                   'with Claude. Each step names one problem, gives you a prompt to copy and a Claude skill to '
-                  'download, and builds on the step before it: set up your business brain first, then brand, '
-                  'guests, listings, channels, marketing, pricing, owners and guest experience.')
+                  'download, and builds on the step before it: know your guest first, then set up your business brain, '
+                  'listings, channels, marketing, pricing, owners and guest experience.')
 SKILLS_ANSWER = ('A Claude skill is a small folder of instructions, and sometimes scripts and templates, that '
                  'teaches Claude to do one job the same way every time. These skills cover short-term rental '
-                 'work such as the business brain, brand guide, guest intelligence report, channel plan, '
+                 'work such as the business brain, listing copy, pricing checks, '
                  'marketing plan and guest experience. They are free and open on GitHub.')
 JOURNEY_FAQ = [
     ('What is the STR AI Journey?', JOURNEY_ANSWER),
     ('Is it really free?', 'Yes. The journey, the prompts, the files and the emailed playbook are free. You do not need to sign up to use anything on this page.'),
-    ('What order should I follow?', 'Go in order. Step 1, the business brain, gives Claude your goals, numbers and rules, and every later skill reads it. Property managers who want more homes can jump to step 8 once steps 1 to 3 are done.'),
-    ('How long does the journey take?', 'Step 1 takes about 45 minutes, once. Most other steps take 15 to 60 minutes to set up, then a few minutes each week or month to run.'),
+    ('What order should I follow?', 'Go in order. Step 1 finds the guest who loves your place most. Step 2, the business brain, gives Claude your goals, numbers and rules, and every later skill reads it. Property managers who want more homes can jump to step 7 once steps 1 and 2 are done.'),
+    ('How long does the journey take?', 'Step 1 takes about 20 minutes and step 2 about 45, once. Most other steps take 15 to 60 minutes to set up, then a few minutes each week or month to run.'),
     ('Why Claude?', 'One assistant, set up once with your facts, replaces a pile of single-purpose apps. Projects keep each property’s facts together, and Skills let Claude follow the same steps every time.'),
     ('Do I need a paid Claude plan?', 'You can start on the free plan. Projects, Skills and longer files work best on a paid Claude plan, which is what we use.'),
     ('Do I need to be technical?', 'No. Each step is plain language and a prompt to copy. Each file is a text file you upload. If you can write a guest message, you can use these.'),
@@ -140,7 +133,7 @@ SKILLS_FAQ = [
     ('What is a Claude skill?', SKILLS_ANSWER),
     ('How do I install a Claude skill?', 'Download the skill’s .zip without unzipping it. In Claude, open Settings, find Skills and upload the .zip. Then ask for the job in plain words and Claude uses the skill on its own.'),
     ('Are these skills free?', 'Yes. Every skill is free to download, use and change. There is no sign-up.'),
-    ('Which skill should I start with?', 'Start with The Brain. It builds your business-brain.md file with your goals, numbers and rules, and the other skills read that file so their answers fit your business.'),
+    ('Which skill should I start with?', 'Know your guest first (step 1 of the journey), then start with The Brain. It builds your business-brain.md file with your goals, numbers and rules, and the other skills read that file so their answers fit your business.'),
     ('Can I use a skill without uploading it?', 'Yes. Every skill is plain text. You can read SKILL.md on the site or on GitHub, and the single-file .md kits also work dropped into a Claude project.'),
     ('Can I change a skill to fit my business?', 'Yes. Edit the text in SKILL.md, zip the folder again and upload it. Every skill is open on GitHub, so you can see exactly what it tells Claude to do.'),
 ]
@@ -185,11 +178,37 @@ def signup_form(form_id, heading_id, page='/playbook'):
     return newsletter_form(form_id, heading_id, page)
 
 
+# The one question on every Starter Pack form (templates/home.html, render-pages.py and
+# download-nudge.js carry the same markup). newsletter-signup.js accepts only these values, and
+# signup.js offers the portfolio review to the two from 10 homes up.
+HOMES_FIELD = ('<label class="sb-field"><span>How many homes do you manage?</span><select name="homes" required>'
+               '<option value="">Choose one</option><option>None yet</option><option>1</option><option>2 to 4</option>'
+               '<option>5 to 9</option><option>10 to 24</option><option>25 or more</option></select></label>')
+
+# David's calendar, the same one Guest Intel uses for its portfolio review.
+REVIEW_URL = 'https://links.strbooster.com/widget/bookings/david-scott-personal-calendar-8okvwr--s'
+MANAGERS_STRIP = ('<section class="bx-section bx-managers" id="managers" aria-labelledby="managers-title"><div class="bx-wrap">'
+                  '<div class="bx-card bx-panel bx-managers-band"><div><h2 id="managers-title">Manage 10 or more homes?</h2>'
+                  '<p class="bx-sub">On a free call, we’ll show you which homes are losing the most bookings, which guests could '
+                  'fill them, and what to change first. You keep the list, whether or not we work together.</p></div>'
+                  f'<a class="bx-btn bx-btn-lg" href="{REVIEW_URL}" target="_blank" rel="noopener noreferrer" data-cta="managers-strip" aria-label="Review my portfolio (opens in a new tab)">'
+                  'Review my portfolio</a></div></div></section>')
+
+# Optional extras shown inside a step, by anchor. Never a requirement to carry on.
+STEP_NOTES = {
+    'guest': ('<p class="bx-step-note"><strong>Optional shortcut.</strong> No time to gather reviews? Paste your Airbnb link into '
+              '<a href="https://guest-intel.strbooster.com/" target="_blank" rel="noopener noreferrer" data-cta="step-guest-intel" aria-label="STR Guest Intel (opens in a new tab)">STR Guest Intel '
+              '<span aria-hidden="true">↗</span></a>, our own tool, and it '
+              'profiles your best guest for you. The first three reports are free. Either way works: every later step runs without Guest Intel.</p>'),
+}
+
+
 def newsletter_form(form_id, heading_id, page):
     return f'''<form class="sb-signup" id="{form_id}" action="/.netlify/functions/newsletter-signup" method="post" aria-labelledby="{heading_id}" novalidate>
 <div class="sb-signup-row">
 <label class="sb-field"><span>First name</span><input type="text" name="first_name" autocomplete="given-name" maxlength="80" placeholder="Jamie"></label>
 <label class="sb-field"><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+{HOMES_FIELD}
 <button type="submit" class="bx-btn sb-signup-btn">Send Me The Pack</button>
 </div>
 <input type="hidden" name="page" value="{page}"><input type="hidden" name="anchor" value="{form_id}">
@@ -200,11 +219,11 @@ def newsletter_form(form_id, heading_id, page):
 
 
 TITLE_CASE = {
-    'brain': 'The Brain: Objectives And Strategies', 'brand': 'Brand Building', 'guest': 'Know Your Guest',
+    'brain': 'The Brain: Objectives And Strategies', 'guest': 'Know Your Guest',
     'listings': 'Optimize Your Listings', 'distribution': 'OTA Distribution', 'marketing': 'Marketing And Sales',
     'revenue': 'Revenue Management', 'owners': 'Scale Up: Win More Homes', 'experience': 'Guest Experience',
 }
-STAGES = [('Stage 1', 'Foundation.', 0, 3), ('Stage 2', 'Get Booked.', 3, 6), ('Stage 3', 'Grow.', 6, 9)]
+STAGES = [('Stage 1', 'Foundation.', 0, 2), ('Stage 2', 'Get Booked.', 2, 5), ('Stage 3', 'Grow.', 5, 8)]
 
 
 def file_chip(slug, name):
@@ -232,18 +251,18 @@ def journey_step(n, anchor, title, problem, todo, prompt, time, resources):
             f'<h3 id="{anchor}">{html.escape(TITLE_CASE[anchor])}.</h3>'
             f'<p class="bx-meta">Step {n} of {len(JOURNEY)} · {html.escape(time)}</p>'
             f'<p>{html.escape(problem)}</p>'
-            f'<ul class="bx-do">{items}</ul>'
+            f'<ul class="bx-do">{items}</ul>{STEP_NOTES.get(anchor, "")}'
             f'<details class="bx-prompt"><summary>The prompt</summary>'
             f'<p id="prompt-{n}">{html.escape(prompt)}</p>'
             f'<button type="button" class="pb-copy" data-copy="prompt-{n}">Copy prompt</button></details>'
-            f'<div class="bx-files">{files}</div></div></li>')
+            + (f'<div class="bx-files">{files}</div>' if files else '') + '</div></li>')
 
 
 def body():
     hero = ('<section class="bx-hero bx-hero-sub"><div class="bx-wrap">'
             '<div class="breadcrumb"><a href="/">Home</a> / The Journey</div>'
             '<h1>The Journey.</h1>'
-            '<p class="bx-lede">Nine steps. Read the step, copy the prompt, take the file.</p>'
+            '<p class="bx-lede">Eight steps. Read the step, copy the prompt, take the file.</p>'
             f'<p class="bx-sub bx-answer">{html.escape(JOURNEY_ANSWER)}</p>'
             '<p class="bx-actions"><a class="bx-btn" href="#step-1" data-cta="journey-start">Start Step 1</a>'
             '<a class="bx-btn bx-btn-ghost" href="/skills.html" data-cta="journey-skills">All Skills</a>'
@@ -255,7 +274,7 @@ def body():
                + ''.join(f'<li><span class="bx-ico" aria-hidden="true">{g}</span><div><strong>{t}</strong><span>{html.escape(a)}</span></div></li>'
                          for g, t, (q, a) in zip(['▣', '$', '?'],
                              ['Not Another App.', 'The Margins Are Too Thin To Experiment.', 'I Tried ChatGPT Once. It Was Generic.'], PAINS[:3]))
-               + '</ul><p class="bx-turn">So start small. Step 1 takes one evening, and everything after it gets easier.</p></div></div></section>')
+               + '</ul><p class="bx-turn">So start small. Steps 1 and 2 take one evening, and everything after it gets easier.</p></div></div></section>')
 
     stages = ''
     for idx, (label, name, lo, hi) in enumerate(STAGES, 1):
@@ -346,7 +365,7 @@ def skills_body():
     rows = catalog()
     ready = sum(1 for r in rows if r[6])
     hero = ('<section class="bx-hero bx-hero-sub"><div class="bx-wrap">'
-            '<div class="breadcrumb"><a href="/">Home</a> / Skills</div>'
+            '<div class="breadcrumb"><a href="/">Home</a> / <a href="/resources.html">Resources</a> / Skills</div>'
             '<h1>Skills.</h1>'
             f'<p class="bx-lede">{ready} free Claude skills for short-term rentals. Download one, upload it to Claude, and it does the job the same way every time.</p>'
             f'<p class="bx-sub bx-answer">{html.escape(SKILLS_ANSWER)}</p>'
@@ -358,13 +377,13 @@ def skills_body():
                + '<div class="bx-card bx-panel"><h2>Three Steps. Two Minutes.</h2><ul class="bx-list bx-list-wide">'
                '<li><span class="bx-ico" aria-hidden="true">1</span><div><strong>Download The .zip.</strong><span>Each skill is one .zip file. Don’t unzip it.</span></div></li>'
                '<li><span class="bx-ico" aria-hidden="true">2</span><div><strong>Upload It To Claude.</strong><span>In Claude, open Settings, find Skills, and upload the .zip. Turn on code execution if Claude asks, since some skills run a small script.</span></div></li>'
-               '<li><span class="bx-ico" aria-hidden="true">3</span><div><strong>Just Ask.</strong><span>Say what you want, like “build my business brain” or “make a guest intelligence report for this listing.” Claude picks the skill up on its own.</span></div></li>'
+               '<li><span class="bx-ico" aria-hidden="true">3</span><div><strong>Just Ask.</strong><span>Say what you want, like “build my business brain” or “audit this listing.” Claude picks the skill up on its own.</span></div></li>'
                '</ul><p class="bx-small">Prefer to read first? Every skill is plain text. Open SKILL.md here or browse the folder on GitHub. The .md files also work dropped into a Claude project.</p></div></div></section>')
 
     cards = ''.join(skill_card(*r) for r in rows)
     grid = ('<section class="bx-section" id="all-skills"><div class="bx-wrap">' + tab('In Journey Order', '▮')
             + '<div class="bx-card bx-panel"><h2>Every Skill, Step By Step.</h2>'
-            '<p class="bx-sub">They follow the nine steps of <a href="/playbook.html">the journey</a>. Start with step 1: the others read the file it makes.</p>'
+            '<p class="bx-sub">They follow the eight steps of <a href="/playbook.html">the journey</a>. Know your guest first, then build The Brain: the other skills read the file it makes.</p>'
             f'<ol class="bx-skills">{cards}</ol></div></div></section>')
 
     email = ('<section class="bx-section bx-last" id="get-the-kits"><div class="bx-wrap">' + tab('Email', '✉')
@@ -377,7 +396,7 @@ def skills_body():
            + ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in SKILLS_FAQ)
            + '</div></div></div></section>')
 
-    return '<div class="bx">' + hero + grid + install + faq + email + '</div><script src="/playbook.js" defer></script><script src="/download-nudge.js" defer></script><script src="/motion.js" defer></script>'
+    return '<div class="bx">' + hero + grid + MANAGERS_STRIP + install + faq + email + '</div><script src="/playbook.js" defer></script><script src="/download-nudge.js" defer></script><script src="/motion.js" defer></script>'
 
 
 # ---- Structured data and llms.txt, built from the same lists as the pages ----
@@ -391,7 +410,7 @@ def _resource_url(slug):
 
 
 def journey_schema():
-    """HowTo for the nine steps on /playbook (ItemList order = journey order)."""
+    """HowTo for the eight steps on /playbook (ItemList order = journey order)."""
     url = SITE + '/playbook'
     steps = []
     for n, (anchor, _title, problem, todo, _prompt, _time, resources) in enumerate(JOURNEY, 1):
@@ -399,7 +418,7 @@ def journey_schema():
                       'text': problem + ' ' + ' '.join(todo),
                       'itemListElement': [{'@type': 'HowToDirection', 'position': i + 1, 'text': t}
                                           for i, t in enumerate(todo)]})
-    return {'@type': 'HowTo', '@id': url + '#howto', 'name': 'The STR AI Journey: 9 steps to run a short-term rental business with Claude',
+    return {'@type': 'HowTo', '@id': url + '#howto', 'name': 'The STR AI Journey: 8 steps to run a short-term rental business with Claude',
             'description': JOURNEY_ANSWER, 'url': url, 'inLanguage': 'en', 'isAccessibleForFree': True,
             'author': {'@id': SITE + '/#founder'}, 'publisher': {'@id': SITE + '/#organization'},
             'tool': [{'@type': 'HowToTool', 'name': 'Claude'}],
@@ -432,14 +451,16 @@ def llms_txt(full=False):
     """llms.txt (and llms-full.txt) for AI assistants, generated so it never drifts from the site."""
     rows = [r for r in catalog() if r[6]]
     out = ['# STR Booster', '',
-           '> STR Booster shares free growth systems for short-term rental hosts and property managers, built on Claude: '
-           'a nine-step STR AI Journey and free, downloadable Claude skills. '
+           '> STR Booster runs pricing and a weekly revenue plan for rental managers with 10 or more homes, to fill their quiet months. '
+           'It also shares free growth systems for short-term rental hosts and property managers, built on Claude: '
+           'an eight-step STR AI Journey and free, downloadable Claude skills. '
            'Founded by David Anthony Scott. A division of Green Door Hotel Inc.', '',
            'Key facts:', '',
            '- What it is: a free, open playbook and skill library for running a short-term rental (vacation rental, Airbnb, Vrbo) business with Claude.',
            '- Who it is for: hosts who run everything themselves, and property managers and co-hosts who want to win more homes.',
            '- Approach: learn the job, systematize it as a Claude skill with your own facts, and never do the same work twice.',
-           '- Cost: free. Downloads are ungated. An optional email list sends the full playbook and new skills.',
+           f'- Managed service: for managers with 10 or more homes and too few bookings in the quiet months. It starts with a free portfolio review call, then a paid audit, then STR Booster runs pricing and the weekly revenue plan and reports the results. Details: {SITE}/#managed-service',
+           '- Cost: the journey, prompts and skills are free, and so is the portfolio review call. The audit and managed service are paid. Downloads are ungated. An optional email list sends the full playbook and new skills.',
            '- Founder: David Anthony Scott, 300+ properties optimized, Cornell (eCornell) certificate in hotel real estate investments and asset management, author of Booked Solid.',
            '',
            '## Start here', '',
@@ -448,7 +469,7 @@ def llms_txt(full=False):
            f'- [Claude skills]({SITE}/skills): {SKILLS_ANSWER}',
            f'- [All skills on GitHub]({GITHUB_SKILLS}): source for every skill.',
            f'- [About David Anthony Scott]({SITE}/about): the founder\'s background, credentials and LinkedIn.',
-           '', '## The nine steps', '']
+           '', '## The eight steps', '']
     for n, row in enumerate(JOURNEY, 1):
         anchor, _t, problem, todo, prompt, time, resources = row
         out.append(f'{n}. [{TITLE_CASE[anchor]}]({SITE}/playbook#step-{n}) ({time}): {problem}')

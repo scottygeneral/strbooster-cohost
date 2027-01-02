@@ -85,7 +85,7 @@ for slug,title,desc,parts in guides:
  article=GUIDE_HTML.get(slug) or ''.join(f'<h2>{i+1}. {t}</h2><p>{c}</p>' for i,(t,c) in enumerate(parts))
  extra=book_panel(GUIDE_CHAPTERS[slug]) if slug in GUIDE_HTML else ''
  page(slug,title,desc,hero('Practical Guide',title,desc)+section('<article class="prose">'+article+'</article>','white')+(section(extra) if extra else '')+cta())
-page('playbook','The Free STR AI Journey: 9 Steps with Claude','A free, open 9-step AI journey for short-term rentals, built on Claude, with prompts and downloadable kits for every step.',playbook_content.body())
+page('playbook','The Free STR AI Journey: 8 Steps with Claude','A free, open 8-step AI journey for short-term rentals, built on Claude, with prompts and downloadable kits for every step.',playbook_content.body())
 page('skills','Free Claude Skills for Short-Term Rentals','Free Claude skills for short-term rental hosts and managers. Download a .zip, upload it to Claude, and run each step of the journey the same way every time.',playbook_content.skills_body())
 body=hero('Resources','Practical guides to grow<br><em>your rental business.</em>','Step-by-step guidance on AI, listing optimization, direct bookings and revenue growth.').replace('class="page-hero"','class="page-hero resources-hero"',1)
 # Verified GHL tutorial links. Keep this list focused on current practical guides.
@@ -106,10 +106,18 @@ latest_tutorials = ('<div class="resources-section-heading"><div><p class="eyebr
                     '<a class="text-link" href="https://optimize.strbooster.com/blog">Browse all tutorials <span aria-hidden="true">→</span></a></div>'
                     '<div class="resources-tutorial-grid">'
                     + ''.join(tutorial_card(item, number) for number, item in enumerate(tutorials, 1)) + '</div>')
+# The Claude skills live under Resources; /skills keeps its address.
+skill_rows = [r for r in playbook_content.catalog() if r[6]]
+body+=section('<div class="resources-section-heading"><div><p class="eyebrow">Free downloads</p>'
+              '<h2 id="claude-skills-heading">Claude skills</h2></div>'
+              '<a class="text-link" href="/skills.html" data-cta="resources-skills">See all skills <span aria-hidden="true">→</span></a></div>'
+              f'<p>{len(skill_rows)} free Claude skills for short-term rentals. Upload one to Claude, and it does the job the same way every time.</p>'
+              '<div class="bx-files">' + ''.join(f'<a class="bx-file" href="/skills.html#skill-{r[0]}">{html.escape(r[1])}</a>' for r in skill_rows) + '</div>',
+              'white resources-skills','claude-skills')
 body+=section(latest_tutorials,'white resources-latest','latest-tutorials')
 resources=''.join('<div data-category="guides">'+card(t,d,'/'+s+'.html','Read the guide')+'</div>' for s,t,d,_ in guides)
 resources+='<div data-category="guides">'+card('The owner pipeline blueprint','Six steps to bring more property owners to you: pick target owners, build a list, offer a free rental projection, reach out, qualify and book calls.','/owner-pipeline-blueprint.html','Open the blueprint')+'</div>'
-resources+='<div data-category="guides">'+card('The free STR AI Playbook','Twelve steps and five downloadable AI kits for guest messages, listings, pricing, reviews and owner reports.','/playbook.html','Get the playbook')+'</div>'
+resources+='<div data-category="guides">'+card('The free STR AI Playbook','Eight steps and nine free Claude skills for guest messages, listings, pricing, reviews and owner reports.','/playbook.html','Get the playbook')+'</div>'
 resources+='<div data-category="videos">'+card('STR Booster on YouTube','Explore videos about AI, automation and improving your rental business.','https://www.youtube.com/@strbooster','Watch on YouTube ↗')+'</div><div data-category="apps">'+card('Free tools from STR Booster','Try Guest Intel and join the 52Rev beta waitlist.','/our-apps.html','Explore the free tools')+'</div>'
 body+=section('<h2 class="resources-more-heading">More resources</h2><div class="filter-bar" aria-label="Filter resources">'+''.join(f'<button data-filter="{key}" aria-pressed="{str(key=="all").lower()}">{label}</button>' for key,label in [('all','All resources'),('guides','Guides'),('videos','Videos'),('apps','Free tools')])+'</div><p class="sr-only" id="filter-status" role="status">7 resources shown</p><div class="grid three">'+resources+'</div>','white resources-library')+section(founder,id='experience')
 page('resources','Resources for Vacation Rental Owners','Practical guides, videos and tools for improving your rental business.',body)
@@ -159,6 +167,7 @@ body=f'''<div class="bx bx-about"><section class="bx-section" aria-labelledby="a
 <div class="sb-signup-row">
 <label class="sb-field"><span>First name</span><input type="text" name="first_name" autocomplete="given-name" maxlength="80" placeholder="Jamie"></label>
 <label class="sb-field"><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+{playbook_content.HOMES_FIELD}
 <button type="submit" class="bx-btn sb-signup-btn">Send Me The Pack</button>
 </div>
 <input type="hidden" name="page" value="/about"><input type="hidden" name="anchor" value="about-signup-form">
@@ -166,7 +175,7 @@ body=f'''<div class="bx bx-about"><section class="bx-section" aria-labelledby="a
 <p class="sb-signup-status" role="status" aria-live="polite"></p>
 <p class="pb-consent-note">One email when a new skill drops. Unsubscribe any time. <a href="/privacy.html">Privacy</a>.</p>
 </form><script src="/signup.js" defer></script>
-<p class="bx-cta"><a class="bx-btn bx-btn-ghost" href="/playbook.html" data-cta="page-final">Or start the nine-step journey <span aria-hidden="true">→</span></a></p>
+<p class="bx-cta"><a class="bx-btn bx-btn-ghost" href="/playbook.html" data-cta="page-final">Or start the eight-step journey <span aria-hidden="true">→</span></a></p>
 </div>
 </div></section></div>'''
 page('about','About David Anthony Scott, Founder of STR Booster','David Anthony Scott founded STR Booster after 300+ lodging properties. Cornell certified in hotel asset management and author of Booked Solid.',body)

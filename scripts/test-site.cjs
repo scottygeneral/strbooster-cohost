@@ -11,8 +11,8 @@ const { chromium } = require('playwright');
 const BASE = new URL(process.env.QA_BASE_URL || 'http://127.0.0.1:8765/');
 assert.ok(['127.0.0.1', 'localhost'].includes(BASE.hostname) && BASE.protocol === 'http:',
   'Browser checks may run only against a local HTTP server.');
-// Nov 2026: the primary action on every page is the free playbook.
-const PLAYBOOK = new Set(['/playbook', '/playbook.html']);
+// Jan 2027: the header action on every page opens the managed service section.
+const NAV_TARGET = '/#managed-service';
 const PAGES = JSON.parse(fs.readFileSync(path.join(__dirname, 'pages.json'), 'utf8'));
 const OUTPUT = path.resolve(process.env.QA_OUTPUT_DIR || 'previews/site-check');
 const VIEWPORTS = [
@@ -62,7 +62,7 @@ async function checkPage(browser, file, viewport) {
     if (!facts.title) problems.push('Page has no <title>');
     if (!facts.h1 || !facts.h1Shown) problems.push('Main heading (h1) is missing or hidden');
     if (facts.overflow > 1) problems.push(`Page scrolls sideways by ${facts.overflow}px`);
-    if (!PLAYBOOK.has(facts.navCta)) problems.push(`Navigation action should open the free playbook, found: ${facts.navCta || 'none'}`);
+    if (facts.navCta !== NAV_TARGET) problems.push(`Navigation action should open the managed service section, found: ${facts.navCta || 'none'}`);
 
     const shot = path.join(OUTPUT, viewport.name, file.replace(/\.html$/, '') + '.png');
     fs.mkdirSync(path.dirname(shot), { recursive: true });

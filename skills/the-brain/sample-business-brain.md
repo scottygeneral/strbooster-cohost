@@ -1,6 +1,13 @@
 # Business Brain: Hollow & Loft Stays (sample, made up)
 
-_Built with The Brain kit (STR Booster playbook, step 1) on 2026-11-23. Numbers cover Dec 2025 to Nov 2026 (last 12 months). Every later step reads this file. "Est." marks an estimate, not a fact._
+_Built with The Brain kit (STR Booster playbook, step 2) on 2026-11-23. Numbers cover Dec 2025 to Nov 2026 (last 12 months). Every later step reads this file. "Est." marks an estimate, not a fact._
+
+## The business
+
+- **Who books:** Couples from Atlanta taking a quiet two-night break.
+- **Why guests pick us over a cheaper place nearby:** You hear the creek, not the neighbors.
+- **Voice:** Calm, plain, warm.
+- **Rules we never break:** No parties. Never under $150 a night at the cabin.
 
 ## 1. Goals for the next 12 months
 
@@ -92,8 +99,8 @@ To carry its share of the goal ($26,326 NOI), this property needs **70.6% occupa
 
 **Worth a look**
 
-- Occupancy 60.0% beats the market's 55.0% while the nightly rate $245 trails its $260, so prices are probably too low. Rate is the lever here, not more nights. Fix in Step 7, Revenue Management.
-- Cleaning and laundry cost $12,950 but cleaning fees bring in $10,500. Raise the fee or renegotiate the turnover rate. Fix in Step 7, Revenue Management.
+- Occupancy 60.0% beats the market's 55.0% while the nightly rate $245 trails its $260, so prices are probably too low. Rate is the lever here, not more nights. Fix in Step 6, Revenue Management.
+- Cleaning and laundry cost $12,950 but cleaning fees bring in $10,500. Raise the fee or renegotiate the turnover rate. Fix in Step 6, Revenue Management.
 - Most of this property's NOI is really your own unpaid labor: with a paid manager it drops to $7,117. Count your hours before you buy the next one.
 
 ### Midtown Loft
@@ -152,19 +159,19 @@ To carry its share of the goal ($13,674 NOI), this property needs **86.3% occupa
 
 **Worth a look**
 
-- Occupancy 74.0% beats the market's 68.0% while the nightly rate $128 trails its $140, so prices are probably too low. Rate is the lever here, not more nights. Fix in Step 7, Revenue Management.
-- Cleaning and laundry cost $9,720 but cleaning fees bring in $9,180. Raise the fee or renegotiate the turnover rate. Fix in Step 7, Revenue Management.
+- Occupancy 74.0% beats the market's 68.0% while the nightly rate $128 trails its $140, so prices are probably too low. Rate is the lever here, not more nights. Fix in Step 6, Revenue Management.
+- Cleaning and laundry cost $9,720 but cleaning fees bring in $9,180. Raise the fee or renegotiate the turnover rate. Fix in Step 6, Revenue Management.
 - NOI margin is 23.0%. Below about 25%, one bad month or repair wipes out the year, so costs need a line-by-line review.
 
 ## 4. Strategies
 
 _Finished by Claude with the owner from the calculator's first draft. Dollar figures are NOI after fees and reserve, rounded._
 
-1. **Bring both nightly rates up to the market.** Pine Hollow Cabin from $245 to about $260 (+$2,600 NOI) and Midtown Loft from $128 to about $140 (+$2,400). Both already beat market occupancy, so there is room on price. _Step 7, Revenue Management._
-2. **Make cleaning pay for itself.** Cleaning and laundry cost more than the cleaning fee at both. Raise the cabin fee from $150 to $185 (+$2,000) and the loft from $85 to $95 (+$800). _Step 7._
+1. **Bring both nightly rates up to the market.** Pine Hollow Cabin from $245 to about $260 (+$2,600 NOI) and Midtown Loft from $128 to about $140 (+$2,400). Both already beat market occupancy, so there is room on price. _Step 6, Revenue Management._
+2. **Make cleaning pay for itself.** Cleaning and laundry cost more than the cleaning fee at both. Raise the cabin fee from $150 to $185 (+$2,000) and the loft from $85 to $95 (+$800). _Step 6._
 3. **Trim $1,500 of cabin fixed costs.** Drop overlapping software, re-quote the hot tub contract, and add a smart thermostat for vacant nights. _Costs and operations._
-4. **Fill January to March at the cabin.** Moves 1 to 3 add about $9,300, reaching roughly $39,100. The last $900 comes from a few more winter weekends through a direct-booking offer to past guests. _Step 6, Marketing And Sales._
-5. **Hold the third property.** The 6% cap rate rule is not met even in the stretch case (5.2%), and the cabin earns only $7,117 with a paid manager. Revisit after two quarters of the moves above. _Step 8, Scale Up._
+4. **Fill January to March at the cabin.** Moves 1 to 3 add about $9,300, reaching roughly $39,100. The last $900 comes from a few more winter weekends through a direct-booking offer to past guests. _Step 5, Marketing And Sales._
+5. **Hold the third property.** The 6% cap rate rule is not met even in the stretch case (5.2%), and the cabin earns only $7,117 with a paid manager. Revisit after two quarters of the moves above. _Step 7, Scale Up._
 
 ## 5. The numbers we watch
 
@@ -172,10 +179,10 @@ Check monthly against the Target column: occupancy, average nightly rate, RevPAR
 
 ## 6. How later steps use this file
 
-- Step 4 (listings) and step 6 (marketing) start with the properties flagged for low occupancy.
-- Step 7 (revenue management) uses the rate and occupancy targets and the break-even floor as the minimum price guardrail.
-- Step 8 (win more homes) uses NOI, cap rate and the paid-manager view to show owners what a property earns.
-- Step 9 (guest experience) uses the repairs, cleaning and reserve lines to keep standards up without blowing the budget.
+- Step 3 (listings) and step 5 (marketing) start with the properties flagged for low occupancy.
+- Step 6 (revenue management) uses the rate and occupancy targets and the break-even floor as the minimum price guardrail.
+- Step 7 (win more homes) uses NOI, cap rate and the paid-manager view to show owners what a property earns.
+- Step 8 (guest experience) uses the repairs, cleaning and reserve lines to keep standards up without blowing the budget.
 
 ## 7. Definitions
 

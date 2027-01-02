@@ -9,7 +9,7 @@ import json
 ROOT = Path(__file__).resolve().parent.parent
 # Nov 2026: primary CTAs lead to the free playbook.
 PLAYBOOK_URLS = {'/playbook', '/playbook.html'}
-REQUIRED_SECTIONS = ('main', 'starter-pack', 'problem', 'journey', 'founder', 'get-the-playbook')
+REQUIRED_SECTIONS = ('main', 'managed-service', 'starter-pack', 'problem', 'journey', 'founder', 'get-the-playbook')
 LEGACY_ASSETS = {'/story.css', '/story.js', '/guest-strategy.css', '/guest-strategy.js'}
 MEDIA_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif',
                     '.svg', '.ico', '.mp4', '.webm', '.woff', '.woff2'}
@@ -106,8 +106,8 @@ def check(root, content_only=False):
         require('GTM-55FK2NZ' in page_text and 'gtag/js?id=' not in page_text and 'function gtag()' in page_text,
                 f'{name}: analytics must load once through GTM-55FK2NZ, with the gtag() stub for events.')
         navigation = [a for tag, a in page.tags if tag == 'a' and a.get('data-cta') == 'navigation']
-        require(len(navigation) == 1 and navigation[0].get('href') in PLAYBOOK_URLS,
-                f'{name}: navigation CTA must open the free playbook.')
+        require(len(navigation) == 1 and navigation[0].get('href') == '/#managed-service',
+                f'{name}: navigation CTA must open the managed service section.')
         scripts = [urlsplit(a.get('src', '')).path for tag, a in page.tags if tag == 'script']
         styles = [urlsplit(a.get('href', '')).path for tag, a in page.tags
                   if tag == 'link' and a.get('rel') == 'stylesheet']
@@ -123,9 +123,9 @@ def check(root, content_only=False):
                             'https://www.youtube.com/@strbooster'):
             require(destination in footer, f'{name}: footer is missing {destination}')
         for tag, attrs in page.tags:
-            if tag == 'a' and attrs.get('data-cta') in {'navigation', 'hero', 'final', 'page-final'}:
+            if tag == 'a' and attrs.get('data-cta') in {'final', 'page-final'}:
                 require(attrs.get('href') in PLAYBOOK_URLS,
-                        f'{name}: primary CTA must lead to the free playbook.')
+                        f'{name}: closing CTA must lead to the free playbook.')
             for attr in ('href', 'src', 'data-src', 'action', 'poster'):
                 value = attrs.get(attr, '')
                 if not value:
@@ -162,13 +162,13 @@ def check(root, content_only=False):
                     require(unquote(url.fragment) in target_doc.ids,
                             f'{name}: missing anchor {value}')
 
-    # Every Starter Pack form asks how many homes, and the managers' strip shows once on two pages.
+    # Every Starter Pack form asks how many homes, and the managers' strip shows once, on the skills page.
     for name, page in managed.items():
         forms = sum(tag == 'form' and 'sb-signup' in a.get('class', '').split() for tag, a in page.tags)
         asks = sum(tag == 'select' and a.get('name') == 'homes' for tag, a in page.tags)
         require(forms == asks, f'{name}: every Starter Pack form needs the homes question.')
         strips = sum(a.get('data-cta') == 'managers-strip' for _, a in page.tags)
-        require(strips == (name in {'index.html', 'skills.html'}), f'{name}: unexpected managers strip count {strips}.')
+        require(strips == (name == 'skills.html'), f'{name}: unexpected managers strip count {strips}.')
 
     playbook = texts.get('playbook.html', '')
     require('newsletter-signup' in playbook and 'newsletter-signup' in texts['index.html'] and 'mailto:info@strbooster.com' in texts['index.html'],

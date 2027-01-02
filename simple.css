@@ -317,6 +317,7 @@ body {
 .bx-managers-band { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 32px; align-items: center; margin-top: 0; }
 .bx-managers-band .bx-btn { white-space: nowrap; justify-content: center; }
 .bx-managers-band .bx-sub { margin-bottom: 0; }
+.resources-skills .bx-files { margin-top: 20px; }
 @media (max-width: 720px) { .bx-managers-band { grid-template-columns: minmax(0, 1fr); } }
 .bx-step-note { margin: 12px 0; padding: 10px 14px; border-left: 4px solid var(--brand); font-size: .96rem; line-height: 1.5; }
 .sb-pack-link { display: inline-flex; gap: 8px; margin-top: 12px; text-decoration: none; }

@@ -1,13 +1,14 @@
 # STR Booster
 
-> STR Booster shares free growth systems for short-term rental hosts and property managers, built on Claude: an eight-step STR AI Journey and free, downloadable Claude skills. Founded by David Anthony Scott. A division of Green Door Hotel Inc.
+> STR Booster runs pricing and a weekly revenue plan for rental managers with 10 or more homes, to fill their quiet months. It also shares free growth systems for short-term rental hosts and property managers, built on Claude: an eight-step STR AI Journey and free, downloadable Claude skills. Founded by David Anthony Scott. A division of Green Door Hotel Inc.
 
 Key facts:
 
 - What it is: a free, open playbook and skill library for running a short-term rental (vacation rental, Airbnb, Vrbo) business with Claude.
 - Who it is for: hosts who run everything themselves, and property managers and co-hosts who want to win more homes.
 - Approach: learn the job, systematize it as a Claude skill with your own facts, and never do the same work twice.
-- Cost: free. Downloads are ungated. An optional email list sends the full playbook and new skills.
+- Managed service: for managers with 10 or more homes and too few bookings in the quiet months. It starts with a free portfolio review call, then a paid audit, then STR Booster runs pricing and the weekly revenue plan and reports the results. Details: https://strbooster.com/#managed-service
+- Cost: the journey, prompts and skills are free, and so is the portfolio review call. The audit and managed service are paid. Downloads are ungated. An optional email list sends the full playbook and new skills.
 - Founder: David Anthony Scott, 300+ properties optimized, Cornell (eCornell) certificate in hotel real estate investments and asset management, author of Booked Solid.
 
 ## Start here

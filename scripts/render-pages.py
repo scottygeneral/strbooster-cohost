@@ -85,7 +85,7 @@ for slug,title,desc,parts in guides:
  article=GUIDE_HTML.get(slug) or ''.join(f'<h2>{i+1}. {t}</h2><p>{c}</p>' for i,(t,c) in enumerate(parts))
  extra=book_panel(GUIDE_CHAPTERS[slug]) if slug in GUIDE_HTML else ''
  page(slug,title,desc,hero('Practical Guide',title,desc)+section('<article class="prose">'+article+'</article>','white')+(section(extra) if extra else '')+cta())
-page('playbook','The Free STR AI Journey: 9 Steps with Claude','A free, open 9-step AI journey for short-term rentals, built on Claude, with prompts and downloadable kits for every step.',playbook_content.body())
+page('playbook','The Free STR AI Journey: 8 Steps with Claude','A free, open 8-step AI journey for short-term rentals, built on Claude, with prompts and downloadable kits for every step.',playbook_content.body())
 page('skills','Free Claude Skills for Short-Term Rentals','Free Claude skills for short-term rental hosts and managers. Download a .zip, upload it to Claude, and run each step of the journey the same way every time.',playbook_content.skills_body())
 body=hero('Resources','Practical guides to grow<br><em>your rental business.</em>','Step-by-step guidance on AI, listing optimization, direct bookings and revenue growth.').replace('class="page-hero"','class="page-hero resources-hero"',1)
 # Verified GHL tutorial links. Keep this list focused on current practical guides.
@@ -106,6 +106,14 @@ latest_tutorials = ('<div class="resources-section-heading"><div><p class="eyebr
                     '<a class="text-link" href="https://optimize.strbooster.com/blog">Browse all tutorials <span aria-hidden="true">→</span></a></div>'
                     '<div class="resources-tutorial-grid">'
                     + ''.join(tutorial_card(item, number) for number, item in enumerate(tutorials, 1)) + '</div>')
+# The Claude skills live under Resources; /skills keeps its address.
+skill_rows = [r for r in playbook_content.catalog() if r[6]]
+body+=section('<div class="resources-section-heading"><div><p class="eyebrow">Free downloads</p>'
+              '<h2 id="claude-skills-heading">Claude skills</h2></div>'
+              '<a class="text-link" href="/skills.html" data-cta="resources-skills">See all skills <span aria-hidden="true">→</span></a></div>'
+              f'<p>{len(skill_rows)} free Claude skills for short-term rentals. Upload one to Claude, and it does the job the same way every time.</p>'
+              '<div class="bx-files">' + ''.join(f'<a class="bx-file" href="/skills.html#skill-{r[0]}">{html.escape(r[1])}</a>' for r in skill_rows) + '</div>',
+              'white resources-skills','claude-skills')
 body+=section(latest_tutorials,'white resources-latest','latest-tutorials')
 resources=''.join('<div data-category="guides">'+card(t,d,'/'+s+'.html','Read the guide')+'</div>' for s,t,d,_ in guides)
 resources+='<div data-category="guides">'+card('The owner pipeline blueprint','Six steps to bring more property owners to you: pick target owners, build a list, offer a free rental projection, reach out, qualify and book calls.','/owner-pipeline-blueprint.html','Open the blueprint')+'</div>'

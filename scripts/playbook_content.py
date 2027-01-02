@@ -365,7 +365,7 @@ def skills_body():
     rows = catalog()
     ready = sum(1 for r in rows if r[6])
     hero = ('<section class="bx-hero bx-hero-sub"><div class="bx-wrap">'
-            '<div class="breadcrumb"><a href="/">Home</a> / Skills</div>'
+            '<div class="breadcrumb"><a href="/">Home</a> / <a href="/resources.html">Resources</a> / Skills</div>'
             '<h1>Skills.</h1>'
             f'<p class="bx-lede">{ready} free Claude skills for short-term rentals. Download one, upload it to Claude, and it does the job the same way every time.</p>'
             f'<p class="bx-sub bx-answer">{html.escape(SKILLS_ANSWER)}</p>'
@@ -410,7 +410,7 @@ def _resource_url(slug):
 
 
 def journey_schema():
-    """HowTo for the nine steps on /playbook (ItemList order = journey order)."""
+    """HowTo for the eight steps on /playbook (ItemList order = journey order)."""
     url = SITE + '/playbook'
     steps = []
     for n, (anchor, _title, problem, todo, _prompt, _time, resources) in enumerate(JOURNEY, 1):
@@ -451,14 +451,16 @@ def llms_txt(full=False):
     """llms.txt (and llms-full.txt) for AI assistants, generated so it never drifts from the site."""
     rows = [r for r in catalog() if r[6]]
     out = ['# STR Booster', '',
-           '> STR Booster shares free growth systems for short-term rental hosts and property managers, built on Claude: '
+           '> STR Booster runs pricing and a weekly revenue plan for rental managers with 10 or more homes, to fill their quiet months. '
+           'It also shares free growth systems for short-term rental hosts and property managers, built on Claude: '
            'an eight-step STR AI Journey and free, downloadable Claude skills. '
            'Founded by David Anthony Scott. A division of Green Door Hotel Inc.', '',
            'Key facts:', '',
            '- What it is: a free, open playbook and skill library for running a short-term rental (vacation rental, Airbnb, Vrbo) business with Claude.',
            '- Who it is for: hosts who run everything themselves, and property managers and co-hosts who want to win more homes.',
            '- Approach: learn the job, systematize it as a Claude skill with your own facts, and never do the same work twice.',
-           '- Cost: free. Downloads are ungated. An optional email list sends the full playbook and new skills.',
+           f'- Managed service: for managers with 10 or more homes and too few bookings in the quiet months. It starts with a free portfolio review call, then a paid audit, then STR Booster runs pricing and the weekly revenue plan and reports the results. Details: {SITE}/#managed-service',
+           '- Cost: the journey, prompts and skills are free, and so is the portfolio review call. The audit and managed service are paid. Downloads are ungated. An optional email list sends the full playbook and new skills.',
            '- Founder: David Anthony Scott, 300+ properties optimized, Cornell (eCornell) certificate in hotel real estate investments and asset management, author of Booked Solid.',
            '',
            '## Start here', '',

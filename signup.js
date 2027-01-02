@@ -32,6 +32,7 @@
    if(!form.reportValidity())return;
    const data=Object.fromEntries(new FormData(form));
    data.elapsed_ms=Date.now()-shownAt;
+   data.attribution=window.strBoosterAttribution?.()||{};
    button.disabled=true;const label=button.textContent;button.textContent='Sending…';show(true,'');
    try{
     const r=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});

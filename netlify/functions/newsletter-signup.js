@@ -33,19 +33,45 @@ function postJson(url, payload, timeoutMs = 10000) {
 
 // Field names follow HighLevel's own contact fields (first_name, name, email) so the
 // workflow's "Create Contact" action can map them straight from the webhook data.
-const payloadFor = (firstName, email, page) => ({
+// `source` says where the visitor came from, for the contact's "Contact source" field, e.g.
+// "instagram / dm / pack (strbooster.com/playbook)", "www.google.com (strbooster.com/)" or
+// "direct (strbooster.com/)". The workflow's Create Contact action has to map it.
+const payloadFor = (firstName, email, page, attribution) => ({
   first_name: firstName,
   name: firstName,
   full_name: firstName,
   email,
   tags: TAGS,
-  source: 'strbooster.com' + (page || '/'),
+  source: sourceLabel(attribution) + ' (strbooster.com' + (page || '/') + ')',
   page: page || '/',
   signed_up_at: new Date().toISOString(),
+  ...attribution,
 });
 
 const clean = (value, max) =>
   typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, max) : '';
+
+// Campaign tags and referrer from app.js, cleaned the same way as 52rev-interest.js.
+function attributionFrom(raw) {
+  const incoming = raw && typeof raw === 'object' ? raw : {};
+  const attribution = {};
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
+    attribution[key] = clean(incoming[key], 150);
+  }
+  attribution.landing_page = '';
+  try {
+    const url = new URL(incoming.landing_page);
+    if (['https:', 'http:'].includes(url.protocol) && SITE_HOSTS.includes(url.hostname)) {
+      attribution.landing_page = (url.origin + url.pathname).slice(0, 500);
+    }
+  } catch {}
+  attribution.referring_host = /^[a-z0-9.-]{1,253}$/i.test(incoming.referring_host || '') ? String(incoming.referring_host) : '';
+  return attribution;
+}
+function sourceLabel(a) {
+  if (a.utm_source) return [a.utm_source, a.utm_medium, a.utm_campaign].filter(Boolean).join(' / ');
+  return a.referring_host && !SITE_HOSTS.includes(a.referring_host) ? a.referring_host : 'direct';
+}
 
 function parse(event) {
   const raw = event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : event.body || '';
@@ -166,7 +192,7 @@ exports.handler = async (event) => {
 
   let forwarded;
   try {
-    forwarded = await postJson(url, payloadFor(firstName, email, page));
+    forwarded = await postJson(url, payloadFor(firstName, email, page, attributionFrom(d.attribution)));
     if (forwarded.status < 200 || forwarded.status >= 300) throw new Error('HighLevel returned ' + forwarded.status + ': ' + forwarded.text);
   } catch (err) {
     console.error('newsletter-signup failed', err.message);
